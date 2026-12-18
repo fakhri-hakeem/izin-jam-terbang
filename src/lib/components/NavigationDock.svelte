@@ -70,16 +70,21 @@
       href="/"
       class:current={mapActive}
       aria-current={mapActive ? 'page' : undefined}
+      aria-label="Peta penerbangan"
     >
-      <Map size={17} /> <span>Peta penerbangan</span>
+      <Map size={17} /> <span class="view-label">Peta penerbangan</span>
+      <span class="view-label-compact" aria-hidden="true">Peta</span>
     </a>
     {#if mapActive && canRead}
       <button
         type="button"
         data-testid="list-flights-button"
+        aria-label="Riwayat penerbangan"
         onclick={() => (openModalsState.listFlights = true)}
       >
-        <LayoutList size={17} /> <span>Riwayat penerbangan</span>
+        <LayoutList size={17} />
+        <span class="view-label">Riwayat penerbangan</span>
+        <span class="view-label-compact" aria-hidden="true">Riwayat</span>
       </button>
       <button
         type="button"

@@ -642,6 +642,10 @@ a.maplibregl-ctrl-logo::before {
   justify-content: flex-end;
 }
 
+.view-label-compact {
+  display: none;
+}
+
 .workspace-views :is(a, button),
 .workspace-icon,
 .workspace-add {
@@ -1045,6 +1049,14 @@ a.maplibregl-ctrl-logo::before {
   .workspace-views :is(a, button) {
     gap: 0.325rem;
     padding-inline: 0.5rem;
+  }
+
+  .workspace-views .view-label {
+    display: none;
+  }
+
+  .workspace-views .view-label-compact {
+    display: inline;
   }
 
   .workspace-actions {
