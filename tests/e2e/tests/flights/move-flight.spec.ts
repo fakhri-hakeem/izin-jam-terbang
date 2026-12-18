@@ -140,9 +140,7 @@ test.describe('Moving flights without a time', () => {
       .last()
       .click();
     await page.getByRole('button', { name: 'Lanjutkan impor' }).click();
-    await expect(
-      page.getByText('Berhasil diimpor 3 flights'),
-    ).toBeVisible();
+    await expect(page.getByText('Berhasil diimpor 3 flights')).toBeVisible();
 
     expect(await julyRoutes(other.id)).toEqual(expected);
   });

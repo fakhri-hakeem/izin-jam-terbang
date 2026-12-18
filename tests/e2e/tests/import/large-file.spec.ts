@@ -82,9 +82,7 @@ test.describe('Import', () => {
       .click();
     await page.getByRole('button', { name: 'Lanjutkan impor' }).click();
 
-    await expect(
-      page.getByText('Berhasil diimpor 1 flight'),
-    ).toBeVisible();
+    await expect(page.getByText('Berhasil diimpor 1 flight')).toBeVisible();
 
     const flight = await latestFlightFor(user.id, from.id, to.id);
     const track = await db
