@@ -1,6 +1,8 @@
 import { ArcLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { MapLibreOverlay } from '@deck.gl/maplibre';
 import { routeArcAlpha, routeArcWidth } from '../src/lib/map/route-arc-style';
+import { PreciseArcEndpointsExtension } from '../src/lib/map/precise-arc-endpoints';
+import { RouteArcDisplayExtension } from './route-arc-display';
 import {
   Map as MapLibreMap,
   NavigationControl,
@@ -18,6 +20,11 @@ import { setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 setWorkerUrl(workerUrl);
+
+const arcExtensions = [
+  new PreciseArcEndpointsExtension(),
+  new RouteArcDisplayExtension(),
+];
 
 const geometry = (
   lon: number,
@@ -219,10 +226,13 @@ export function createMap(options: {
     );
     const dark = options.dark();
     const maxCount = Math.max(1, ...stats.flows.map((flow) => flow.count));
+    const endpointDegree = (flow: Flow) =>
+      Math.max(degree.get(flow.origin) ?? 1, degree.get(flow.dest) ?? 1);
+    const densityScale = (flow: Flow) =>
+      1 / Math.max(1, Math.pow(endpointDegree(flow) / 8, 0.19));
     const alpha = (flow: Flow) =>
-      routeArcAlpha(
-        Math.max(degree.get(flow.origin) ?? 1, degree.get(flow.dest) ?? 1),
-        dark,
+      Math.round(
+        routeArcAlpha(endpointDegree(flow), dark) * densityScale(flow),
       );
     overlay.setProps({
       layers: [
@@ -231,12 +241,16 @@ export function createMap(options: {
           data: stats.flows,
           greatCircle: true,
           getHeight: 0,
-          numSegments: 96,
+          numSegments: 128,
+          extensions: arcExtensions,
+          antialiasing: true,
+          widthMinPixels: 0.85,
           getSourcePosition: (flow) => endpoint(flow.origin),
           getTargetPosition: (flow) => endpoint(flow.dest),
           getWidth: (flow) =>
             routeArcWidth(flow.count, maxCount) *
-            (mode === 'network' ? 0.8 : 1),
+            (mode === 'network' ? 0.8 : 1) *
+            densityScale(flow),
           getSourceColor: (flow) =>
             dark ? [111, 194, 250, alpha(flow)] : [17, 87, 134, alpha(flow)],
           getTargetColor: (flow) =>
@@ -248,7 +262,7 @@ export function createMap(options: {
                 ? [111, 194, 250, alpha(flow)]
                 : [10, 120, 127, alpha(flow)],
           updateTriggers: {
-            getWidth: [maxCount, mode],
+            getWidth: [maxCount, mode, degree],
             getSourceColor: [stats, dark],
             getTargetColor: [stats, dark, mode],
           },
