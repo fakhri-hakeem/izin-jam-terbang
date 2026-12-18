@@ -1,0 +1,3819 @@
+{
+  "retrievedAt": "2026-12-18T01:14:53+00:00",
+  "sources": {
+    "routes": "https://hubud.kemenhub.go.id/bandara/222",
+    "airports": "https://davidmegginson.github.io/ourairports-data/airports.csv"
+  },
+  "airports": {
+    "AAP": {
+      "iata": "AAP",
+      "icao": "WALS",
+      "name": "Aji Pangeran Tumenggung Pranoto International Airport",
+      "country": "ID",
+      "lon": 117.250128,
+      "lat": -0.374478,
+      "scheduled": true,
+      "id": "AAP"
+    },
+    "ABU": {
+      "iata": "ABU",
+      "icao": "WATA",
+      "name": "AA Bere Tallo (Haliwen) Airport",
+      "country": "ID",
+      "lon": 124.903285,
+      "lat": -9.074841,
+      "scheduled": true,
+      "id": "ABU"
+    },
+    "AMQ": {
+      "iata": "AMQ",
+      "icao": "WAPP",
+      "name": "Pattimura International Airport",
+      "country": "ID",
+      "lon": 128.089005,
+      "lat": -3.71026,
+      "scheduled": true,
+      "id": "AMQ"
+    },
+    "AMS": {
+      "iata": "AMS",
+      "icao": "EHAM",
+      "name": "Amsterdam Airport Schiphol",
+      "country": "NL",
+      "lon": 4.76389,
+      "lat": 52.308601,
+      "scheduled": true,
+      "id": "AMS"
+    },
+    "ARD": {
+      "iata": "ARD",
+      "icao": "WATM",
+      "name": "Alor Island - Mali Airport",
+      "country": "ID",
+      "lon": 124.597,
+      "lat": -8.13234,
+      "scheduled": true,
+      "id": "ARD"
+    },
+    "AUH": {
+      "iata": "AUH",
+      "icao": "OMAA",
+      "name": "Zayed International Airport",
+      "country": "AE",
+      "lon": 54.649237,
+      "lat": 24.440966,
+      "scheduled": true,
+      "id": "AUH"
+    },
+    "BDJ": {
+      "iata": "BDJ",
+      "icao": "WAOO",
+      "name": "Syamsudin Noor International Airport",
+      "country": "ID",
+      "lon": 114.761209,
+      "lat": -3.440112,
+      "scheduled": true,
+      "id": "BDJ"
+    },
+    "BDO": {
+      "iata": "BDO",
+      "icao": "WICC",
+      "name": "Husein Sastranegara International Airport",
+      "country": "ID",
+      "lon": 107.575996,
+      "lat": -6.90063,
+      "scheduled": true,
+      "id": "BDO"
+    },
+    "BEJ": {
+      "iata": "BEJ",
+      "icao": "WAQT",
+      "name": "Kalimarau Airport",
+      "country": "ID",
+      "lon": 117.430705,
+      "lat": 2.14776,
+      "scheduled": true,
+      "id": "BEJ"
+    },
+    "BIK": {
+      "iata": "BIK",
+      "icao": "WABB",
+      "name": "Frans Kaisiepo Airport",
+      "country": "ID",
+      "lon": 136.108002,
+      "lat": -1.19002,
+      "scheduled": true,
+      "id": "BIK"
+    },
+    "BKI": {
+      "iata": "BKI",
+      "icao": "WBKK",
+      "name": "Kota Kinabalu International Airport",
+      "country": "MY",
+      "lon": 116.049324,
+      "lat": 5.932743,
+      "scheduled": true,
+      "id": "BKI"
+    },
+    "BKK": {
+      "iata": "BKK",
+      "icao": "VTBS",
+      "name": "Suvarnabhumi Airport",
+      "country": "TH",
+      "lon": 100.747002,
+      "lat": 13.6811,
+      "scheduled": true,
+      "id": "BKK"
+    },
+    "BKS": {
+      "iata": "BKS",
+      "icao": "WIGG",
+      "name": "Fatmawati Soekarno Airport",
+      "country": "ID",
+      "lon": 102.338997,
+      "lat": -3.8637,
+      "scheduled": true,
+      "id": "BKS"
+    },
+    "BMU": {
+      "iata": "BMU",
+      "icao": "WADB",
+      "name": "Sultan Muhammad Salahuddin Airport",
+      "country": "ID",
+      "lon": 118.685002,
+      "lat": -8.537184,
+      "scheduled": true,
+      "id": "BMU"
+    },
+    "BOM": {
+      "iata": "BOM",
+      "icao": "VABB",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "country": "IN",
+      "lon": 72.867897,
+      "lat": 19.088699,
+      "scheduled": true,
+      "id": "BOM"
+    },
+    "BPN": {
+      "iata": "BPN",
+      "icao": "WALL",
+      "name": "Sultan Aji Muhammad Sulaiman Sepinggan International Airport",
+      "country": "ID",
+      "lon": 116.89452,
+      "lat": -1.268342,
+      "scheduled": true,
+      "id": "BPN"
+    },
+    "BTH": {
+      "iata": "BTH",
+      "icao": "WIDD",
+      "name": "Hang Nadim International Airport",
+      "country": "ID",
+      "lon": 104.119003,
+      "lat": 1.12103,
+      "scheduled": true,
+      "id": "BTH"
+    },
+    "BTJ": {
+      "iata": "BTJ",
+      "icao": "WITT",
+      "name": "Sultan Iskandar Muda International Airport",
+      "country": "ID",
+      "lon": 95.41997,
+      "lat": 5.525087,
+      "scheduled": true,
+      "id": "BTJ"
+    },
+    "BTW": {
+      "iata": "BTW",
+      "icao": "WAOC",
+      "name": "Bersujud Airport",
+      "country": "ID",
+      "lon": 115.995003,
+      "lat": -3.41241,
+      "scheduled": true,
+      "id": "BTW"
+    },
+    "BUI": {
+      "iata": "BUI",
+      "icao": "WAVB",
+      "name": "Bokondini Airport",
+      "country": "ID",
+      "lon": 138.677437,
+      "lat": -3.68455,
+      "scheduled": true,
+      "id": "BUI"
+    },
+    "BUU": {
+      "iata": "BUU",
+      "icao": "WIJB",
+      "name": "Muara Bungo Airport",
+      "country": "ID",
+      "lon": 102.181613,
+      "lat": -1.541635,
+      "scheduled": true,
+      "id": "BUU"
+    },
+    "BWN": {
+      "iata": "BWN",
+      "icao": "WBSB",
+      "name": "Brunei International Airport",
+      "country": "BN",
+      "lon": 114.928001,
+      "lat": 4.9442,
+      "scheduled": true,
+      "id": "BWN"
+    },
+    "BWX": {
+      "iata": "BWX",
+      "icao": "WADY",
+      "name": "Banyuwangi Airport",
+      "country": "ID",
+      "lon": 114.3401,
+      "lat": -8.31015,
+      "scheduled": true,
+      "id": "BWX"
+    },
+    "BXT": {
+      "iata": "BXT",
+      "icao": "WALC",
+      "name": "LNG Badak Airport",
+      "country": "ID",
+      "lon": 117.476558,
+      "lat": 0.121656,
+      "scheduled": true,
+      "id": "BXT"
+    },
+    "CAI": {
+      "iata": "CAI",
+      "icao": "HECA",
+      "name": "Cairo International Airport",
+      "country": "EG",
+      "lon": 31.396694,
+      "lat": 30.111534,
+      "scheduled": true,
+      "id": "CAI"
+    },
+    "CAN": {
+      "iata": "CAN",
+      "icao": "ZGGG",
+      "name": "Guangzhou Baiyun International Airport",
+      "country": "CN",
+      "lon": 113.299004,
+      "lat": 23.392401,
+      "scheduled": true,
+      "id": "CAN"
+    },
+    "CGK": {
+      "iata": "CGK",
+      "icao": "WIII",
+      "name": "Soekarno-Hatta International Airport",
+      "country": "ID",
+      "lon": 106.655998,
+      "lat": -6.12557,
+      "scheduled": true,
+      "id": "CGK"
+    },
+    "CJN": {
+      "iata": "CJN",
+      "icao": "WICN",
+      "name": "Nusawiru Airport",
+      "country": "ID",
+      "lon": 108.488995,
+      "lat": -7.719895,
+      "scheduled": true,
+      "id": "CJN"
+    },
+    "CMB": {
+      "iata": "CMB",
+      "icao": "VCBI",
+      "name": "Bandaranaike International Colombo Airport",
+      "country": "LK",
+      "lon": 79.88410186767578,
+      "lat": 7.180759906768799,
+      "scheduled": true,
+      "id": "CMB"
+    },
+    "CXP": {
+      "iata": "CXP",
+      "icao": "WAHL",
+      "name": "Tunggul Wulung Airport",
+      "country": "ID",
+      "lon": 109.033997,
+      "lat": -7.64506,
+      "scheduled": true,
+      "id": "CXP"
+    },
+    "DEX": {
+      "iata": "DEX",
+      "icao": "WAVD",
+      "name": "Nop Goliat Dekai Airport",
+      "country": "ID",
+      "lon": 139.482006,
+      "lat": -4.8557,
+      "scheduled": true,
+      "id": "DEX"
+    },
+    "DHX": {
+      "iata": "DHX",
+      "icao": "WARD",
+      "name": "Dhoho International Airport",
+      "country": "ID",
+      "lon": 111.946831,
+      "lat": -7.749527,
+      "scheduled": true,
+      "id": "DHX"
+    },
+    "DJB": {
+      "iata": "DJB",
+      "icao": "WIJJ",
+      "name": "Sultan Thaha Airport",
+      "country": "ID",
+      "lon": 103.645063,
+      "lat": -1.638685,
+      "scheduled": true,
+      "id": "DJB"
+    },
+    "DJJ": {
+      "iata": "DJJ",
+      "icao": "WAJJ",
+      "name": "Dortheys Hiyo Eluay International Airport",
+      "country": "ID",
+      "lon": 140.519857,
+      "lat": -2.579627,
+      "scheduled": true,
+      "id": "DJJ"
+    },
+    "DMK": {
+      "iata": "DMK",
+      "icao": "VTBD",
+      "name": "Don Mueang International Airport",
+      "country": "TH",
+      "lon": 100.607002,
+      "lat": 13.9126,
+      "scheduled": true,
+      "id": "DMK"
+    },
+    "DOH": {
+      "iata": "DOH",
+      "icao": "OTHH",
+      "name": "Hamad International Airport",
+      "country": "QA",
+      "lon": 51.608056,
+      "lat": 25.273056,
+      "scheduled": true,
+      "id": "DOH"
+    },
+    "DPS": {
+      "iata": "DPS",
+      "icao": "WADD",
+      "name": "Denpasar I Gusti Ngurah Rai International Airport",
+      "country": "ID",
+      "lon": 115.167123,
+      "lat": -8.748409,
+      "scheduled": true,
+      "id": "DPS"
+    },
+    "DTB": {
+      "iata": "DTB",
+      "icao": "WIMN",
+      "name": "Silangit Airport",
+      "country": "ID",
+      "lon": 98.991898,
+      "lat": 2.25973,
+      "scheduled": true,
+      "id": "DTB"
+    },
+    "DTD": {
+      "iata": "DTD",
+      "icao": "WALJ",
+      "name": "Datadawai Airport",
+      "country": "ID",
+      "lon": 114.529052,
+      "lat": 0.807028,
+      "scheduled": true,
+      "id": "DTD"
+    },
+    "DUM": {
+      "iata": "DUM",
+      "icao": "WIBD",
+      "name": "Pinang Kampai Airport",
+      "country": "ID",
+      "lon": 101.433493,
+      "lat": 1.609026,
+      "scheduled": true,
+      "id": "DUM"
+    },
+    "DXB": {
+      "iata": "DXB",
+      "icao": "OMDB",
+      "name": "Dubai International Airport",
+      "country": "AE",
+      "lon": 55.370992,
+      "lat": 25.24979,
+      "scheduled": true,
+      "id": "DXB"
+    },
+    "ENE": {
+      "iata": "ENE",
+      "icao": "WATE",
+      "name": "H. Hasan Aroeboesman (Ende) Airport",
+      "country": "ID",
+      "lon": 121.66101,
+      "lat": -8.849114,
+      "scheduled": true,
+      "id": "ENE"
+    },
+    "FKQ": {
+      "iata": "FKQ",
+      "icao": "WASF",
+      "name": "Fakfak Airport",
+      "country": "ID",
+      "lon": 132.267011,
+      "lat": -2.920508,
+      "scheduled": true,
+      "id": "FKQ"
+    },
+    "FLZ": {
+      "iata": "FLZ",
+      "icao": "WIMS",
+      "name": "Dr. Ferdinand Lumban Tobing Airport",
+      "country": "ID",
+      "lon": 98.887145,
+      "lat": 1.557127,
+      "scheduled": true,
+      "id": "FLZ"
+    },
+    "FOC": {
+      "iata": "FOC",
+      "icao": "ZSFZ",
+      "name": "Fuzhou Changle International Airport",
+      "country": "CN",
+      "lon": 119.672524,
+      "lat": 25.929254,
+      "scheduled": true,
+      "id": "FOC"
+    },
+    "FSH": {
+      "iata": "FSH",
+      "icao": "WIMI",
+      "name": "Syekh Hamzah Fansyuri Airport",
+      "country": "ID",
+      "lon": 97.967863,
+      "lat": 2.269614,
+      "scheduled": true,
+      "id": "FSH"
+    },
+    "GNS": {
+      "iata": "GNS",
+      "icao": "WIMB",
+      "name": "Binaka Airport",
+      "country": "ID",
+      "lon": 97.705196,
+      "lat": 1.166275,
+      "scheduled": true,
+      "id": "GNS"
+    },
+    "GTO": {
+      "iata": "GTO",
+      "icao": "WAMG",
+      "name": "Jalaluddin Airport",
+      "country": "ID",
+      "lon": 122.849998,
+      "lat": 0.637119,
+      "scheduled": true,
+      "id": "GTO"
+    },
+    "HAN": {
+      "iata": "HAN",
+      "icao": "VVNB",
+      "name": "Noi Bai International Airport",
+      "country": "VN",
+      "lon": 105.806999,
+      "lat": 21.221201,
+      "scheduled": true,
+      "id": "HAN"
+    },
+    "HKG": {
+      "iata": "HKG",
+      "icao": "VHHH",
+      "name": "Hong Kong International Airport",
+      "country": "HK",
+      "lon": 113.914862,
+      "lat": 22.31184,
+      "scheduled": true,
+      "id": "HKG"
+    },
+    "HLP": {
+      "iata": "HLP",
+      "icao": "WIHH",
+      "name": "Halim Perdanakusuma International Airport",
+      "country": "ID",
+      "lon": 106.890318,
+      "lat": -6.266989,
+      "scheduled": true,
+      "id": "HLP"
+    },
+    "HMS": {
+      "iata": "HMS",
+      "icao": "WAGB",
+      "name": "Haji Muhammad Sidik Airport",
+      "country": "ID",
+      "lon": 114.92881,
+      "lat": -1.02581,
+      "scheduled": true,
+      "id": "HMS"
+    },
+    "HND": {
+      "iata": "HND",
+      "icao": "RJTT",
+      "name": "Tokyo Haneda International Airport",
+      "country": "JP",
+      "lon": 139.786958,
+      "lat": 35.549678,
+      "scheduled": true,
+      "id": "HND"
+    },
+    "ICN": {
+      "iata": "ICN",
+      "icao": "RKSI",
+      "name": "Incheon International Airport",
+      "country": "KR",
+      "lon": 126.450996,
+      "lat": 37.469101,
+      "scheduled": true,
+      "id": "ICN"
+    },
+    "ISL": {
+      "iata": "ISL",
+      "icao": "LTBA",
+      "name": "İstanbul Atatürk Airport",
+      "country": "TR",
+      "lon": 28.823714,
+      "lat": 40.971913,
+      "scheduled": false,
+      "id": "ISL"
+    },
+    "JBB": {
+      "iata": "JBB",
+      "icao": "WARE",
+      "name": "Notohadinegoro Airport",
+      "country": "ID",
+      "lon": 113.693476,
+      "lat": -8.242494,
+      "scheduled": true,
+      "id": "JBB"
+    },
+    "JED": {
+      "iata": "JED",
+      "icao": "OEJN",
+      "name": "King Abdulaziz International Airport",
+      "country": "SA",
+      "lon": 39.157436,
+      "lat": 21.680241,
+      "scheduled": true,
+      "id": "JED"
+    },
+    "JHB": {
+      "iata": "JHB",
+      "icao": "WMKJ",
+      "name": "Senai International Airport",
+      "country": "MY",
+      "lon": 103.669998,
+      "lat": 1.64131,
+      "scheduled": true,
+      "id": "JHB"
+    },
+    "JIO": {
+      "iata": "JIO",
+      "icao": "WAPM",
+      "name": "Jos Orno Imsula Airport",
+      "country": "ID",
+      "lon": 127.909669,
+      "lat": -8.140683,
+      "scheduled": true,
+      "id": "JIO"
+    },
+    "JOG": {
+      "iata": "JOG",
+      "icao": "WAHH",
+      "name": "Adisutjipto International Airport",
+      "country": "ID",
+      "lon": 110.431999,
+      "lat": -7.78818,
+      "scheduled": true,
+      "id": "JOG"
+    },
+    "KBU": {
+      "iata": "KBU",
+      "icao": "WAOK",
+      "name": "Gusti Syamsir Alam Airport",
+      "country": "ID",
+      "lon": 116.163815,
+      "lat": -3.294796,
+      "scheduled": true,
+      "id": "KBU"
+    },
+    "KCH": {
+      "iata": "KCH",
+      "icao": "WBGG",
+      "name": "Kuching International Airport",
+      "country": "MY",
+      "lon": 110.352859,
+      "lat": 1.487364,
+      "scheduled": true,
+      "id": "KCH"
+    },
+    "KDI": {
+      "iata": "KDI",
+      "icao": "WAWW",
+      "name": "Haluoleo Airport",
+      "country": "ID",
+      "lon": 122.417999,
+      "lat": -4.08161,
+      "scheduled": true,
+      "id": "KDI"
+    },
+    "KJT": {
+      "iata": "KJT",
+      "icao": "WICA",
+      "name": "Kertajati International Airport",
+      "country": "ID",
+      "lon": 108.165561,
+      "lat": -6.647384,
+      "scheduled": true,
+      "id": "KJT"
+    },
+    "KLP": {
+      "iata": "KLP",
+      "icao": "WAGF",
+      "name": "Seruyan Kuala Pembuang Airport",
+      "country": "ID",
+      "lon": 112.536521,
+      "lat": -3.376062,
+      "scheduled": true,
+      "id": "KLP"
+    },
+    "KMG": {
+      "iata": "KMG",
+      "icao": "ZPPP",
+      "name": "Kunming Changshui International Airport",
+      "country": "CN",
+      "lon": 102.936743,
+      "lat": 25.110313,
+      "scheduled": true,
+      "id": "KMG"
+    },
+    "KNG": {
+      "iata": "KNG",
+      "icao": "WASK",
+      "name": "Utarom Airport",
+      "country": "ID",
+      "lon": 133.695116,
+      "lat": -3.6446,
+      "scheduled": true,
+      "id": "KNG"
+    },
+    "KNO": {
+      "iata": "KNO",
+      "icao": "WIMM",
+      "name": "Kualanamu International Airport",
+      "country": "ID",
+      "lon": 98.870566,
+      "lat": 3.637847,
+      "scheduled": true,
+      "id": "KNO"
+    },
+    "KOE": {
+      "iata": "KOE",
+      "icao": "WATT",
+      "name": "El Tari Airport",
+      "country": "ID",
+      "lon": 123.670998,
+      "lat": -10.1716,
+      "scheduled": true,
+      "id": "KOE"
+    },
+    "KRC": {
+      "iata": "KRC",
+      "icao": "WIJI",
+      "name": "Departi Parbo Airport",
+      "country": "ID",
+      "lon": 101.47025,
+      "lat": -2.094042,
+      "scheduled": true,
+      "id": "KRC"
+    },
+    "KSR": {
+      "iata": "KSR",
+      "icao": "WAWH",
+      "name": "Selayar - Haji Aroeppala Airport",
+      "country": "ID",
+      "lon": 120.437479,
+      "lat": -6.17921,
+      "scheduled": true,
+      "id": "KSR"
+    },
+    "KTG": {
+      "iata": "KTG",
+      "icao": "WIOK",
+      "name": "Rahadi Osman Airport",
+      "country": "ID",
+      "lon": 109.963469,
+      "lat": -1.817165,
+      "scheduled": true,
+      "id": "KTG"
+    },
+    "KUL": {
+      "iata": "KUL",
+      "icao": "WMKK",
+      "name": "Kuala Lumpur International Airport",
+      "country": "MY",
+      "lon": 101.709999,
+      "lat": 2.74558,
+      "scheduled": true,
+      "id": "KUL"
+    },
+    "KWB": {
+      "iata": "KWB",
+      "icao": "WAHU",
+      "name": "Dewadaru Airport",
+      "country": "ID",
+      "lon": 110.47838,
+      "lat": -5.80091,
+      "scheduled": true,
+      "id": "KWB"
+    },
+    "KWL": {
+      "iata": "KWL",
+      "icao": "ZGKL",
+      "name": "Guilin Liangjiang International Airport",
+      "country": "CN",
+      "lon": 110.039553,
+      "lat": 25.219828,
+      "scheduled": true,
+      "id": "KWL"
+    },
+    "KXB": {
+      "iata": "KXB",
+      "icao": "WAWP",
+      "name": "Sangia Nibandera Airport",
+      "country": "ID",
+      "lon": 121.524047,
+      "lat": -4.338158,
+      "scheduled": true,
+      "id": "KXB"
+    },
+    "LBJ": {
+      "iata": "LBJ",
+      "icao": "WATO",
+      "name": "Komodo Airport",
+      "country": "ID",
+      "lon": 119.888306,
+      "lat": -8.480694,
+      "scheduled": true,
+      "id": "LBJ"
+    },
+    "LBW": {
+      "iata": "LBW",
+      "icao": "WAQJ",
+      "name": "Yuvai Semaring Airport",
+      "country": "ID",
+      "lon": 115.690089,
+      "lat": 3.900495,
+      "scheduled": true,
+      "id": "LBW"
+    },
+    "LKA": {
+      "iata": "LKA",
+      "icao": "WATL",
+      "name": "Larantuka Gewayentana Airport",
+      "country": "ID",
+      "lon": 123.002,
+      "lat": -8.274424,
+      "scheduled": true,
+      "id": "LKA"
+    },
+    "LKI": {
+      "iata": "LKI",
+      "icao": "WIML",
+      "name": "Lasikin Airport",
+      "country": "ID",
+      "lon": 96.327722,
+      "lat": 2.411328,
+      "scheduled": true,
+      "id": "LKI"
+    },
+    "LKM": {
+      "iata": "LKM",
+      "icao": "WAMI",
+      "name": "Bolaang Mongondow Airport",
+      "country": "ID",
+      "lon": 124.033634,
+      "lat": 0.88855,
+      "scheduled": true,
+      "id": "LKM"
+    },
+    "LLJ": {
+      "iata": "LLJ",
+      "icao": "WIPB",
+      "name": "Silampari Airport",
+      "country": "ID",
+      "lon": 102.91449,
+      "lat": -3.288165,
+      "scheduled": false,
+      "id": "LLJ"
+    },
+    "LLO": {
+      "iata": "LLO",
+      "icao": "WAFD",
+      "name": "Bua - Palopo Lagaligo Airport",
+      "country": "ID",
+      "lon": 120.244823,
+      "lat": -3.08227,
+      "scheduled": true,
+      "id": "LLO"
+    },
+    "LNU": {
+      "iata": "LNU",
+      "icao": "WAQM",
+      "name": "Robert Atty Bessing",
+      "country": "ID",
+      "lon": 116.619769,
+      "lat": 3.575256,
+      "scheduled": true,
+      "id": "LNU"
+    },
+    "LOP": {
+      "iata": "LOP",
+      "icao": "WADL",
+      "name": "Lombok International Airport",
+      "country": "ID",
+      "lon": 116.278169,
+      "lat": -8.759962,
+      "scheduled": true,
+      "id": "LOP"
+    },
+    "LPU": {
+      "iata": "LPU",
+      "icao": "WAQL",
+      "name": "Long Apung Airport",
+      "country": "ID",
+      "lon": 114.969934,
+      "lat": 1.706932,
+      "scheduled": true,
+      "id": "LPU"
+    },
+    "LSR": {
+      "iata": "LSR",
+      "icao": "WIMU",
+      "name": "Alas Leuser Airport",
+      "country": "ID",
+      "lon": 97.863726,
+      "lat": 3.391456,
+      "scheduled": true,
+      "id": "LSR"
+    },
+    "LSW": {
+      "iata": "LSW",
+      "icao": "WIMA",
+      "name": "Malikus Saleh Airport",
+      "country": "ID",
+      "lon": 96.950302,
+      "lat": 5.22668,
+      "scheduled": true,
+      "id": "LSW"
+    },
+    "LUV": {
+      "iata": "LUV",
+      "icao": "WAPF",
+      "name": "Karel Sadsuitubun Airport",
+      "country": "ID",
+      "lon": 132.759444,
+      "lat": -5.760278,
+      "scheduled": true,
+      "id": "LUV"
+    },
+    "MCT": {
+      "iata": "MCT",
+      "icao": "OOMS",
+      "name": "Muscat International Airport",
+      "country": "OM",
+      "lon": 58.285268,
+      "lat": 23.600218,
+      "scheduled": true,
+      "id": "MCT"
+    },
+    "MDC": {
+      "iata": "MDC",
+      "icao": "WAMM",
+      "name": "Sam Ratulangi International Airport",
+      "country": "ID",
+      "lon": 124.92625,
+      "lat": 1.548591,
+      "scheduled": true,
+      "id": "MDC"
+    },
+    "MED": {
+      "iata": "MED",
+      "icao": "OEMA",
+      "name": "Prince Mohammad Bin Abdulaziz Airport",
+      "country": "SA",
+      "lon": 39.705101,
+      "lat": 24.5534,
+      "scheduled": true,
+      "id": "MED"
+    },
+    "MEL": {
+      "iata": "MEL",
+      "icao": "YMML",
+      "name": "Melbourne Airport",
+      "country": "AU",
+      "lon": 144.837898,
+      "lat": -37.670732,
+      "scheduled": true,
+      "id": "MEL"
+    },
+    "MEQ": {
+      "iata": "MEQ",
+      "icao": "WITC",
+      "name": "Cut Nyak Dhien Airport",
+      "country": "ID",
+      "lon": 96.253312,
+      "lat": 4.040998,
+      "scheduled": true,
+      "id": "MEQ"
+    },
+    "MFM": {
+      "iata": "MFM",
+      "icao": "VMMC",
+      "name": "Macau International Airport",
+      "country": "MO",
+      "lon": 113.592003,
+      "lat": 22.149599,
+      "scheduled": true,
+      "id": "MFM"
+    },
+    "MKQ": {
+      "iata": "MKQ",
+      "icao": "WAKK",
+      "name": "Mopah International Airport",
+      "country": "ID",
+      "lon": 140.419693,
+      "lat": -8.523898,
+      "scheduled": true,
+      "id": "MKQ"
+    },
+    "MKW": {
+      "iata": "MKW",
+      "icao": "WAUU",
+      "name": "Rendani Airport",
+      "country": "ID",
+      "lon": 134.048996,
+      "lat": -0.891833,
+      "scheduled": true,
+      "id": "MKW"
+    },
+    "MLG": {
+      "iata": "MLG",
+      "icao": "WARA",
+      "name": "Abdul Rachman Saleh Airport",
+      "country": "ID",
+      "lon": 112.714233,
+      "lat": -7.929099,
+      "scheduled": true,
+      "id": "MLG"
+    },
+    "MNL": {
+      "iata": "MNL",
+      "icao": "RPLL",
+      "name": "Ninoy Aquino International Airport",
+      "country": "PH",
+      "lon": 121.019997,
+      "lat": 14.5086,
+      "scheduled": true,
+      "id": "MNL"
+    },
+    "MOF": {
+      "iata": "MOF",
+      "icao": "WATC",
+      "name": "Frans Xavier Seda Airport",
+      "country": "ID",
+      "lon": 122.238135,
+      "lat": -8.639514,
+      "scheduled": true,
+      "id": "MOF"
+    },
+    "MOH": {
+      "iata": "MOH",
+      "icao": "WAFO",
+      "name": "Maleo Airport",
+      "country": "ID",
+      "lon": 121.662884,
+      "lat": -2.201143,
+      "scheduled": true,
+      "id": "MOH"
+    },
+    "MPC": {
+      "iata": "MPC",
+      "icao": "WIPU",
+      "name": "Muko Muko Airport",
+      "country": "ID",
+      "lon": 101.087651,
+      "lat": -2.541058,
+      "scheduled": true,
+      "id": "MPC"
+    },
+    "NAH": {
+      "iata": "NAH",
+      "icao": "WAMH",
+      "name": "Naha Airport",
+      "country": "ID",
+      "lon": 125.527162,
+      "lat": 3.68478,
+      "scheduled": true,
+      "id": "NAH"
+    },
+    "NAM": {
+      "iata": "NAM",
+      "icao": "WAPN",
+      "name": "Namniwel Airport",
+      "country": "ID",
+      "lon": 126.976469,
+      "lat": -3.143159,
+      "scheduled": true,
+      "id": "NAM"
+    },
+    "NNG": {
+      "iata": "NNG",
+      "icao": "ZGNN",
+      "name": "Nanning Wuxu International Airport",
+      "country": "CN",
+      "lon": 108.181922,
+      "lat": 22.598071,
+      "scheduled": true,
+      "id": "NNG"
+    },
+    "NPO": {
+      "iata": "NPO",
+      "icao": "WIOG",
+      "name": "Nanga Pinoh Airport",
+      "country": "ID",
+      "lon": 111.746155,
+      "lat": -0.34864,
+      "scheduled": true,
+      "id": "NPO"
+    },
+    "NRT": {
+      "iata": "NRT",
+      "icao": "RJAA",
+      "name": "Narita International Airport",
+      "country": "JP",
+      "lon": 140.388714,
+      "lat": 35.76858,
+      "scheduled": true,
+      "id": "NRT"
+    },
+    "NTX": {
+      "iata": "NTX",
+      "icao": "WIDO",
+      "name": "Ranai Airport",
+      "country": "ID",
+      "lon": 108.388,
+      "lat": 3.90871,
+      "scheduled": true,
+      "id": "NTX"
+    },
+    "OJU": {
+      "iata": "OJU",
+      "icao": "WAFU",
+      "name": "Tanjung Api Airport",
+      "country": "ID",
+      "lon": 121.628625,
+      "lat": -0.865437,
+      "scheduled": true,
+      "id": "OJU"
+    },
+    "OKL": {
+      "iata": "OKL",
+      "icao": "WAJO",
+      "name": "Oksibil Airport",
+      "country": "ID",
+      "lon": 140.6277,
+      "lat": -4.9071,
+      "scheduled": true,
+      "id": "OKL"
+    },
+    "PDG": {
+      "iata": "PDG",
+      "icao": "WIEE",
+      "name": "Minangkabau International Airport",
+      "country": "ID",
+      "lon": 100.280384,
+      "lat": -0.785964,
+      "scheduled": true,
+      "id": "PDG"
+    },
+    "PDO": {
+      "iata": "PDO",
+      "icao": "WIPQ",
+      "name": "Pendopo Airport",
+      "country": "ID",
+      "lon": 103.87999725341797,
+      "lat": -3.2860701084136963,
+      "scheduled": true,
+      "id": "PDO"
+    },
+    "PEK": {
+      "iata": "PEK",
+      "icao": "ZBAA",
+      "name": "Beijing Capital International Airport",
+      "country": "CN",
+      "lon": 116.596702,
+      "lat": 40.077349,
+      "scheduled": true,
+      "id": "PEK"
+    },
+    "PEN": {
+      "iata": "PEN",
+      "icao": "WMKP",
+      "name": "Penang International Airport",
+      "country": "MY",
+      "lon": 100.276185,
+      "lat": 5.296303,
+      "scheduled": true,
+      "id": "PEN"
+    },
+    "PER": {
+      "iata": "PER",
+      "icao": "YPPH",
+      "name": "Perth International Airport",
+      "country": "AU",
+      "lon": 115.96700286865234,
+      "lat": -31.94029998779297,
+      "scheduled": true,
+      "id": "PER"
+    },
+    "PGK": {
+      "iata": "PGK",
+      "icao": "WIKK",
+      "name": "Depati Amir Airport",
+      "country": "ID",
+      "lon": 106.139,
+      "lat": -2.1622,
+      "scheduled": true,
+      "id": "PGK"
+    },
+    "PKN": {
+      "iata": "PKN",
+      "icao": "WAGI",
+      "name": "Iskandar Airport",
+      "country": "ID",
+      "lon": 111.672997,
+      "lat": -2.7052,
+      "scheduled": true,
+      "id": "PKN"
+    },
+    "PKU": {
+      "iata": "PKU",
+      "icao": "WIBB",
+      "name": "Sultan Syarif Kasim II International Airport / Roesmin Nurjadin AFB",
+      "country": "ID",
+      "lon": 101.444321,
+      "lat": 0.458647,
+      "scheduled": true,
+      "id": "PKU"
+    },
+    "PKY": {
+      "iata": "PKY",
+      "icao": "WAGG",
+      "name": "Tjilik Riwut Airport",
+      "country": "ID",
+      "lon": 113.943388,
+      "lat": -2.227146,
+      "scheduled": true,
+      "id": "PKY"
+    },
+    "PLM": {
+      "iata": "PLM",
+      "icao": "WIPP",
+      "name": "Sultan Mahmud Badaruddin II Airport",
+      "country": "ID",
+      "lon": 104.698147,
+      "lat": -2.897653,
+      "scheduled": true,
+      "id": "PLM"
+    },
+    "PLW": {
+      "iata": "PLW",
+      "icao": "WAFF",
+      "name": "Mutiara - SIS Al-Jufrie Airport",
+      "country": "ID",
+      "lon": 119.908647,
+      "lat": -0.916462,
+      "scheduled": true,
+      "id": "PLW"
+    },
+    "PNH": {
+      "iata": "PNH",
+      "icao": "VDPP",
+      "name": "Phnom Penh International Airport",
+      "country": "KH",
+      "lon": 104.844699,
+      "lat": 11.547155,
+      "scheduled": false,
+      "id": "PNH"
+    },
+    "PNK": {
+      "iata": "PNK",
+      "icao": "WIOO",
+      "name": "Supadio International Airport",
+      "country": "ID",
+      "lon": 109.404493,
+      "lat": -0.152258,
+      "scheduled": true,
+      "id": "PNK"
+    },
+    "PSU": {
+      "iata": "PSU",
+      "icao": "WIOP",
+      "name": "Pangsuma Airport",
+      "country": "ID",
+      "lon": 112.940217,
+      "lat": 0.834579,
+      "scheduled": true,
+      "id": "PSU"
+    },
+    "PVG": {
+      "iata": "PVG",
+      "icao": "ZSPD",
+      "name": "Shanghai Pudong International Airport",
+      "country": "CN",
+      "lon": 121.805,
+      "lat": 31.1434,
+      "scheduled": true,
+      "id": "PVG"
+    },
+    "RJM": {
+      "iata": "RJM",
+      "icao": "WASN",
+      "name": "Marinda Airport",
+      "country": "ID",
+      "lon": 130.773535,
+      "lat": -0.424969,
+      "scheduled": true,
+      "id": "RJM"
+    },
+    "RKI": {
+      "iata": "RKI",
+      "icao": "WIEB",
+      "name": "Mentawai Airport",
+      "country": "ID",
+      "lon": 99.7044,
+      "lat": -2.1001,
+      "scheduled": true,
+      "id": "RKI"
+    },
+    "RTG": {
+      "iata": "RTG",
+      "icao": "WATG",
+      "name": "Frans Sales Lega Airport",
+      "country": "ID",
+      "lon": 120.478177,
+      "lat": -8.596171,
+      "scheduled": true,
+      "id": "RTG"
+    },
+    "RTI": {
+      "iata": "RTI",
+      "icao": "WATR",
+      "name": "David Constantijn Saudale Airport",
+      "country": "ID",
+      "lon": 123.076046,
+      "lat": -10.765834,
+      "scheduled": true,
+      "id": "RTI"
+    },
+    "RUH": {
+      "iata": "RUH",
+      "icao": "OERK",
+      "name": "King Khalid International Airport",
+      "country": "SA",
+      "lon": 46.698799,
+      "lat": 24.9576,
+      "scheduled": true,
+      "id": "RUH"
+    },
+    "SGN": {
+      "iata": "SGN",
+      "icao": "VVTS",
+      "name": "Tan Son Nhat International Airport",
+      "country": "VN",
+      "lon": 106.652,
+      "lat": 10.8188,
+      "scheduled": true,
+      "id": "SGN"
+    },
+    "SIN": {
+      "iata": "SIN",
+      "icao": "WSSS",
+      "name": "Singapore Changi Airport",
+      "country": "SG",
+      "lon": 103.994003,
+      "lat": 1.35019,
+      "scheduled": true,
+      "id": "SIN"
+    },
+    "SMQ": {
+      "iata": "SMQ",
+      "icao": "WAGS",
+      "name": "Sampit (H.Asan) Airport",
+      "country": "ID",
+      "lon": 112.974987,
+      "lat": -2.499198,
+      "scheduled": true,
+      "id": "SMQ"
+    },
+    "SOC": {
+      "iata": "SOC",
+      "icao": "WAHQ",
+      "name": "Adisoemarmo International Airport",
+      "country": "ID",
+      "lon": 110.757492,
+      "lat": -7.516044,
+      "scheduled": true,
+      "id": "SOC"
+    },
+    "SOQ": {
+      "iata": "SOQ",
+      "icao": "WASS",
+      "name": "Domine Eduard Osok Airport",
+      "country": "ID",
+      "lon": 131.287,
+      "lat": -0.894,
+      "scheduled": true,
+      "id": "SOQ"
+    },
+    "SQG": {
+      "iata": "SQG",
+      "icao": "WIOS",
+      "name": "Tebelian Airport",
+      "country": "ID",
+      "lon": 111.458049,
+      "lat": -0.045214,
+      "scheduled": true,
+      "id": "SQG"
+    },
+    "SRG": {
+      "iata": "SRG",
+      "icao": "WAHS",
+      "name": "Jenderal Ahmad Yani Airport",
+      "country": "ID",
+      "lon": 110.373244,
+      "lat": -6.970732,
+      "scheduled": true,
+      "id": "SRG"
+    },
+    "SUB": {
+      "iata": "SUB",
+      "icao": "WARR",
+      "name": "Juanda International Airport",
+      "country": "ID",
+      "lon": 112.787003,
+      "lat": -7.37983,
+      "scheduled": true,
+      "id": "SUB"
+    },
+    "SWQ": {
+      "iata": "SWQ",
+      "icao": "WADS",
+      "name": "Sultan Muhammad Kaharuddin III Airport",
+      "country": "ID",
+      "lon": 117.412003,
+      "lat": -8.48904,
+      "scheduled": true,
+      "id": "SWQ"
+    },
+    "SXK": {
+      "iata": "SXK",
+      "icao": "WAPS",
+      "name": "Mathilda Batlayeri Airport",
+      "country": "ID",
+      "lon": 131.337068,
+      "lat": -7.848354,
+      "scheduled": true,
+      "id": "SXK"
+    },
+    "SYD": {
+      "iata": "SYD",
+      "icao": "YSSY",
+      "name": "Sydney Kingsford Smith International Airport",
+      "country": "AU",
+      "lon": 151.177002,
+      "lat": -33.946098,
+      "scheduled": true,
+      "id": "SYD"
+    },
+    "SZB": {
+      "iata": "SZB",
+      "icao": "WMSA",
+      "name": "Sultan Abdul Aziz Shah International Airport",
+      "country": "MY",
+      "lon": 101.549004,
+      "lat": 3.13058,
+      "scheduled": true,
+      "id": "SZB"
+    },
+    "SZX": {
+      "iata": "SZX",
+      "icao": "ZGSZ",
+      "name": "Shenzhen Bao'an International Airport",
+      "country": "CN",
+      "lon": 113.803262,
+      "lat": 22.639474,
+      "scheduled": true,
+      "id": "SZX"
+    },
+    "TAS": {
+      "iata": "TAS",
+      "icao": "UZTT",
+      "name": "Tashkent International Airport",
+      "country": "UZ",
+      "lon": 69.281197,
+      "lat": 41.2579,
+      "scheduled": true,
+      "id": "TAS"
+    },
+    "TBM": {
+      "iata": "TBM",
+      "icao": "WAGT",
+      "name": "Tumbang Samba Airport",
+      "country": "ID",
+      "lon": 113.080984,
+      "lat": -1.469024,
+      "scheduled": true,
+      "id": "TBM"
+    },
+    "TFU": {
+      "iata": "TFU",
+      "icao": "ZUTF",
+      "name": "Chengdu Tianfu International Airport",
+      "country": "CN",
+      "lon": 104.441284,
+      "lat": 30.31252,
+      "scheduled": true,
+      "id": "TFU"
+    },
+    "TIM": {
+      "iata": "TIM",
+      "icao": "WAYY",
+      "name": "Mozes Kilangin Airport",
+      "country": "ID",
+      "lon": 136.887388,
+      "lat": -4.52978,
+      "scheduled": true,
+      "id": "TIM"
+    },
+    "TJG": {
+      "iata": "TJG",
+      "icao": "WAON",
+      "name": "Warukin Airport",
+      "country": "ID",
+      "lon": 115.435997,
+      "lat": -2.21656,
+      "scheduled": true,
+      "id": "TJG"
+    },
+    "TJQ": {
+      "iata": "TJQ",
+      "icao": "WIKT",
+      "name": "H A S Hanandjoeddin International Airport",
+      "country": "ID",
+      "lon": 107.754535,
+      "lat": -2.744109,
+      "scheduled": true,
+      "id": "TJQ"
+    },
+    "TJS": {
+      "iata": "TJS",
+      "icao": "WAGD",
+      "name": "Tanjung Harapan Airport",
+      "country": "ID",
+      "lon": 117.374584,
+      "lat": 2.838139,
+      "scheduled": true,
+      "id": "TJS"
+    },
+    "TKG": {
+      "iata": "TKG",
+      "icao": "WILL",
+      "name": "Radin Inten II International Airport",
+      "country": "ID",
+      "lon": 105.182531,
+      "lat": -5.246803,
+      "scheduled": true,
+      "id": "TKG"
+    },
+    "TLI": {
+      "iata": "TLI",
+      "icao": "WAFL",
+      "name": "Sultan Bantilan Airport",
+      "country": "ID",
+      "lon": 120.793658,
+      "lat": 1.123428,
+      "scheduled": true,
+      "id": "TLI"
+    },
+    "TMC": {
+      "iata": "TMC",
+      "icao": "WATK",
+      "name": "Tambolaka Airport",
+      "country": "ID",
+      "lon": 119.242558,
+      "lat": -9.409224,
+      "scheduled": true,
+      "id": "TMC"
+    },
+    "TMH": {
+      "iata": "TMH",
+      "icao": "WAKT",
+      "name": "Tanah Merah Airport",
+      "country": "ID",
+      "lon": 140.303521,
+      "lat": -6.09669,
+      "scheduled": true,
+      "id": "TMH"
+    },
+    "TNJ": {
+      "iata": "TNJ",
+      "icao": "WIDN",
+      "name": "Raja Haji Fisabilillah International Airport",
+      "country": "ID",
+      "lon": 104.53341,
+      "lat": 0.92397,
+      "scheduled": true,
+      "id": "TNJ"
+    },
+    "TPE": {
+      "iata": "TPE",
+      "icao": "RCTP",
+      "name": "Taiwan Taoyuan International Airport",
+      "country": "TW",
+      "lon": 121.233002,
+      "lat": 25.0777,
+      "scheduled": true,
+      "id": "TPE"
+    },
+    "TRK": {
+      "iata": "TRK",
+      "icao": "WAQQ",
+      "name": "Juwata International Airport / Suharnoko Harbani AFB",
+      "country": "ID",
+      "lon": 117.564169,
+      "lat": 3.325145,
+      "scheduled": true,
+      "id": "TRK"
+    },
+    "TRT": {
+      "iata": "TRT",
+      "icao": "WAFB",
+      "name": "Toraja Airport",
+      "country": "ID",
+      "lon": 119.919104,
+      "lat": -3.184359,
+      "scheduled": true,
+      "id": "TRT"
+    },
+    "TTE": {
+      "iata": "TTE",
+      "icao": "WAEE",
+      "name": "Sultan Babullah Airport",
+      "country": "ID",
+      "lon": 127.381611,
+      "lat": 0.831012,
+      "scheduled": true,
+      "id": "TTE"
+    },
+    "TXE": {
+      "iata": "TXE",
+      "icao": "WITK",
+      "name": "Rembele Airport",
+      "country": "ID",
+      "lon": 96.851943,
+      "lat": 4.72113,
+      "scheduled": true,
+      "id": "TXE"
+    },
+    "UGU": {
+      "iata": "UGU",
+      "icao": "WAYB",
+      "name": "Bilorai Airport",
+      "country": "ID",
+      "lon": 137.031183,
+      "lat": -3.739503,
+      "scheduled": true,
+      "id": "UGU"
+    },
+    "UOL": {
+      "iata": "UOL",
+      "icao": "WAFY",
+      "name": "Buol - Pogogul Airport",
+      "country": "ID",
+      "lon": 121.413358,
+      "lat": 1.102318,
+      "scheduled": true,
+      "id": "UOL"
+    },
+    "UPG": {
+      "iata": "UPG",
+      "icao": "WAAA",
+      "name": "Sultan Hasanuddin International Airport",
+      "country": "ID",
+      "lon": 119.553702,
+      "lat": -5.075539,
+      "scheduled": true,
+      "id": "UPG"
+    },
+    "WGP": {
+      "iata": "WGP",
+      "icao": "WATU",
+      "name": "Umbu Mehang Kunda Airport",
+      "country": "ID",
+      "lon": 120.302002,
+      "lat": -9.66922,
+      "scheduled": true,
+      "id": "WGP"
+    },
+    "WMX": {
+      "iata": "WMX",
+      "icao": "WAVV",
+      "name": "Wamena Airport",
+      "country": "ID",
+      "lon": 138.952417,
+      "lat": -4.097324,
+      "scheduled": true,
+      "id": "WMX"
+    },
+    "WNI": {
+      "iata": "WNI",
+      "icao": "WAWD",
+      "name": "Matahora Airport",
+      "country": "ID",
+      "lon": 123.636233,
+      "lat": -5.292123,
+      "scheduled": true,
+      "id": "WNI"
+    },
+    "XMN": {
+      "iata": "XMN",
+      "icao": "ZSAM",
+      "name": "Xiamen Gaoqi International Airport",
+      "country": "CN",
+      "lon": 118.127454,
+      "lat": 24.543889,
+      "scheduled": true,
+      "id": "XMN"
+    },
+    "YIA": {
+      "iata": "YIA",
+      "icao": "WAHI",
+      "name": "Yogyakarta International Airport",
+      "country": "ID",
+      "lon": 110.057264,
+      "lat": -7.905338,
+      "scheduled": true,
+      "id": "YIA"
+    }
+  },
+  "routes": [
+    {
+      "airport": "MLG",
+      "coordinates": [112.711944, -7.929444],
+      "destination": "Abdulrachman Saleh",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MLG",
+      "coordinates": [112.711944, -7.929444],
+      "destination": "Abdulrachman Saleh",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MLG",
+      "coordinates": [112.711944, -7.929444],
+      "destination": "Abdulrachman Saleh",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SOC",
+      "coordinates": [110.75815, -7.515842],
+      "destination": "Adi Soemarmo",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "SOC",
+      "coordinates": [110.75815, -7.515842],
+      "destination": "Adi Soemarmo",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SOC",
+      "coordinates": [110.75815, -7.515842],
+      "destination": "Adi Soemarmo",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SOC",
+      "coordinates": [110.75815, -7.515842],
+      "destination": "Adi Soemarmo",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "AAP",
+      "coordinates": [117.251389, -0.375556],
+      "destination": "Aji Pangeran Tumenggung Pranoto",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "AAP",
+      "coordinates": [117.251389, -0.375556],
+      "destination": "Aji Pangeran Tumenggung Pranoto",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BWX",
+      "coordinates": [114.340179, -8.310601],
+      "destination": "Banyuwangi",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BWX",
+      "coordinates": [114.340179, -8.310601],
+      "destination": "Banyuwangi",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "BWX",
+      "coordinates": [114.340179, -8.310601],
+      "destination": "Banyuwangi",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Sriwijaya Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PGK",
+      "coordinates": [106.138189, -2.162583],
+      "destination": "Depati Amir",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DHX",
+      "coordinates": [111.947778, -7.755],
+      "destination": "Dhoho",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "GTO",
+      "coordinates": [122.852222, 0.638056],
+      "destination": "Djalaluddin",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "GTO",
+      "coordinates": [122.852222, 0.638056],
+      "destination": "Djalaluddin",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "SOQ",
+      "coordinates": [131.286946, -0.891377],
+      "destination": "Domine Eduard Osok",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SOQ",
+      "coordinates": [131.286946, -0.891377],
+      "destination": "Domine Eduard Osok",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SOQ",
+      "coordinates": [131.286946, -0.891377],
+      "destination": "Domine Eduard Osok",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SOQ",
+      "coordinates": [131.286946, -0.891377],
+      "destination": "Domine Eduard Osok",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KOE",
+      "coordinates": [123.663889, -10.177778],
+      "destination": "El Tari",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "KOE",
+      "coordinates": [123.663889, -10.177778],
+      "destination": "El Tari",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BKS",
+      "coordinates": [102.339444, -3.861111],
+      "destination": "Fatmawati Soekarno",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BKS",
+      "coordinates": [102.339444, -3.861111],
+      "destination": "Fatmawati Soekarno",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "BKS",
+      "coordinates": [102.339444, -3.861111],
+      "destination": "Fatmawati Soekarno",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BKS",
+      "coordinates": [102.339444, -3.861111],
+      "destination": "Fatmawati Soekarno",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TJQ",
+      "coordinates": [107.753056, -2.745278],
+      "destination": "H. A. S. Hanandjoeddin",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "TJQ",
+      "coordinates": [107.753056, -2.745278],
+      "destination": "H. A. S. Hanandjoeddin",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TJQ",
+      "coordinates": [107.753056, -2.745278],
+      "destination": "H. A. S. Hanandjoeddin",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "TJQ",
+      "coordinates": [107.753056, -2.745278],
+      "destination": "H. A. S. Hanandjoeddin",
+      "airline": "Sriwijaya Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SMQ",
+      "coordinates": [112.975431, -2.499542],
+      "destination": "H. Asan",
+      "airline": "Nam Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KDI",
+      "coordinates": [122.408611, -4.084167],
+      "destination": "Haluoleo",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "KDI",
+      "coordinates": [122.408611, -4.084167],
+      "destination": "Haluoleo",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Nam Air",
+      "kind": "domestik",
+      "frequency": ["2x / minggu"]
+    },
+    {
+      "airport": "BTH",
+      "coordinates": [104.115372, 1.123425],
+      "destination": "Hang Nadim",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "BBN Airlines Indonesia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["51x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["35x / minggu", "24x / minggu", "3x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["56x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["105x / minggu"]
+    },
+    {
+      "airport": "DPS",
+      "coordinates": [115.169167, -8.7475],
+      "destination": "I Gusti Ngurah Rai",
+      "airline": "TransNusa",
+      "kind": "domestik",
+      "frequency": ["35x / minggu", "21x / minggu"]
+    },
+    {
+      "airport": "PKN",
+      "coordinates": [111.687722, -2.718472],
+      "destination": "Iskandar",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PKN",
+      "coordinates": [111.687722, -2.718472],
+      "destination": "Iskandar",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "PKN",
+      "coordinates": [111.687722, -2.718472],
+      "destination": "Iskandar",
+      "airline": "Nam Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SRG",
+      "coordinates": [110.373542, -6.97105],
+      "destination": "Jenderal Ahmad Yani",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["56x / minggu"]
+    },
+    {
+      "airport": "SRG",
+      "coordinates": [110.373542, -6.97105],
+      "destination": "Jenderal Ahmad Yani",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["11x / minggu"]
+    },
+    {
+      "airport": "SRG",
+      "coordinates": [110.373542, -6.97105],
+      "destination": "Jenderal Ahmad Yani",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "SRG",
+      "coordinates": [110.373542, -6.97105],
+      "destination": "Jenderal Ahmad Yani",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "BBN Airlines Indonesia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["105x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["54x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["1x / minggu", "50x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "My Indo Airlines",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SUB",
+      "coordinates": [112.794322, -7.377481],
+      "destination": "Juanda",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "TRK",
+      "coordinates": [117.567217, 3.326878],
+      "destination": "Juwata",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BEJ",
+      "coordinates": [117.43468056, 2.16093056],
+      "destination": "Kalimarau",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KJT",
+      "coordinates": [108.154167, -6.648333],
+      "destination": "Kertajati",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "LBJ",
+      "coordinates": [119.889128, -8.484894],
+      "destination": "Komodo",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "LBJ",
+      "coordinates": [119.889128, -8.484894],
+      "destination": "Komodo",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "LBJ",
+      "coordinates": [119.889128, -8.484894],
+      "destination": "Komodo",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "LBJ",
+      "coordinates": [119.889128, -8.484894],
+      "destination": "Komodo",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["49x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["1x / minggu", "33x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KNO",
+      "coordinates": [98.885278, 3.642222],
+      "destination": "Kualanamu Internasional",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["105x / minggu"]
+    },
+    {
+      "airport": "PDG",
+      "coordinates": [100.286328, -0.788314],
+      "destination": "Minangkabau",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PDG",
+      "coordinates": [100.286328, -0.788314],
+      "destination": "Minangkabau",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PDG",
+      "coordinates": [100.286328, -0.788314],
+      "destination": "Minangkabau",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PDG",
+      "coordinates": [100.286328, -0.788314],
+      "destination": "Minangkabau",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PDG",
+      "coordinates": [100.286328, -0.788314],
+      "destination": "Minangkabau",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["49x / minggu"]
+    },
+    {
+      "airport": "BUU",
+      "coordinates": [102.178611, -1.543333],
+      "destination": "Muara Bungo",
+      "airline": "Nam Air",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "PLW",
+      "coordinates": [119.906446, -0.918555],
+      "destination": "Mutiara Sis Al-Jufri",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PLW",
+      "coordinates": [119.906446, -0.918555],
+      "destination": "Mutiara Sis Al-Jufri",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PLW",
+      "coordinates": [119.906446, -0.918555],
+      "destination": "Mutiara Sis Al-Jufri",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "AMQ",
+      "coordinates": [128.088792, -3.706944],
+      "destination": "Pattimura",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "AMQ",
+      "coordinates": [128.088792, -3.706944],
+      "destination": "Pattimura",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "AMQ",
+      "coordinates": [128.088792, -3.706944],
+      "destination": "Pattimura",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "AMQ",
+      "coordinates": [128.088792, -3.706944],
+      "destination": "Pattimura",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TKG",
+      "coordinates": [105.175556, -5.240556],
+      "destination": "Radin Inten II",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["20x / minggu"]
+    },
+    {
+      "airport": "TKG",
+      "coordinates": [105.175556, -5.240556],
+      "destination": "Radin Inten II",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "TKG",
+      "coordinates": [105.175556, -5.240556],
+      "destination": "Radin Inten II",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["35x / minggu"]
+    },
+    {
+      "airport": "TKG",
+      "coordinates": [105.175556, -5.240556],
+      "destination": "Radin Inten II",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TNJ",
+      "coordinates": [104.530622, 0.921181],
+      "destination": "Raja Haji Fisabilillah",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TNJ",
+      "coordinates": [104.530622, 0.921181],
+      "destination": "Raja Haji Fisabilillah",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TNJ",
+      "coordinates": [104.530622, 0.921181],
+      "destination": "Raja Haji Fisabilillah",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["6x / minggu"]
+    },
+    {
+      "airport": "DTB",
+      "coordinates": [98.994603, 2.261092],
+      "destination": "Raja Sisingamangaraja XII",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DTB",
+      "coordinates": [98.994603, 2.261092],
+      "destination": "Raja Sisingamangaraja XII",
+      "airline": "Indonesia AirAsia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "DTB",
+      "coordinates": [98.994603, 2.261092],
+      "destination": "Raja Sisingamangaraja XII",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MDC",
+      "coordinates": [124.922347, 1.543517],
+      "destination": "Sam Ratulangi",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["35x / minggu"]
+    },
+    {
+      "airport": "MDC",
+      "coordinates": [124.922347, 1.543517],
+      "destination": "Sam Ratulangi",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MDC",
+      "coordinates": [124.922347, 1.543517],
+      "destination": "Sam Ratulangi",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DJJ",
+      "coordinates": [140.512297, -2.571811],
+      "destination": "Sentani",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "DJJ",
+      "coordinates": [140.512297, -2.571811],
+      "destination": "Sentani",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DJJ",
+      "coordinates": [140.512297, -2.571811],
+      "destination": "Sentani",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "LLJ",
+      "coordinates": [102.913911, -3.2901],
+      "destination": "Silampari",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "LLJ",
+      "coordinates": [102.913911, -3.2901],
+      "destination": "Silampari",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "My Indo Airlines",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BPN",
+      "coordinates": [116.893889, -1.267222],
+      "destination": "Sultan Aji Muhammad Sulaiman",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "TTE",
+      "coordinates": [127.380278, 0.831111],
+      "destination": "Sultan Babullah",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TTE",
+      "coordinates": [127.380278, 0.831111],
+      "destination": "Sultan Babullah",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TTE",
+      "coordinates": [127.380278, 0.831111],
+      "destination": "Sultan Babullah",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["63x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["39x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["2x / minggu", "37x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["70x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Sriwijaya Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "UPG",
+      "coordinates": [119.554444, -5.060833],
+      "destination": "Sultan Hasanuddin",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BTJ",
+      "coordinates": [95.420983, 5.52025],
+      "destination": "Sultan Iskandar Muda",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BTJ",
+      "coordinates": [95.420983, 5.52025],
+      "destination": "Sultan Iskandar Muda",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PLM",
+      "coordinates": [104.7, -2.900278],
+      "destination": "Sultan Mahmud Badaruddin II",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "PLM",
+      "coordinates": [104.7, -2.900278],
+      "destination": "Sultan Mahmud Badaruddin II",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["23x / minggu"]
+    },
+    {
+      "airport": "PLM",
+      "coordinates": [104.7, -2.900278],
+      "destination": "Sultan Mahmud Badaruddin II",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["2x / minggu"]
+    },
+    {
+      "airport": "PLM",
+      "coordinates": [104.7, -2.900278],
+      "destination": "Sultan Mahmud Badaruddin II",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PLM",
+      "coordinates": [104.7, -2.900278],
+      "destination": "Sultan Mahmud Badaruddin II",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["56x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PKU",
+      "coordinates": [101.445278, 0.462222],
+      "destination": "Sultan Syarif Kasim II",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "DJB",
+      "coordinates": [103.643056, -1.635556],
+      "destination": "Sultan Thaha",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DJB",
+      "coordinates": [103.643056, -1.635556],
+      "destination": "Sultan Thaha",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DJB",
+      "coordinates": [103.643056, -1.635556],
+      "destination": "Sultan Thaha",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "DJB",
+      "coordinates": [103.643056, -1.635556],
+      "destination": "Sultan Thaha",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DJB",
+      "coordinates": [103.643056, -1.635556],
+      "destination": "Sultan Thaha",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "BBN Airlines Indonesia",
+      "kind": "domestik",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["13x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["49x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Nam Air",
+      "kind": "domestik",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Sriwijaya Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PNK",
+      "coordinates": [109.403175, -0.149114],
+      "destination": "Supadio",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["20x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BDJ",
+      "coordinates": [114.756625, -3.433933],
+      "destination": "Syamsudin Noor",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "PKY",
+      "coordinates": [113.94535, -2.233442],
+      "destination": "Tjilik Riwut",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PKY",
+      "coordinates": [113.94535, -2.233442],
+      "destination": "Tjilik Riwut",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PKY",
+      "coordinates": [113.94535, -2.233442],
+      "destination": "Tjilik Riwut",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "PKY",
+      "coordinates": [113.94535, -2.233442],
+      "destination": "Tjilik Riwut",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "YIA",
+      "coordinates": [110.0575, -7.904167],
+      "destination": "Yogyakarta",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "YIA",
+      "coordinates": [110.0575, -7.904167],
+      "destination": "Yogyakarta",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["10x / minggu"]
+    },
+    {
+      "airport": "YIA",
+      "coordinates": [110.0575, -7.904167],
+      "destination": "Yogyakarta",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "YIA",
+      "coordinates": [110.0575, -7.904167],
+      "destination": "Yogyakarta",
+      "airline": "Pelita Air",
+      "kind": "domestik",
+      "frequency": ["11x / minggu"]
+    },
+    {
+      "airport": "YIA",
+      "coordinates": [110.0575, -7.904167],
+      "destination": "Yogyakarta",
+      "airline": "TransNusa",
+      "kind": "domestik",
+      "frequency": ["12x / minggu"]
+    },
+    {
+      "airport": "LOP",
+      "coordinates": [116.276667, -8.757222],
+      "destination": "Zainuddin Abdul Madjid",
+      "airline": "Batik Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "LOP",
+      "coordinates": [116.276667, -8.757222],
+      "destination": "Zainuddin Abdul Madjid",
+      "airline": "Citilink",
+      "kind": "domestik",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "LOP",
+      "coordinates": [116.276667, -8.757222],
+      "destination": "Zainuddin Abdul Madjid",
+      "airline": "Garuda Indonesia",
+      "kind": "domestik",
+      "frequency": ["11x / minggu"]
+    },
+    {
+      "airport": "LOP",
+      "coordinates": [116.276667, -8.757222],
+      "destination": "Zainuddin Abdul Madjid",
+      "airline": "Lion Air",
+      "kind": "domestik",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "LOP",
+      "coordinates": [116.276667, -8.757222],
+      "destination": "Zainuddin Abdul Madjid",
+      "airline": "Super Air Jet",
+      "kind": "domestik",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "AUH",
+      "coordinates": [54.6474167, 24.4417941],
+      "destination": "Abu Dhabi International Airport",
+      "airline": "Etihad Airways",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "ISL",
+      "coordinates": [28.811379, 40.980339],
+      "destination": "Ataturk Havalimani",
+      "airline": "Turkish Airlines",
+      "kind": "internasional",
+      "frequency": ["9x / minggu"]
+    },
+    {
+      "airport": "CMB",
+      "coordinates": [79.8816718, 7.1801605],
+      "destination": "Bandaranaike International Airport",
+      "airline": "SriLankan Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PEK",
+      "coordinates": [116.6005318, 40.0798614],
+      "destination": "Beijing Capital International Airport",
+      "airline": "Air China",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "BWN",
+      "coordinates": [114.931933, 4.9448545],
+      "destination": "Brunei International Airport",
+      "airline": "Royal Brunei Airlines",
+      "kind": "internasional",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "CAI",
+      "coordinates": [31.3961081, 30.1117872],
+      "destination": "Cairo International",
+      "airline": "EgyptAir",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["35x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Citilink",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["70x / minggu", "24x / minggu", "3x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Jetstar Airways",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "K-Mile Air",
+      "kind": "internasional",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "My Indo Airlines",
+      "kind": "internasional",
+      "frequency": ["6x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Scoot",
+      "kind": "internasional",
+      "frequency": ["17x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "Singapore Airlines",
+      "kind": "internasional",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "SIN",
+      "coordinates": [103.9860266, 1.3544924],
+      "destination": "Changi International Airport",
+      "airline": "TransNusa",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TFU",
+      "coordinates": [104.439279, 30.3141998],
+      "destination": "Chengdu Tianfu International Airport",
+      "airline": "Air China",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "BOM",
+      "coordinates": [72.8602284, 19.090223],
+      "destination": "Chhatrapati Shivaji Maharaj International Airport",
+      "airline": "IndiGo",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "DMK",
+      "coordinates": [100.5993501, 13.9199104],
+      "destination": "Don Mueang International Airport",
+      "airline": "AirAsia Berhad",
+      "kind": "internasional",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DMK",
+      "coordinates": [100.5993501, 13.9199104],
+      "destination": "Don Mueang International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["21x / minggu"]
+    },
+    {
+      "airport": "DMK",
+      "coordinates": [100.5993501, 13.9199104],
+      "destination": "Don Mueang International Airport",
+      "airline": "Thai AirAsia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "DMK",
+      "coordinates": [100.5993501, 13.9199104],
+      "destination": "Don Mueang International Airport",
+      "airline": "Thai Lion Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "DXB",
+      "coordinates": [55.3615739, 25.2566466],
+      "destination": "Dubai International Airport",
+      "airline": "Emirates",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "FOC",
+      "coordinates": [119.667615, 25.930643],
+      "destination": "Fuzhou Changle International Airport",
+      "airline": "Xiamen Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "CAN",
+      "coordinates": [113.305395, 23.3959079],
+      "destination": "Guangzhou Baiyun International Airport",
+      "airline": "China Southern Airlines",
+      "kind": "internasional",
+      "frequency": ["11x / minggu"]
+    },
+    {
+      "airport": "CAN",
+      "coordinates": [113.305395, 23.3959079],
+      "destination": "Guangzhou Baiyun International Airport",
+      "airline": "FedEx Express",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "CAN",
+      "coordinates": [113.305395, 23.3959079],
+      "destination": "Guangzhou Baiyun International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "CAN",
+      "coordinates": [113.305395, 23.3959079],
+      "destination": "Guangzhou Baiyun International Airport",
+      "airline": "TransNusa",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KWL",
+      "coordinates": [110.0444904, 25.2158795],
+      "destination": "Guilin Liangjiang International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "DOH",
+      "coordinates": [51.6117067, 25.2598474],
+      "destination": "Hamad International Airport",
+      "airline": "Qatar Airways",
+      "kind": "internasional",
+      "frequency": ["7x / minggu", "14x / minggu"]
+    },
+    {
+      "airport": "HND",
+      "coordinates": [139.7772637, 35.5493932],
+      "destination": "Haneda International Airport",
+      "airline": "All Nippon Airways",
+      "kind": "internasional",
+      "frequency": ["12x / minggu"]
+    },
+    {
+      "airport": "HND",
+      "coordinates": [139.7772637, 35.5493932],
+      "destination": "Haneda International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "HKG",
+      "coordinates": [113.9111534, 22.3134736],
+      "destination": "Hong Kong International Airport",
+      "airline": "Cathay Pacific",
+      "kind": "internasional",
+      "frequency": ["19x / minggu", "2x / minggu"]
+    },
+    {
+      "airport": "HKG",
+      "coordinates": [113.9111534, 22.3134736],
+      "destination": "Hong Kong International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "ICN",
+      "coordinates": [126.4487646, 37.4493342],
+      "destination": "Incheon International Airport",
+      "airline": "Asiana Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "ICN",
+      "coordinates": [126.4487646, 37.4493342],
+      "destination": "Incheon International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "ICN",
+      "coordinates": [126.4487646, 37.4493342],
+      "destination": "Incheon International Airport",
+      "airline": "Korean Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu", "2x / minggu"]
+    },
+    {
+      "airport": "TAS",
+      "coordinates": [69.2636709, 41.2624703],
+      "destination": "Islam Karimov Tashkent International",
+      "airline": "Uzbekistan Airways",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "JED",
+      "coordinates": [39.1641343, 21.6830042],
+      "destination": "King Abdulaziz International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "JED",
+      "coordinates": [39.1641343, 21.6830042],
+      "destination": "King Abdulaziz International Airport",
+      "airline": "Saudi Arabian Airlines",
+      "kind": "internasional",
+      "frequency": ["29x / minggu"]
+    },
+    {
+      "airport": "RUH",
+      "coordinates": [46.697489, 24.9595982],
+      "destination": "King Khalid International",
+      "airline": "Saudi Arabian Airlines",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "BKI",
+      "coordinates": [116.0486642, 5.923283],
+      "destination": "Kota Kinabalu International",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "AirAsia Berhad",
+      "kind": "internasional",
+      "frequency": ["42x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "AirAsia X",
+      "kind": "internasional",
+      "frequency": ["35x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Atlant-Soyuz Airlines",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Batik Air Malaysia",
+      "kind": "internasional",
+      "frequency": ["28x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Citilink",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "KLM Royal Dutch Airlines",
+      "kind": "internasional",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "Malaysia Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu", "35x / minggu"]
+    },
+    {
+      "airport": "KUL",
+      "coordinates": [101.7017486, 2.7542289],
+      "destination": "Kuala Lumpur International Airport",
+      "airline": "TransNusa",
+      "kind": "internasional",
+      "frequency": ["21x / minggu", "14x / minggu"]
+    },
+    {
+      "airport": "KCH",
+      "coordinates": [110.3390237, 1.4871078],
+      "destination": "Kuching International",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "KMG",
+      "coordinates": [102.9260449, 25.096559],
+      "destination": "Kunming Changshui Innternational Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MFM",
+      "coordinates": [113.586301, 22.1561689],
+      "destination": "Macau International Airport",
+      "airline": "Air Macau",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "MEL",
+      "coordinates": [144.847737, -37.6721745],
+      "destination": "Melbourne International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "MEL",
+      "coordinates": [144.847737, -37.6721745],
+      "destination": "Melbourne International Airport",
+      "airline": "Qantas",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "MCT",
+      "coordinates": [58.2860749, 23.6012525],
+      "destination": "Muscat International",
+      "airline": "Oman Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "NNG",
+      "coordinates": [108.1690833, 22.6096443],
+      "destination": "Nanning Wuxu International",
+      "airline": "Sichuan Airlines",
+      "kind": "internasional",
+      "frequency": ["1x / minggu"]
+    },
+    {
+      "airport": "NRT",
+      "coordinates": [140.3817466, 35.770178],
+      "destination": "Narita International Airport",
+      "airline": "All Nippon Airways",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "NRT",
+      "coordinates": [140.3817466, 35.770178],
+      "destination": "Narita International Airport",
+      "airline": "Japan Airlines",
+      "kind": "internasional",
+      "frequency": ["11x / minggu"]
+    },
+    {
+      "airport": "MNL",
+      "coordinates": [121.0139277, 14.5122791],
+      "destination": "Ninoy Aquino International Airport",
+      "airline": "Cebu Pacific",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MNL",
+      "coordinates": [121.0139277, 14.5122791],
+      "destination": "Ninoy Aquino International Airport",
+      "airline": "Philippine Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "HAN",
+      "coordinates": [105.7904112, 21.2176198],
+      "destination": "Noi Bai International Airport",
+      "airline": "VietJetAir",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PEN",
+      "coordinates": [100.2629012, 5.292778],
+      "destination": "Penang International Airport",
+      "airline": "AirAsia Berhad",
+      "kind": "internasional",
+      "frequency": ["10x / minggu"]
+    },
+    {
+      "airport": "PEN",
+      "coordinates": [100.2629012, 5.292778],
+      "destination": "Penang International Airport",
+      "airline": "AirAsia X",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "PEN",
+      "coordinates": [100.2629012, 5.292778],
+      "destination": "Penang International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "PER",
+      "coordinates": [115.9646743, -31.9385476],
+      "destination": "Perth International Airport",
+      "airline": "Batik Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PER",
+      "coordinates": [115.9646743, -31.9385476],
+      "destination": "Perth International Airport",
+      "airline": "Citilink",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "PER",
+      "coordinates": [115.9646743, -31.9385476],
+      "destination": "Perth International Airport",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["6x / minggu"]
+    },
+    {
+      "airport": "PNH",
+      "coordinates": [104.8424059, 11.5525175],
+      "destination": "Phnom Penh International Airport",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["3x / minggu"]
+    },
+    {
+      "airport": "MED",
+      "coordinates": [39.7119822, 24.5544424],
+      "destination": "Prince Mohammed Bin Abdulaziz International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "MED",
+      "coordinates": [39.7119822, 24.5544424],
+      "destination": "Prince Mohammed Bin Abdulaziz International Airport",
+      "airline": "Saudi Arabian Airlines",
+      "kind": "internasional",
+      "frequency": ["6x / minggu"]
+    },
+    {
+      "airport": "PVG",
+      "coordinates": [121.8056927, 31.1443485],
+      "destination": "Pudong International Airport",
+      "airline": "China Eastern Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "PVG",
+      "coordinates": [121.8056927, 31.1443485],
+      "destination": "Pudong International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["6x / minggu"]
+    },
+    {
+      "airport": "AMS",
+      "coordinates": [4.7724781, 52.3130253],
+      "destination": "Schipol International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["2x / minggu"]
+    },
+    {
+      "airport": "JHB",
+      "coordinates": [103.6630564, 1.635894],
+      "destination": "Senai International",
+      "airline": "Indonesia AirAsia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "JHB",
+      "coordinates": [103.6630564, 1.635894],
+      "destination": "Senai International",
+      "airline": "TransNusa",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SZX",
+      "coordinates": [113.8120311, 22.636828],
+      "destination": "Shenzhen Baoan International",
+      "airline": "China Southern Airlines",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SZB",
+      "coordinates": [101.5538286, 3.1330038],
+      "destination": "Sultan Abdul Aziz Shah",
+      "airline": "Thai Airways",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "BKK",
+      "coordinates": [100.7484893, 13.6931258],
+      "destination": "Suvarnabhumi International Airport",
+      "airline": "Ethiopian Airlines",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "BKK",
+      "coordinates": [100.7484893, 13.6931258],
+      "destination": "Suvarnabhumi International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "BKK",
+      "coordinates": [100.7484893, 13.6931258],
+      "destination": "Suvarnabhumi International Airport",
+      "airline": "Thai Airways",
+      "kind": "internasional",
+      "frequency": ["14x / minggu"]
+    },
+    {
+      "airport": "SYD",
+      "coordinates": [151.1728739, -33.9399596],
+      "destination": "Sydney International Airport",
+      "airline": "Garuda Indonesia",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SYD",
+      "coordinates": [151.1728739, -33.9399596],
+      "destination": "Sydney International Airport",
+      "airline": "Qantas",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TPE",
+      "coordinates": [121.2296474, 25.0772555],
+      "destination": "Taiwan Taoyuan International Airport",
+      "airline": "China Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu", "3x / minggu", "2x / minggu"]
+    },
+    {
+      "airport": "TPE",
+      "coordinates": [121.2296474, 25.0772555],
+      "destination": "Taiwan Taoyuan International Airport",
+      "airline": "EVA Air",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "TPE",
+      "coordinates": [121.2296474, 25.0772555],
+      "destination": "Taiwan Taoyuan International Airport",
+      "airline": "STARLUX Airlines",
+      "kind": "internasional",
+      "frequency": ["5x / minggu"]
+    },
+    {
+      "airport": "SGN",
+      "coordinates": [106.6614549, 10.8161483],
+      "destination": "Tan Son Nhat International Airport",
+      "airline": "FedEx Express",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "SGN",
+      "coordinates": [106.6614549, 10.8161483],
+      "destination": "Tan Son Nhat International Airport",
+      "airline": "VietJetAir",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "SGN",
+      "coordinates": [106.6614549, 10.8161483],
+      "destination": "Tan Son Nhat International Airport",
+      "airline": "Vietnam Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    },
+    {
+      "airport": "XMN",
+      "coordinates": [118.1317877, 24.5390754],
+      "destination": "Xiamen Gaoqi International Airport",
+      "airline": "Shandong Airlines",
+      "kind": "internasional",
+      "frequency": ["4x / minggu"]
+    },
+    {
+      "airport": "XMN",
+      "coordinates": [118.1317877, 24.5390754],
+      "destination": "Xiamen Gaoqi International Airport",
+      "airline": "Xiamen Airlines",
+      "kind": "internasional",
+      "frequency": ["7x / minggu"]
+    }
+  ]
+}

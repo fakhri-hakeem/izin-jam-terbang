@@ -11,6 +11,7 @@ import {
 import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import { airports } from './analysis';
 import type { Airport, Filters, Flow, summarize } from './analysis';
+import type { officialNetwork } from './indonesia';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -75,7 +76,8 @@ export function createMap(options: {
   element: HTMLElement;
   message: HTMLElement;
   data: () => ReturnType<typeof summarize>;
-  mode: () => 'flow' | 'network' | 'routes';
+  mode: () => 'flow' | 'network' | 'routes' | 'official';
+  official: () => ReturnType<typeof officialNetwork> | undefined;
   filters: () => Filters;
   selectAirport: (id: string) => void;
   describe: (text: string) => void;
@@ -119,10 +121,18 @@ export function createMap(options: {
   const update = () => {
     if (!styleReady) return;
     tooltip.remove();
-    const stats = options.data();
     const mode = options.mode();
+    const official = mode === 'official' ? options.official() : undefined;
+    const stats = official ?? options.data();
+    const officialLocations = new Map(
+      official?.locations.map((airport) => [airport.id, airport]),
+    );
+    const endpoint = (id: string): [number, number] => {
+      const airport = officialLocations.get(id);
+      return airport ? [airport.lon, airport.lat] : position(id);
+    };
     const filters = options.filters();
-    const airport = airports[filters.airport];
+    const airport = official ? undefined : airports[filters.airport];
     const range =
       airport && filters.radius
         ? geometry(airport.lon, airport.lat, filters.radius)
@@ -144,19 +154,25 @@ export function createMap(options: {
         paint: { 'line-color': '#085a91', 'line-dasharray': [2, 2] },
       });
     }
-    if (!stats.flows.length) {
+    if (!stats.locations.length) {
       overlay.setProps({ layers: [] });
       return;
     }
     const flowText = (flow: Flow) =>
-      flow.origin +
-      ' → ' +
-      flow.dest +
-      ' · ' +
-      flow.count +
-      ' penerbangan · ' +
-      Math.round(flow.km).toLocaleString('id-ID') +
-      ' km · estimasi lingkaran besar';
+      official
+        ? 'CGK → ' +
+          flow.dest +
+          ' · ' +
+          official.labels.get(flow.dest) +
+          ' · rute terdaftar DJPU · estimasi lingkaran besar'
+        : flow.origin +
+          ' → ' +
+          flow.dest +
+          ' · ' +
+          flow.count +
+          ' penerbangan · ' +
+          Math.round(flow.km).toLocaleString('id-ID') +
+          ' km · estimasi lingkaran besar';
     const degree = new Map(
       stats.hubs.map((hub) => [hub.id, hub.neighbors.size]),
     );
@@ -175,21 +191,21 @@ export function createMap(options: {
           greatCircle: true,
           getHeight: 0,
           numSegments: 96,
-          getSourcePosition: (flow) => position(flow.origin),
-          getTargetPosition: (flow) => position(flow.dest),
+          getSourcePosition: (flow) => endpoint(flow.origin),
+          getTargetPosition: (flow) => endpoint(flow.dest),
           getWidth: (flow) =>
             routeArcWidth(flow.count, maxCount) *
             (mode === 'network' ? 0.8 : 1),
           getSourceColor: (flow) =>
-            dark ? [111, 194, 250, alpha(flow)] : [23, 80, 157, alpha(flow)],
+            dark ? [111, 194, 250, alpha(flow)] : [17, 87, 134, alpha(flow)],
           getTargetColor: (flow) =>
             mode === 'flow'
               ? dark
                 ? [100, 240, 204, alpha(flow)]
-                : [0, 118, 111, alpha(flow)]
+                : [10, 120, 127, alpha(flow)]
               : dark
                 ? [111, 194, 250, alpha(flow)]
-                : [23, 80, 157, alpha(flow)],
+                : [10, 120, 127, alpha(flow)],
           updateTriggers: {
             getWidth: [maxCount, mode],
             getSourceColor: [stats, dark],
@@ -234,14 +250,22 @@ export function createMap(options: {
             else tooltip.remove();
           },
           onClick: ({ object }) => {
-            if (object) options.selectAirport(object.id);
+            if (!object) return;
+            if (official)
+              options.describe(
+                object.id + ' · ' + object.name + ' · referensi OurAirports',
+              );
+            else options.selectAirport(object.id);
           },
         }),
       ],
     });
   };
   const fit = () => {
-    const locations = options.data().locations;
+    const locations =
+      (options.mode() === 'official'
+        ? options.official()?.locations
+        : undefined) ?? options.data().locations;
     if (!locations.length) return;
     const bounds = new LngLatBounds();
     for (const airport of locations) bounds.extend([airport.lon, airport.lat]);
@@ -288,6 +312,14 @@ export function createMap(options: {
     update,
     fit,
     changeTheme,
+    focusIndonesia: () =>
+      map.fitBounds(
+        [
+          [95, -11],
+          [141, 7],
+        ],
+        { padding: 36, duration: 0 },
+      ),
     focus: (id: string) =>
       map.jumpTo({ center: position(id), zoom: Math.max(3, map.getZoom()) }),
   };

@@ -85,6 +85,9 @@
                 <option value="flow">Arus penerbangan</option>
                 <option value="network">Jaringan bandara</option>
                 <option value="routes">Rute lingkaran besar</option>
+                <option value="official" disabled>
+                  Jaringan resmi Soekarno-Hatta
+                </option>
               </select>
             </div>
             <div class="map" id="map" aria-label="Peta penerbangan interaktif">
@@ -119,6 +122,56 @@
           </aside>
         </div>
       </section>
+      <details id="official-panel" class="panel method">
+        <summary>Data Indonesia · Soekarno-Hatta (CGK / WIII)</summary>
+        <p>
+          Jaringan yang tercantum di portal DJPU. Frekuensi pada tabel mengikuti
+          publikasi DJPU. Data ini tidak menunjukkan penerbangan yang
+          benar-benar beroperasi atau posisi pesawat.
+        </p>
+        <p>
+          <a href="https://hubud.kemenhub.go.id/bandara/222">Portal DJPU</a> ·
+          <a href="https://ourairports.com/data/">Koordinat OurAirports</a> ·
+          <span id="official-time" role="status"
+            >Buka panel untuk memuat data.</span
+          >
+        </p>
+        <div id="official-content" hidden>
+          <form class="filters" id="official-filters">
+            <div class="field">
+              <label for="official-kind">Cakupan rute</label
+              ><select id="official-kind">
+                <option value="">Semua rute</option>
+                <option value="domestik">Domestik</option>
+                <option value="internasional">Internasional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="official-carrier">Maskapai terdaftar</label
+              ><select id="official-carrier">
+                <option value="">Semua maskapai</option>
+              </select>
+            </div>
+            <button id="official-show" type="button" class="secondary">
+              Fokus ke CGK di peta
+            </button>
+          </form>
+          <p id="official-count" role="status"></p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tujuan</th>
+                  <th>Maskapai</th>
+                  <th>Cakupan</th>
+                  <th>Frekuensi DJPU</th>
+                </tr>
+              </thead>
+              <tbody id="official-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
       <section
         class="analysis"
         id="analysis"

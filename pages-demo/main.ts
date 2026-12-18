@@ -76,13 +76,23 @@ const labels = {
   flow: 'Lengkungan lingkaran besar. Garis lebih tebal menunjukkan lebih banyak penerbangan searah.',
   network: 'Ukuran simpul menunjukkan jumlah bandara yang terhubung langsung.',
   routes: 'Garis menunjukkan jalur lingkaran besar antara bandara.',
+  official:
+    'Jaringan terdaftar DJPU dari CGK · lengkungan estimasi lingkaran besar.',
 };
+let official: typeof import('./indonesia') | undefined;
+let loadingOfficial = false;
+const officialData = () =>
+  official?.officialNetwork(
+    select('official-kind').value,
+    select('official-carrier').value,
+  );
 let view:
   | {
       update: () => void;
       fit: () => void;
       focus: (airport: string) => void;
       changeTheme: () => void;
+      focusIndonesia: () => void;
     }
   | undefined;
 const getMode = () => select('layer').value as keyof typeof labels;
@@ -134,9 +144,12 @@ function render() {
   );
   if (!selected.length)
     byId('rank').append(make('li', 'Tidak ada rute yang cocok.'));
-  byId('selection').textContent = selected.length
-    ? 'Pilih bandara atau rute untuk melihat rincian.'
-    : 'Tidak ada penerbangan yang cocok dengan penyaring.';
+  byId('selection').textContent =
+    getMode() === 'official'
+      ? 'Jaringan resmi CGK. Penyaring jaringan berada di panel Data Indonesia.'
+      : selected.length
+        ? 'Pilih bandara atau rute untuk melihat rincian.'
+        : 'Tidak ada penerbangan yang cocok dengan penyaring.';
   const max = Math.max(1, ...stats.months);
   byId('months').replaceChildren(
     ...stats.months.map((count, index) => {
@@ -221,6 +234,74 @@ byId('filters').addEventListener('change', () => {
 });
 byId('filters').addEventListener('reset', () => setTimeout(render));
 select('layer').addEventListener('change', render);
+function renderOfficial() {
+  const data = officialData();
+  if (!data) return;
+  byId('official-count').textContent =
+    format(data.records.length) +
+    ' entri rute dan maskapai · ' +
+    format(data.flows.length) +
+    ' tujuan pada peta.';
+  byId('official-rows').replaceChildren(
+    ...data.records.map((record) =>
+      row(
+        record.destination + (record.airport ? ' · ' + record.airport : ''),
+        record.airline,
+        record.kind === 'domestik' ? 'Domestik' : 'Internasional',
+        record.frequency.join(' / '),
+      ),
+    ),
+  );
+  view?.update();
+}
+byId<HTMLDetailsElement>('official-panel').addEventListener(
+  'toggle',
+  async (event) => {
+    if (
+      !(event.currentTarget as HTMLDetailsElement).open ||
+      official ||
+      loadingOfficial
+    )
+      return;
+    loadingOfficial = true;
+    byId('official-time').textContent = 'Memuat jaringan resmi…';
+    try {
+      official = await import('./indonesia');
+      const carriers = [
+        ...new Set(official.indonesia.routes.map((row) => row.airline)),
+      ].sort((a, b) => a.localeCompare(b, 'id'));
+      for (const carrier of carriers) option('official-carrier', carrier);
+      select('layer').querySelector<HTMLOptionElement>(
+        'option[value="official"]',
+      )!.disabled = false;
+      byId('official-content').hidden = false;
+      byId('official-time').textContent =
+        'Diambil ' +
+        new Intl.DateTimeFormat('id-ID', {
+          dateStyle: 'long',
+          timeStyle: 'short',
+          timeZone: 'Asia/Jakarta',
+        }).format(new Date(official.indonesia.retrievedAt)) +
+        ' WIB';
+      renderOfficial();
+    } catch {
+      byId('official-time').textContent =
+        'Data belum dapat dimuat. Tutup dan buka kembali panel untuk mencoba lagi.';
+    } finally {
+      loadingOfficial = false;
+    }
+  },
+);
+byId('official-filters').addEventListener('submit', (event) =>
+  event.preventDefault(),
+);
+byId('official-filters').addEventListener('change', renderOfficial);
+byId('official-show').addEventListener('click', () => {
+  select('layer').value = 'official';
+  render();
+  view?.focusIndonesia();
+  byId('atlas').scrollIntoView();
+});
 byId('fit').addEventListener('click', () => view?.fit());
 const dark = () => document.documentElement.dataset.theme === 'dark';
 const applyTheme = (enabled: boolean) => {
@@ -242,6 +323,7 @@ void import('./map')
       message: byId('map-message'),
       data: () => summarize(filterFlights(readFilters())),
       mode: getMode,
+      official: officialData,
       dark,
       filters: readFilters,
       selectAirport,

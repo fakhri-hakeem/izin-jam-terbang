@@ -80,6 +80,40 @@ try {
         /Lapisan visual tidak dapat digambar|Peta tidak dapat dimuat/,
       ),
     ).toBeHidden();
+    await page
+      .getByText('Data Indonesia · Soekarno-Hatta (CGK / WIII)', {
+        exact: true,
+      })
+      .click();
+    await expect(page.locator('#official-time')).toContainText(' WIB');
+    await expect(page.getByLabel('Lapisan peta')).toHaveValue('routes');
+    await page.getByLabel('Cakupan rute').selectOption('domestik');
+    await expect(page.locator('#official-rows tr').first()).toContainText(
+      'Domestik',
+    );
+    await page.getByLabel('Cakupan rute').selectOption('internasional');
+    await expect(page.locator('#official-rows tr').first()).toContainText(
+      'Internasional',
+    );
+    await page.getByRole('button', { name: 'Fokus ke CGK di peta' }).click();
+    await expect(page.getByLabel('Lapisan peta')).toHaveValue('official');
+    await expect(page.locator('#legend')).toContainText(
+      'Jaringan terdaftar DJPU',
+    );
+    await expect(
+      page.getByText('65 dari 65 penerbangan contoh.'),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    if (width === 1440 && process.env.IJT_SCREENSHOTS) {
+      await page
+        .waitForLoadState('networkidle', { timeout: 10000 })
+        .catch(() => {});
+      await page
+        .locator('#map')
+        .screenshot({ path: process.env.IJT_SCREENSHOTS + '/network-cgk.png' });
+    }
     expect(errors).toEqual([]);
     console.log(width + ' px · peta, lapisan, penyaring, dan tabel lulus');
     await page.close();

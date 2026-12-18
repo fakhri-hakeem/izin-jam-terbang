@@ -10,6 +10,8 @@
 
 Atlas memakai 65 penerbangan sintetis dari AirTrail dan koordinat referensi OurAirports. MapLibre dan deck.gl menggambar arus searah sebagai lengkungan lingkaran besar, dengan ketebalan sesuai frekuensi dan transparansi di simpul padat. Atlas tidak memuat lintasan ADS-B terekam. Penyaring tahun, maskapai, bandara, dan radius memperbarui peta, grafik bulanan, metrik, dan tabel. Pengelolaan data, akun, dan impor tersedia di aplikasi utama.
 
+Buka panel **Data Indonesia · Soekarno-Hatta (CGK / WIII)** untuk jaringan domestik dan internasional dari [portal DJPU](https://hubud.kemenhub.go.id/bandara/222). Panel memuat tabel frekuensi terdaftar, pilihan maskapai, waktu pengambilan data, serta lapisan peta opsional. Statistik di tampilan utama tetap berasal dari dataset contoh.
+
 ```powershell
 bun install --frozen-lockfile
 bun test pages-demo

@@ -14,6 +14,10 @@ Atlas menghitung jarak lingkaran besar, arus searah, jumlah penerbangan per bula
 
 Workflow `ijt-pages.yml` memeriksa dataset, tipe, tes analisis, dan build. Sesudah publikasi, job terpisah menguji URL Pages pada Chromium dengan lebar 320, 375, 768, 1024, dan 1440 piksel. Paket peta dimuat terpisah dari tabel dan grafik. Peta dasar berasal dari OpenFreeMap sehingga detail geografis bergantung pada koneksi ke penyedia tile.
 
+Panel opsional Soekarno-Hatta memuat daftar rute domestik dan internasional DJPU. Snapshot diambil saat build dan refresh terjadwal berjalan setiap hari. Generator menggabungkan entri tujuan dan maskapai yang sama, mempertahankan nilai frekuensi sebagaimana tercantum, lalu mencocokkan posisi tujuan dengan OurAirports. Baris tanpa kecocokan yang meyakinkan tetap dapat dibaca di tabel. Setiap tujuan yang cocok muncul sebagai satu lengkungan estimasi. Apabila sumber gagal atau struktur berubah, workflow memakai snapshot yang sudah tersimpan. Waktu yang ditampilkan adalah waktu pengambilan data. Lapisan ini tidak mengukur lalu lintas aktual, riwayat pergerakan, atau lintasan ADS-B.
+
+Untuk memperbarui snapshot tersimpan secara manual, jalankan `python pages-demo/refresh-indonesia.py` dan periksa perubahan sebelum commit. Riwayat OpenSky belum digunakan karena penggunaan REST API secara operasional memerlukan persetujuan tertulis penyedia.
+
 ## Arsitektur
 
 | Bagian | Implementasi |

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '35 1 * * *'
 
 permissions:
   contents: read
@@ -26,6 +28,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun pages-demo/export-flights.ts --check
       - run: bunx tsc -p pages-demo/tsconfig.json
+      - name: Perbarui snapshot DJPU dan OurAirports
+        run: python3 pages-demo/refresh-indonesia.py || echo "::warning::Sumber tidak tersedia; menerbitkan snapshot yang telah diverifikasi."
       - run: bun test pages-demo
       - run: bun run build:pages
       - uses: actions/upload-pages-artifact@v3
