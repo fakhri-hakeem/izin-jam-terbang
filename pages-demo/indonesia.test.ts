@@ -34,3 +34,12 @@ test('jaringan menduplikasi nol garis untuk tujuan sama dan filter kosong tetap 
   expect(none.flows).toEqual([]);
   expect(none.locations.map((airport) => airport.id)).toEqual(['CGK']);
 });
+
+test('penyaring tujuan dan cakupan dapat digabung tanpa menghilangkan CGK', () => {
+  const domestic = officialNetwork('domestik', '', 'DPS');
+  expect(domestic.flows.map(({ dest }) => dest)).toEqual(['DPS']);
+  expect(domestic.records.every(({ airport }) => airport === 'DPS')).toBe(true);
+  expect(
+    officialNetwork('internasional', '', 'DPS').locations.map(({ id }) => id),
+  ).toEqual(['CGK']);
+});

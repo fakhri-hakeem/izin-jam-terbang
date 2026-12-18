@@ -8,6 +8,8 @@ import {
   years,
 } from './analysis';
 import type { Filters } from './analysis';
+import { indonesia, officialNetwork } from './indonesia';
+import { setupObservations } from './observations';
 import './style.css';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) =>
@@ -76,15 +78,15 @@ const labels = {
   flow: 'Lengkungan lingkaran besar. Garis lebih tebal menunjukkan lebih banyak penerbangan searah.',
   network: 'Ukuran simpul menunjukkan jumlah bandara yang terhubung langsung.',
   routes: 'Garis menunjukkan jalur lingkaran besar antara bandara.',
+  adsb: 'Posisi pesawat terpantau sekitar CGK · sumber ADS-B.lol.',
   official:
     'Jaringan terdaftar DJPU dari CGK · lengkungan estimasi lingkaran besar.',
 };
-let official: typeof import('./indonesia') | undefined;
-let loadingOfficial = false;
 const officialData = () =>
-  official?.officialNetwork(
+  officialNetwork(
     select('official-kind').value,
     select('official-carrier').value,
+    select('official-airport').value,
   );
 let view:
   | {
@@ -93,6 +95,7 @@ let view:
       focus: (airport: string) => void;
       changeTheme: () => void;
       focusIndonesia: () => void;
+      focusTraffic: () => void;
     }
   | undefined;
 const getMode = () => select('layer').value as keyof typeof labels;
@@ -104,6 +107,48 @@ const selectAirport = (id: string) => {
 };
 
 function render() {
+  const mode = getMode();
+  const demo = mode !== 'official' && mode !== 'adsb';
+  byId('filters').hidden = !demo;
+  byId('demo-content').hidden = !demo;
+  byId('official-filters').hidden = demo;
+  byId('legend').textContent = labels[mode];
+  if (demo) renderDemo();
+  else if (mode === 'official') {
+    renderOfficial();
+    byId('selection').textContent =
+      'Pilih bandara atau rute terdaftar untuk melihat rincian.';
+  } else {
+    byId('summary-source').textContent = 'CUPLIKAN POSISI ADS-B.LOL';
+    byId('rank-title').textContent = 'Cakupan pengamatan';
+    renderMetrics([
+      [
+        'Posisi terpantau',
+        observations.aircraft().length
+          ? format(observations.aircraft().length)
+          : '—',
+      ],
+    ]);
+    byId('rank').replaceChildren(make('li', observations.adsbText()));
+    byId('selection').textContent =
+      'Pilih titik pesawat untuk melihat posisi yang terpantau.';
+  }
+  view?.update();
+}
+
+function renderMetrics(metrics: string[][]) {
+  byId('metrics').replaceChildren(
+    ...metrics.map(([label, value]) => {
+      const div = document.createElement('div');
+      div.append(make('dt', label!), make('dd', value!));
+      return div;
+    }),
+  );
+}
+
+function renderDemo() {
+  byId('summary-source').textContent = 'DATA CONTOH · ANALISIS DI BROWSER';
+  byId('rank-title').textContent = 'Rute tersibuk pada data contoh';
   const filters = readFilters();
   select('radius').disabled = !filters.airport;
   const selected = filterFlights(filters);
@@ -114,14 +159,7 @@ function render() {
     ['Bandara', format(stats.hubs.length)],
     ['Total jarak', format(stats.km) + ' km'],
   ];
-  byId('metrics').replaceChildren(
-    ...metrics.map(([label, value]) => {
-      const div = document.createElement('div');
-      div.append(make('dt', label!), make('dd', value!));
-      return div;
-    }),
-  );
-  byId('legend').textContent = labels[getMode()];
+  renderMetrics(metrics);
   byId('rank').replaceChildren(
     ...stats.flows.slice(0, 5).map((flow) => {
       const li = document.createElement('li');
@@ -144,12 +182,9 @@ function render() {
   );
   if (!selected.length)
     byId('rank').append(make('li', 'Tidak ada rute yang cocok.'));
-  byId('selection').textContent =
-    getMode() === 'official'
-      ? 'Jaringan resmi CGK. Penyaring jaringan berada di panel Data Indonesia.'
-      : selected.length
-        ? 'Pilih bandara atau rute untuk melihat rincian.'
-        : 'Tidak ada penerbangan yang cocok dengan penyaring.';
+  byId('selection').textContent = selected.length
+    ? 'Pilih bandara atau rute untuk melihat rincian.'
+    : 'Tidak ada penerbangan yang cocok dengan penyaring.';
   const max = Math.max(1, ...stats.months);
   byId('months').replaceChildren(
     ...stats.months.map((count, index) => {
@@ -224,7 +259,6 @@ function render() {
       ),
     ),
   );
-  view?.update();
 }
 
 byId('filters').addEventListener('submit', (event) => event.preventDefault());
@@ -233,10 +267,14 @@ byId('filters').addEventListener('change', () => {
   render();
 });
 byId('filters').addEventListener('reset', () => setTimeout(render));
-select('layer').addEventListener('change', render);
+select('layer').addEventListener('change', () => {
+  render();
+  if (getMode() === 'official') view?.focusIndonesia();
+  else if (getMode() === 'adsb') view?.focusTraffic();
+  else view?.fit();
+});
 function renderOfficial() {
   const data = officialData();
-  if (!data) return;
   byId('official-count').textContent =
     format(data.records.length) +
     ' entri rute dan maskapai · ' +
@@ -252,50 +290,86 @@ function renderOfficial() {
       ),
     ),
   );
-  view?.update();
+  if (getMode() !== 'official') return;
+  byId('summary-source').textContent = 'JARINGAN TERDAFTAR DJPU';
+  byId('rank-title').textContent = 'Tujuan menurut jumlah maskapai';
+  renderMetrics([
+    ['Entri rute dan maskapai', format(data.records.length)],
+    ['Tujuan terpetakan', format(data.flows.length)],
+    [
+      'Maskapai terdaftar',
+      format(new Set(data.records.map(({ airline }) => airline)).size),
+    ],
+    ['Bandara acuan', 'CGK'],
+  ]);
+  const byDestination = new Map<string, Set<string>>();
+  for (const { airport, airline } of data.records) {
+    if (!airport) continue;
+    const operators = byDestination.get(airport) ?? new Set<string>();
+    operators.add(airline);
+    byDestination.set(airport, operators);
+  }
+  byId('rank').replaceChildren(
+    ...[...byDestination]
+      .sort(
+        ([a, left], [b, right]) => right.size - left.size || a.localeCompare(b),
+      )
+      .slice(0, 5)
+      .map(([id, operators]) => {
+        const li = document.createElement('li');
+        const button = make('button', 'CGK → ' + id);
+        button.addEventListener('click', () => {
+          select('official-airport').value = id;
+          render();
+          view?.fit();
+        });
+        li.append(button, make('span', format(operators.size)));
+        return li;
+      }),
+  );
+  if (!data.records.length)
+    byId('rank').append(make('li', 'Tidak ada entri yang cocok.'));
 }
-byId<HTMLDetailsElement>('official-panel').addEventListener(
-  'toggle',
-  async (event) => {
-    if (
-      !(event.currentTarget as HTMLDetailsElement).open ||
-      official ||
-      loadingOfficial
-    )
-      return;
-    loadingOfficial = true;
-    byId('official-time').textContent = 'Memuat jaringan resmi…';
-    try {
-      official = await import('./indonesia');
-      const carriers = [
-        ...new Set(official.indonesia.routes.map((row) => row.airline)),
-      ].sort((a, b) => a.localeCompare(b, 'id'));
-      for (const carrier of carriers) option('official-carrier', carrier);
-      select('layer').querySelector<HTMLOptionElement>(
-        'option[value="official"]',
-      )!.disabled = false;
-      byId('official-content').hidden = false;
-      byId('official-time').textContent =
-        'Diambil ' +
-        new Intl.DateTimeFormat('id-ID', {
-          dateStyle: 'long',
-          timeStyle: 'short',
-          timeZone: 'Asia/Jakarta',
-        }).format(new Date(official.indonesia.retrievedAt)) +
-        ' WIB';
-      renderOfficial();
-    } catch {
-      byId('official-time').textContent =
-        'Data belum dapat dimuat. Tutup dan buka kembali panel untuk mencoba lagi.';
-    } finally {
-      loadingOfficial = false;
-    }
+
+for (const carrier of [
+  ...new Set(indonesia.routes.map(({ airline }) => airline)),
+].sort((a, b) => a.localeCompare(b, 'id')))
+  option('official-carrier', carrier);
+for (const [id, label] of [...officialData().labels].sort(([a], [b]) =>
+  a.localeCompare(b),
+))
+  option('official-airport', id, id + ' · ' + label);
+byId('official-content').hidden = false;
+byId('official-time').textContent =
+  'Diambil ' +
+  new Intl.DateTimeFormat('id-ID', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    timeZone: 'Asia/Jakarta',
+  }).format(new Date(indonesia.retrievedAt)) +
+  ' WIB';
+
+const observations = setupObservations({
+  airportNames: new Map(
+    Object.values(indonesia.airports).map((airport) => [airport.icao, airport]),
+  ),
+  onUpdate: () => {
+    if (getMode() === 'adsb') render();
   },
-);
+});
+byId('adsb-show').addEventListener('click', () => {
+  select('layer').value = 'adsb';
+  render();
+  view?.focusTraffic();
+  byId('atlas').scrollIntoView();
+});
 byId('official-filters').addEventListener('submit', (event) =>
   event.preventDefault(),
 );
-byId('official-filters').addEventListener('change', renderOfficial);
+byId('official-filters').addEventListener('change', () => {
+  if (getMode() === 'adsb') select('layer').value = 'official';
+  render();
+});
 byId('official-show').addEventListener('click', () => {
   select('layer').value = 'official';
   render();
@@ -324,6 +398,7 @@ void import('./map')
       data: () => summarize(filterFlights(readFilters())),
       mode: getMode,
       official: officialData,
+      aircraft: observations.aircraft,
       dark,
       filters: readFilters,
       selectAirport,

@@ -2,21 +2,22 @@
 
 **WebGIS dan Analisis Penerbangan** — jelajahi jurnal penerbangan melalui peta, rute, serta ringkasan statistik dalam antarmuka berbahasa Indonesia.
 
-**[Atlas statis di GitHub Pages](https://fakhri-hakeem.github.io/izin-jam-terbang/)** adalah target publik untuk visualisasi dan analisis contoh di browser. Build GitHub Pages diterbitkan setelah GitHub Actions diaktifkan.
+**[Atlas statis di GitHub Pages](https://fakhri-hakeem.github.io/izin-jam-terbang/)** menampilkan jaringan penerbangan Indonesia dengan Soekarno-Hatta sebagai bandara acuan.
 
 **[Buka demo aplikasi utama](https://reserve-tourist-shipping-certainly.trycloudflare.com/demo)**. Demo baca saja ini berjalan di Docker Desktop melalui [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). Alamat sementara aktif selama host dan tunnel berjalan.
 
 ### Atlas statis
 
-Atlas memakai 65 penerbangan sintetis dari AirTrail dan koordinat referensi OurAirports. MapLibre dan deck.gl menggambar arus searah sebagai lengkungan lingkaran besar, dengan ketebalan sesuai frekuensi dan transparansi di simpul padat. Atlas tidak memuat lintasan ADS-B terekam. Penyaring tahun, maskapai, bandara, dan radius memperbarui peta, grafik bulanan, metrik, dan tabel. Pengelolaan data, akun, dan impor tersedia di aplikasi utama.
+Peta awal menampilkan jaringan CGK dari [portal DJPU](https://hubud.kemenhub.go.id/bandara/222), dengan koordinat OurAirports, rincian frekuensi terdaftar, serta penyaring bandara tujuan, maskapai, dan cakupan rute. Lapisan demonstrasi AirTrail tetap tersedia melalui pilihan lapisan.
 
-Buka panel **Data Indonesia · Soekarno-Hatta (CGK / WIII)** untuk jaringan domestik dan internasional dari [portal DJPU](https://hubud.kemenhub.go.id/bandara/222). Panel memuat tabel frekuensi terdaftar, pilihan maskapai, waktu pengambilan data, serta lapisan peta opsional. Statistik di tampilan utama tetap berasal dari dataset contoh.
+Bagian analisis menyediakan realisasi keberangkatan Posko Nataru DJPU dan cuplikan posisi ADS-B.lol di sekitar CGK. GitHub Actions menjadwalkan pengambilan cuplikan sekali per jam. Untuk melihat posisi langsung, buka peta atau API penyedia melalui panel ADS-B.lol. Publikasi riwayat OpenSky menunggu lisensi operasional yang mengizinkan redistribusi.
 
 ```powershell
 bun install --frozen-lockfile
 bun test pages-demo
 bunx tsc -p pages-demo/tsconfig.json
 bun run build:pages
+python pages-demo/refresh-observations.py dist-pages/data/observations.json
 bunx vite preview --config pages-demo/vite.config.ts --port 4177
 ```
 

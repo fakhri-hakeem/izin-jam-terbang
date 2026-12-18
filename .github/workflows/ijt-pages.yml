@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '35 1 * * *'
+    - cron: '35 * * * *'
 
 permissions:
   contents: read
@@ -32,6 +32,13 @@ jobs:
         run: python3 pages-demo/refresh-indonesia.py || echo "::warning::Sumber tidak tersedia; menerbitkan snapshot yang telah diverifikasi."
       - run: bun test pages-demo
       - run: bun run build:pages
+      - name: Ambil observasi ADS-B dan realisasi DJPU
+        env:
+          OPENSKY_PUBLICATION_AUTHORIZED: ${{ vars.OPENSKY_PUBLICATION_AUTHORIZED }}
+          OPENSKY_HISTORY_DAYS: ${{ vars.OPENSKY_HISTORY_DAYS }}
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+        run: python3 pages-demo/refresh-observations.py dist-pages/data/observations.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages

@@ -12,6 +12,7 @@ import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import { airports } from './analysis';
 import type { Airport, Filters, Flow, summarize } from './analysis';
 import type { officialNetwork } from './indonesia';
+import type { AircraftPosition } from './observations';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -76,8 +77,9 @@ export function createMap(options: {
   element: HTMLElement;
   message: HTMLElement;
   data: () => ReturnType<typeof summarize>;
-  mode: () => 'flow' | 'network' | 'routes' | 'official';
+  mode: () => 'flow' | 'network' | 'routes' | 'official' | 'adsb';
   official: () => ReturnType<typeof officialNetwork> | undefined;
+  aircraft: () => AircraftPosition[];
   filters: () => Filters;
   selectAirport: (id: string) => void;
   describe: (text: string) => void;
@@ -86,7 +88,7 @@ export function createMap(options: {
   const map = new MapLibreMap({
     container: options.element,
     style: fallback,
-    center: [12, 40],
+    center: [118, -3],
     zoom: 1.25,
     maxZoom: 15,
     attributionControl: false,
@@ -132,7 +134,8 @@ export function createMap(options: {
       return airport ? [airport.lon, airport.lat] : position(id);
     };
     const filters = options.filters();
-    const airport = official ? undefined : airports[filters.airport];
+    const airport =
+      official || mode === 'adsb' ? undefined : airports[filters.airport];
     const range =
       airport && filters.radius
         ? geometry(airport.lon, airport.lat, filters.radius)
@@ -153,6 +156,44 @@ export function createMap(options: {
         source: 'radius',
         paint: { 'line-color': '#085a91', 'line-dasharray': [2, 2] },
       });
+    }
+    if (mode === 'adsb') {
+      overlay.setProps({
+        layers: [
+          new ScatterplotLayer<AircraftPosition>({
+            id: 'adsb-aircraft',
+            data: options.aircraft(),
+            getPosition: (aircraft) => [aircraft.lon, aircraft.lat],
+            radiusUnits: 'pixels',
+            getRadius: 5,
+            getFillColor: options.dark() ? [255, 206, 100] : [157, 80, 11],
+            stroked: true,
+            lineWidthUnits: 'pixels',
+            getLineWidth: 1.5,
+            getLineColor: options.dark() ? [14, 32, 50] : [255, 255, 255],
+            pickable: true,
+            onHover: ({ object, x, y }) => {
+              if (!object) return void tooltip.remove();
+              const altitude =
+                object.altitude === 'ground'
+                  ? 'di darat'
+                  : typeof object.altitude === 'number'
+                    ? object.altitude.toLocaleString('id-ID') + ' kaki'
+                    : 'ketinggian tidak tersedia';
+              tooltip
+                .setLngLat(map.unproject([x, y]))
+                .setText(
+                  (object.callsign || object.id) +
+                    ' · ' +
+                    altitude +
+                    ' · posisi ADS-B.lol',
+                )
+                .addTo(map);
+            },
+          }),
+        ],
+      });
+      return;
     }
     if (!stats.locations.length) {
       overlay.setProps({ layers: [] });
@@ -261,7 +302,24 @@ export function createMap(options: {
       ],
     });
   };
+  const focusIndonesia = () =>
+    map.fitBounds(
+      [
+        [95, -11],
+        [141, 7],
+      ],
+      { padding: 36, duration: 0 },
+    );
+  const focusTraffic = () =>
+    map.fitBounds(
+      [
+        [105.64, -7.13],
+        [107.67, -5.12],
+      ],
+      { padding: 32, duration: 0 },
+    );
   const fit = () => {
+    if (options.mode() === 'adsb') return void focusTraffic();
     const locations =
       (options.mode() === 'official'
         ? options.official()?.locations
@@ -279,7 +337,8 @@ export function createMap(options: {
   map.once('load', () => {
     options.message.hidden = true;
     update();
-    fit();
+    if (options.mode() === 'official') focusIndonesia();
+    else fit();
   });
   let themeRequest = 0;
   const changeTheme = () => {
@@ -312,14 +371,8 @@ export function createMap(options: {
     update,
     fit,
     changeTheme,
-    focusIndonesia: () =>
-      map.fitBounds(
-        [
-          [95, -11],
-          [141, 7],
-        ],
-        { padding: 36, duration: 0 },
-      ),
+    focusIndonesia,
+    focusTraffic,
     focus: (id: string) =>
       map.jumpTo({ center: position(id), zoom: Math.max(3, map.getZoom()) }),
   };

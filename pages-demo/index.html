@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Demonstrasi WebGIS dan analisis penerbangan oleh Fakhri Hakeem, Universitas Indonesia."
+      content="WebGIS penerbangan Indonesia dengan fokus Soekarno-Hatta (CGK / WIII)."
     />
     <link rel="icon" href="./mark.svg" />
     <title>IZIN JAM TERBANG — Atlas Penerbangan</title>
@@ -28,10 +28,10 @@
       <div class="hero">
         <div>
           <p class="eyebrow">WEBGIS · ANALISIS PENERBANGAN</p>
-          <h1>Atlas penerbangan</h1>
+          <h1>Atlas penerbangan Indonesia</h1>
           <p>
-            Jelajahi arus perjalanan, perubahan dari waktu ke waktu, dan
-            hubungan antarbandara.
+            Jelajahi jaringan Soekarno-Hatta (CGK / WIII), realisasi
+            keberangkatan, dan posisi pesawat yang terpantau di sekitarnya.
           </p>
         </div>
         <p class="credit">
@@ -39,7 +39,32 @@
         </p>
       </div>
       <section id="atlas" aria-label="Peta dan penyaring">
-        <form class="filters" id="filters">
+        <form class="filters" id="official-filters">
+          <div class="field">
+            <label for="official-kind">Cakupan rute</label
+            ><select id="official-kind">
+              <option value="">Semua rute</option>
+              <option value="domestik">Domestik</option>
+              <option value="internasional">Internasional</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="official-carrier">Maskapai terdaftar</label
+            ><select id="official-carrier">
+              <option value="">Semua maskapai</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="official-airport">Bandara tujuan</label>
+            <select id="official-airport">
+              <option value="">Semua tujuan dari CGK</option>
+            </select>
+          </div>
+          <button id="official-show" type="button" class="secondary">
+            Fokus ke CGK di peta
+          </button>
+        </form>
+        <form class="filters" id="filters" hidden>
           <div class="field">
             <label for="year">Tahun</label>
             <select id="year" name="year">
@@ -74,20 +99,22 @@
           <div class="map-card">
             <div class="map-bar">
               <div>
-                <strong>Peta pergerakan</strong>
+                <strong>Peta penerbangan</strong>
                 <p id="legend">
-                  Lengkungan estimasi lingkaran besar. Ketebalan mengikuti
-                  frekuensi.
+                  Jaringan terdaftar DJPU dari CGK · estimasi lingkaran besar.
                 </p>
               </div>
               <label class="sr" for="layer">Lapisan peta</label
               ><select id="layer">
-                <option value="flow">Arus penerbangan</option>
-                <option value="network">Jaringan bandara</option>
-                <option value="routes">Rute lingkaran besar</option>
-                <option value="official" disabled>
+                <option value="official" selected>
                   Jaringan resmi Soekarno-Hatta
                 </option>
+                <option value="adsb">Posisi pesawat ADS-B</option>
+                <optgroup label="Data demonstrasi AirTrail">
+                  <option value="flow">Arus penerbangan contoh</option>
+                  <option value="network">Jaringan bandara contoh</option>
+                  <option value="routes">Rute lingkaran besar contoh</option>
+                </optgroup>
               </select>
             </div>
             <div class="map" id="map" aria-label="Peta penerbangan interaktif">
@@ -109,15 +136,15 @@
               </button>
             </div>
             <p class="map-provenance">
-              Garis peta merupakan estimasi lingkaran besar. Atlas ini tidak
-              memuat lintasan ADS-B terekam.
+              Lengkungan menunjukkan estimasi lingkaran besar. Titik ADS-B
+              menunjukkan posisi terpantau di sekitar CGK.
             </p>
           </div>
           <aside class="panel summary" aria-labelledby="summary-heading">
-            <p class="eyebrow">DATA CONTOH · ANALISIS DI BROWSER</p>
+            <p class="eyebrow" id="summary-source">JARINGAN TERDAFTAR DJPU</p>
             <h2 id="summary-heading">Ringkasan pilihan</h2>
             <dl id="metrics" aria-live="polite"></dl>
-            <h3>Rute tersibuk</h3>
+            <h3 id="rank-title">Tujuan menurut jumlah maskapai</h3>
             <ol class="rank" id="rank"></ol>
           </aside>
         </div>
@@ -137,25 +164,6 @@
           >
         </p>
         <div id="official-content" hidden>
-          <form class="filters" id="official-filters">
-            <div class="field">
-              <label for="official-kind">Cakupan rute</label
-              ><select id="official-kind">
-                <option value="">Semua rute</option>
-                <option value="domestik">Domestik</option>
-                <option value="internasional">Internasional</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="official-carrier">Maskapai terdaftar</label
-              ><select id="official-carrier">
-                <option value="">Semua maskapai</option>
-              </select>
-            </div>
-            <button id="official-show" type="button" class="secondary">
-              Fokus ke CGK di peta
-            </button>
-          </form>
           <p id="official-count" role="status"></p>
           <div class="table-scroll">
             <table>
@@ -173,64 +181,212 @@
         </div>
       </details>
       <section
-        class="analysis"
         id="analysis"
-        aria-label="Analisis temporal dan jaringan"
+        class="panel method"
+        aria-labelledby="observed-heading"
       >
-        <article class="panel">
-          <h2>Pola per bulan</h2>
-          <p id="month-caption">Jumlah penerbangan per bulan kalender.</p>
-          <div
-            id="months"
-            class="chart"
-            role="list"
-            aria-label="Jumlah penerbangan per bulan"
-          ></div>
-          <p id="peak"></p>
-        </article>
-        <article class="panel">
-          <h2>Konektivitas bandara</h2>
-          <p>Urutan berdasarkan jumlah bandara yang terhubung langsung.</p>
-          <p id="components"></p>
+        <h2 id="observed-heading">Realisasi penerbangan</h2>
+        <details open>
+          <summary>Keberangkatan harian · Posko Nataru DJPU</summary>
+          <p>
+            Realisasi selama masa posko. Untuk bandara, sumber menampilkan
+            daftar teratas. Tanggal yang sedang berjalan memuat laporan
+            sementara.
+          </p>
+          <form class="filters" id="reported-filters">
+            <div class="field">
+              <label for="reported-airport">Bandara laporan</label>
+              <select id="reported-airport">
+                <option value="CGK">CGK · Soekarno-Hatta</option>
+                <option value="ID">Total posko nasional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reported-period">Periode laporan</label>
+              <select id="reported-period">
+                <option value="7">7 hari terakhir</option>
+                <option value="30">30 hari terakhir</option>
+                <option value="">Semua tanggal sumber</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reported-kind">Cakupan laporan</label>
+              <select id="reported-kind">
+                <option value="">Semua cakupan</option>
+                <option value="domestik">Domestik</option>
+                <option value="internasional">Internasional</option>
+              </select>
+            </div>
+          </form>
+          <p>
+            <a href="https://hubud.kemenhub.go.id/posko-nataru-2026"
+              >Sumber realisasi DJPU</a
+            >
+            · <span id="reported-time">Memuat laporan…</span>
+          </p>
+          <p id="reported-status" role="status"></p>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Bandara</th>
-                  <th>Terhubung</th>
-                  <th>Berangkat</th>
-                  <th>Tiba</th>
+                  <th>Tanggal laporan</th>
+                  <th>Cakupan</th>
+                  <th>Keberangkatan</th>
                 </tr>
               </thead>
-              <tbody id="hubs"></tbody>
+              <tbody id="reported-rows"></tbody>
             </table>
           </div>
-        </article>
+        </details>
+        <details class="method" id="historical-panel">
+          <summary>Riwayat per penerbangan · OpenSky Network</summary>
+          <p id="historical-status" role="status">
+            Memeriksa ketersediaan riwayat…
+          </p>
+          <div id="historical-content" hidden>
+            <form class="filters" id="historical-filters">
+              <div class="field">
+                <label for="historical-days">Periode riwayat</label>
+                <select id="historical-days">
+                  <option value="7">7 hari dalam cakupan</option>
+                  <option value="30">Hingga 30 hari dalam cakupan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="historical-direction">Arah pergerakan</label>
+                <select id="historical-direction">
+                  <option value="">Semua arah</option>
+                  <option value="out">Keberangkatan</option>
+                  <option value="in">Kedatangan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="historical-airport">Bandara pasangan</label
+                ><select id="historical-airport">
+                  <option value="">Semua bandara</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="historical-carrier"
+                  >Kode operator dari tanda panggil</label
+                ><select id="historical-carrier">
+                  <option value="">Semua operator</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="historical-kind">Cakupan riwayat</label
+                ><select id="historical-kind">
+                  <option value="">Semua cakupan</option>
+                  <option value="domestik">Domestik</option>
+                  <option value="internasional">Internasional</option>
+                </select>
+              </div>
+            </form>
+            <p id="historical-count" role="status"></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu teramati (WIB)</th>
+                    <th>Tanda panggil</th>
+                    <th>Asal estimasi</th>
+                    <th>Tujuan estimasi</th>
+                  </tr>
+                </thead>
+                <tbody id="historical-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details class="method" id="adsb-panel">
+          <summary>Posisi pesawat sekitar CGK · ADS-B.lol</summary>
+          <p>
+            Cuplikan terjadwal dalam radius 60 mil laut dari CGK. Posisi tidak
+            menentukan asal atau tujuan penerbangan. Cakupan bergantung pada
+            jaringan penerima.
+          </p>
+          <p>
+            <a href="https://adsb.lol/?lat=-6.1256&amp;lon=106.6558&amp;zoom=9"
+              >Buka peta langsung ADS-B.lol</a
+            >
+            ·
+            <a href="https://api.adsb.lol/v2/point/-6.1256/106.6558/60"
+              >Data langsung dalam JSON</a
+            >
+            ·
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/"
+              >Lisensi ODbL 1.0</a
+            >
+          </p>
+          <p id="adsb-status" role="status">Memeriksa cuplikan posisi…</p>
+          <button id="adsb-show" type="button" class="secondary">
+            Tampilkan posisi pada peta
+          </button>
+        </details>
       </section>
-      <section class="panel journal" aria-labelledby="journal-heading">
-        <h2 id="journal-heading">Riwayat penerbangan</h2>
-        <p id="journal-count"></p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Tanggal</th>
-                <th>Nomor</th>
-                <th>Asal</th>
-                <th>Tujuan</th>
-                <th>Jarak</th>
-              </tr>
-            </thead>
-            <tbody id="journal"></tbody>
-          </table>
-        </div>
-      </section>
+      <div id="demo-content" hidden>
+        <section
+          class="analysis"
+          id="demo-analysis"
+          aria-label="Analisis temporal dan jaringan demonstrasi"
+        >
+          <article class="panel">
+            <h2>Pola per bulan</h2>
+            <p id="month-caption">Jumlah penerbangan per bulan kalender.</p>
+            <div
+              id="months"
+              class="chart"
+              role="list"
+              aria-label="Jumlah penerbangan per bulan"
+            ></div>
+            <p id="peak"></p>
+          </article>
+          <article class="panel">
+            <h2>Konektivitas bandara</h2>
+            <p>Urutan berdasarkan jumlah bandara yang terhubung langsung.</p>
+            <p id="components"></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Bandara</th>
+                    <th>Terhubung</th>
+                    <th>Berangkat</th>
+                    <th>Tiba</th>
+                  </tr>
+                </thead>
+                <tbody id="hubs"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="panel journal" aria-labelledby="journal-heading">
+          <h2 id="journal-heading">Penerbangan demonstrasi</h2>
+          <p id="journal-count"></p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nomor</th>
+                  <th>Asal</th>
+                  <th>Tujuan</th>
+                  <th>Jarak</th>
+                </tr>
+              </thead>
+              <tbody id="journal"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
       <details class="panel method" id="method" open>
         <summary>Metode, data, dan atribusi</summary>
         <p>
-          Demo ini membaca 65 penerbangan sintetis dari AirTrail. Analisis
-          berjalan di browser. Untuk pencatatan, pengelolaan pengguna, dan
-          impor, gunakan aplikasi utama SvelteKit dan PostgreSQL.
+          Atlas memisahkan jaringan DJPU, realisasi keberangkatan DJPU, cuplikan
+          posisi ADS-B.lol, dan riwayat OpenSky jika tersedia. Lapisan
+          demonstrasi memakai 65 penerbangan sintetis dari AirTrail. Untuk
+          pencatatan, pengelolaan pengguna, dan impor, gunakan aplikasi utama
+          SvelteKit dan PostgreSQL.
         </p>
         <ul>
           <li>

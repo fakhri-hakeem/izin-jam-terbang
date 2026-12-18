@@ -4,10 +4,16 @@ import { distanceKm, type Airport, type Flow } from './analysis';
 export const indonesia = snapshot;
 const catalog: Record<string, Airport> = snapshot.airports;
 
-export function officialNetwork(kind: string, carrier: string) {
+export function officialNetwork(
+  kind: string,
+  carrier: string,
+  destination = '',
+) {
   const records = snapshot.routes.filter(
     (row) =>
-      (!kind || row.kind === kind) && (!carrier || row.airline === carrier),
+      (!kind || row.kind === kind) &&
+      (!carrier || row.airline === carrier) &&
+      (!destination || row.airport === destination),
   );
   const labels = new Map<string, string>();
   const locations = new Map<string, Airport>();

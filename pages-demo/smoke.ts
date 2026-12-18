@@ -12,8 +12,20 @@ try {
     const response = await page.goto(url);
     expect(response?.status()).toBe(200);
     await expect(
-      page.getByRole('heading', { name: 'Atlas penerbangan' }),
+      page.getByRole('heading', { name: 'Atlas penerbangan Indonesia' }),
     ).toBeVisible();
+    await expect(page.getByLabel('Lapisan peta')).toHaveValue('official');
+    await expect(page.locator('#metrics')).toContainText('Bandara acuan');
+    await expect(page.locator('#metrics')).toContainText('CGK');
+    await expect(page.getByLabel('Bandara laporan')).toHaveValue('CGK');
+    await page
+      .getByLabel('Bandara tujuan', { exact: true })
+      .selectOption('DPS');
+    await expect(page.locator('#rank')).toContainText('CGK → DPS');
+    await page.getByLabel('Bandara tujuan', { exact: true }).selectOption('');
+    await page.getByLabel('Lapisan peta').selectOption('adsb');
+    await expect(page.locator('#summary-source')).toContainText('ADS-B.LOL');
+    await page.getByLabel('Lapisan peta').selectOption('routes');
     await expect(
       page.getByText('65 dari 65 penerbangan contoh.'),
     ).toBeVisible();
@@ -87,6 +99,7 @@ try {
       .click();
     await expect(page.locator('#official-time')).toContainText(' WIB');
     await expect(page.getByLabel('Lapisan peta')).toHaveValue('routes');
+    await page.getByLabel('Lapisan peta').selectOption('official');
     await page.getByLabel('Cakupan rute').selectOption('domestik');
     await expect(page.locator('#official-rows tr').first()).toContainText(
       'Domestik',
@@ -100,9 +113,7 @@ try {
     await expect(page.locator('#legend')).toContainText(
       'Jaringan terdaftar DJPU',
     );
-    await expect(
-      page.getByText('65 dari 65 penerbangan contoh.'),
-    ).toBeVisible();
+    await expect(page.getByText('65 dari 65 penerbangan contoh.')).toBeHidden();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
