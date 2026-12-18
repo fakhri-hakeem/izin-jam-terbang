@@ -2,7 +2,7 @@ import { ArcLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { MapLibreOverlay } from '@deck.gl/maplibre';
 import { routeArcAlpha, routeArcWidth } from '../src/lib/map/route-arc-style';
 import { PreciseArcEndpointsExtension } from '../src/lib/map/precise-arc-endpoints';
-import { RouteArcDisplayExtension } from './route-arc-display';
+import { GlobeOcclusionExtension } from '../src/lib/map/globe-occlusion';
 import {
   Map as MapLibreMap,
   NavigationControl,
@@ -23,7 +23,7 @@ setWorkerUrl(workerUrl);
 
 const arcExtensions = [
   new PreciseArcEndpointsExtension(),
-  new RouteArcDisplayExtension(),
+  new GlobeOcclusionExtension(),
 ];
 
 const geometry = (
@@ -96,7 +96,7 @@ export function createMap(options: {
     container: options.element,
     style: fallback,
     center: [118, -3],
-    zoom: 1.25,
+    zoom: 2.15,
     maxZoom: 15,
     attributionControl: false,
     locale: {
@@ -243,6 +243,7 @@ export function createMap(options: {
           getHeight: 0,
           numSegments: 128,
           extensions: arcExtensions,
+          parameters: { depthCompare: 'always' },
           antialiasing: true,
           widthMinPixels: 0.85,
           getSourcePosition: (flow) => endpoint(flow.origin),
@@ -283,6 +284,8 @@ export function createMap(options: {
         }),
         new ScatterplotLayer<Airport>({
           id: 'flight-airports',
+          extensions: [new GlobeOcclusionExtension()],
+          parameters: { depthCompare: 'always' },
           data: stats.locations,
           getPosition: (airport) => [airport.lon, airport.lat],
           radiusUnits: 'pixels',
@@ -351,7 +354,8 @@ export function createMap(options: {
   map.once('load', () => {
     options.message.hidden = true;
     update();
-    if (options.mode() === 'official') focusIndonesia();
+    if (options.mode() === 'official')
+      map.jumpTo({ center: [118, -3], zoom: 2.15 });
     else fit();
   });
   let themeRequest = 0;
@@ -372,6 +376,7 @@ export function createMap(options: {
             options.element.dataset.basemap = styleName;
         });
         map.setStyle(style, { diff: false });
+        map.once('style.load', () => map.setProjection({ type: 'globe' }));
       })
       .catch(() => {
         if (request !== themeRequest) return;

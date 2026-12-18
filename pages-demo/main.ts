@@ -382,7 +382,7 @@ const applyTheme = (enabled: boolean) => {
   document.documentElement.dataset.theme = enabled ? 'dark' : 'light';
   byId('theme').setAttribute('aria-pressed', String(enabled));
 };
-applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+applyTheme(true);
 byId('theme').addEventListener('click', () => {
   applyTheme(!dark());
   view?.update();

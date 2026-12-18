@@ -420,3 +420,172 @@ th {
     height: 390px;
   }
 }
+
+/* Atlas globe */
+:root[data-theme='dark'] {
+  background: #070f1d;
+  --surface: #101d30;
+  --line: #293f58;
+  --muted: #91a9c4;
+  --cyan: #39b8f2;
+}
+.wrap {
+  width: calc(100% - 4rem);
+  max-width: none;
+}
+.mast {
+  background: #070f1d;
+  border-bottom: 1px solid #293f58;
+}
+.mast-inner {
+  min-height: 76px;
+  position: relative;
+}
+.mast nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.mast nav a {
+  color: #c6d4e4;
+  font-weight: 650;
+  padding: 0.8rem;
+  white-space: nowrap;
+}
+.mast nav a:first-child {
+  background: #192c45;
+  color: #42c4fa;
+  border-radius: 0.6rem;
+}
+.hero {
+  padding: 2rem 0 1rem;
+}
+.hero h1 {
+  font-size: 2rem;
+}
+.hero .eyebrow,
+.hero p:not(.eyebrow),
+.credit {
+  display: none;
+}
+.workspace {
+  grid-template-columns: minmax(0, 79fr) minmax(260px, 21fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+.map-card {
+  background: #192a42;
+  position: relative;
+}
+:root[data-theme='dark'] .map {
+  background: #192a42;
+}
+.map {
+  height: clamp(520px, 70vh, 780px);
+}
+.map-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0;
+}
+.map-bar > div {
+  display: none;
+}
+.map-bar select {
+  max-width: 230px;
+  background: #0b1829;
+  color: #dceaf8;
+  border-color: #304963;
+}
+.map-foot {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 12px;
+  border: 0;
+  padding: 0;
+}
+.map-foot #selection {
+  display: none;
+}
+.map-foot button {
+  background: #0b1829;
+  color: #dceaf8;
+  border-color: #304963;
+}
+.map-provenance {
+  display: none;
+}
+.summary {
+  max-height: clamp(520px, 70vh, 780px);
+  overflow: auto;
+  padding: 1.3rem;
+}
+.summary h2 {
+  font-size: 1.25rem;
+}
+.summary dl {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.summary dl div {
+  flex: 1;
+  background: transparent !important;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0.4rem 0 0;
+}
+.summary dl div:last-child {
+  display: none;
+}
+.rank li {
+  min-height: 64px;
+}
+.rank button {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+#official-filters {
+  margin-bottom: 0.8rem;
+}
+#official-panel,
+#analysis,
+#method {
+  margin-top: 1rem;
+}
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    max-height: 300px;
+  }
+  .mast nav {
+    position: static;
+    transform: none;
+  }
+  .wrap {
+    width: calc(100% - 1.4rem);
+  }
+}
+@media (max-width: 620px) {
+  .mast nav {
+    width: 100%;
+    overflow: auto;
+  }
+  .mast nav a {
+    padding: 0.5rem;
+  }
+  .map {
+    height: 470px;
+  }
+  .summary dl {
+    display: flex;
+  }
+}
