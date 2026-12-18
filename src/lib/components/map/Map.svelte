@@ -124,27 +124,7 @@
   // Hover cards would open over these panels while the pointer crosses the
   // map on its way to them, so map hover pauses while either is open.
   let appearancePopoverOpen = $state(false);
-  let flowmap = $state.raw<typeof import('@flowmap.gl/layers')>();
   let showFlows = $state(false);
-  let loadingFlows = $state(false);
-  let flowError = $state(false);
-  async function toggleFlows() {
-    if (loadingFlows) return;
-    if (showFlows) {
-      showFlows = false;
-      return;
-    }
-    loadingFlows = true;
-    flowError = false;
-    try {
-      flowmap ??= await import('@flowmap.gl/layers');
-      showFlows = true;
-    } catch {
-      flowError = true;
-    } finally {
-      loadingFlows = false;
-    }
-  }
   let filterPopoverOpen = $state(false);
   let canRenderMap = $state(!browser);
   let filterDrawerOpen = $state(false);
@@ -614,12 +594,10 @@
           </ControlButton>
           {#if projection.type === 'mercator'}
             <ControlButton
-              onclick={toggleFlows}
-              title={loadingFlows
-                ? 'Memuat arus penerbangan'
-                : showFlows
-                  ? 'Kembali ke peta rute'
-                  : 'Tampilkan arus penerbangan'}
+              onclick={() => (showFlows = !showFlows)}
+              title={showFlows
+                ? 'Kembali ke peta rute'
+                : 'Tampilkan arus penerbangan'}
             >
               <Network size={18} />
             </ControlButton>
@@ -729,17 +707,8 @@
       />
     {/if}
 
-    {#if flowError}
-      <p
-        class="absolute bottom-8 left-3 z-10 rounded bg-background px-3 py-2 text-sm"
-        role="status"
-      >
-        Arus penerbangan gagal dimuat. Gunakan peta rute.
-      </p>
-    {/if}
     <AirportsArcsLayer
       flights={drawnFlights}
-      {flowmap}
       {showFlows}
       {flightArcs}
       {flightTracks}

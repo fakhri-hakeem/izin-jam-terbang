@@ -76,7 +76,8 @@
               <div>
                 <strong>Peta pergerakan</strong>
                 <p id="legend">
-                  Ketebalan garis menunjukkan jumlah penerbangan searah.
+                  Lengkungan estimasi lingkaran besar. Ketebalan mengikuti
+                  frekuensi.
                 </p>
               </div>
               <label class="sr" for="layer">Lapisan peta</label
@@ -95,7 +96,19 @@
               ><button id="fit" type="button" class="secondary">
                 Tampilkan semua hasil di peta
               </button>
+              <button
+                id="theme"
+                type="button"
+                class="secondary"
+                aria-pressed="false"
+              >
+                Mode gelap
+              </button>
             </div>
+            <p class="map-provenance">
+              Garis peta merupakan estimasi lingkaran besar. Atlas ini tidak
+              memuat lintasan ADS-B terekam.
+            </p>
           </div>
           <aside class="panel summary" aria-labelledby="summary-heading">
             <p class="eyebrow">DATA CONTOH · ANALISIS DI BROWSER</p>
@@ -187,9 +200,7 @@
           <a href="https://github.com/johanohly/AirTrail">AirTrail (GPL-3.0)</a
           >, <a href="https://ourairports.com/data/">OurAirports</a>, dan
           <a href="https://openfreemap.org/">OpenFreeMap</a>. Visualisasi
-          <a href="https://flowmap.gl/">Flowmap.gl</a> dan MapLibre.
-          <a href="./LICENSE.txt">Lisensi AirTrail</a> dan
-          <a href="./LICENSE-flowmap.txt">lisensi Flowmap.gl</a>.
+          deck.gl dan MapLibre. <a href="./LICENSE.txt">Lisensi AirTrail</a>.
           <a href="https://github.com/fakhri-hakeem/izin-jam-terbang"
             >Kode sumber dan aplikasi utama</a
           >.

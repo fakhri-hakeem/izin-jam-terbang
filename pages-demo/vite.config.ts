@@ -5,23 +5,16 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: '/izin-jam-terbang/',
+  publicDir: false,
   build: { outDir: '../dist-pages', emptyOutDir: true },
   plugins: [
     {
-      name: 'include-upstream-licenses',
-      writeBundle: async () => {
-        await copyFile(
+      name: 'include-upstream-license',
+      writeBundle: () =>
+        copyFile(
           new URL('../LICENSE', import.meta.url),
           new URL('../dist-pages/LICENSE.txt', import.meta.url),
-        );
-        await copyFile(
-          new URL(
-            '../node_modules/@flowmap.gl/layers/LICENSE',
-            import.meta.url,
-          ),
-          new URL('../dist-pages/LICENSE-flowmap.txt', import.meta.url),
-        );
-      },
+        ),
     },
   ],
 });

@@ -10,6 +10,45 @@
   --cyan: #0c7182;
   --surface: #fff;
 }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  background: #101b2a;
+  color: #e6f0fa;
+  --ink: #e6f0fa;
+  --muted: #b0c5d9;
+  --line: #3d546d;
+  --cyan: #77dfd6;
+  --surface: #17283c;
+}
+:root[data-theme='dark'] :is(select, .secondary, .summary dl div, th) {
+  background: #20354a;
+  color: var(--ink);
+}
+:root[data-theme='dark'] :is(main a, .rank button, td button) {
+  color: #91d2fb;
+}
+:root[data-theme='dark'] .map {
+  background: #182536;
+}
+.route-tooltip {
+  pointer-events: none;
+}
+.route-tooltip .maplibregl-popup-content {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+}
+.route-tooltip .maplibregl-popup-tip {
+  display: none;
+}
+.map-provenance {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
 * {
   box-sizing: border-box;
 }

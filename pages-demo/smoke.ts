@@ -30,6 +30,39 @@ try {
     await page.getByLabel('Bandara acuan').selectOption('CPH');
     await expect(page.getByText('2 dari 65 penerbangan contoh.')).toBeVisible();
     await expect(page.locator('#journal tr')).toHaveCount(2);
+    if (width === 1440) {
+      await page
+        .getByRole('button', { name: 'Tampilkan semua hasil di peta' })
+        .click();
+      const map = page.locator('#map');
+      await expect(map).toHaveAttribute('data-basemap', 'positron');
+      const bounds = (await map.boundingBox())!;
+      const tooltip = map.locator('.route-tooltip');
+      const midX = bounds.x + bounds.width / 2;
+      const midY = bounds.y + bounds.height / 2;
+      await page.evaluate(
+        (y) => window.scrollBy(0, y),
+        Math.max(0, midY - 490),
+      );
+      const visible = (await map.boundingBox())!;
+      for (let dy = -26; dy <= 26 && !(await tooltip.isVisible()); dy += 2) {
+        await page.mouse.move(midX, visible.y + visible.height / 2 + dy);
+      }
+      await expect(tooltip).toContainText('estimasi lingkaran besar');
+      if (process.env.IJT_SCREENSHOTS)
+        await map.screenshot({
+          path: process.env.IJT_SCREENSHOTS + '/routes-light.png',
+        });
+      await page.getByRole('button', { name: 'Mode gelap' }).click();
+      await expect(map).toHaveAttribute('data-basemap', 'dark');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      if (process.env.IJT_SCREENSHOTS)
+        await map.screenshot({
+          path: process.env.IJT_SCREENSHOTS + '/routes-dark.png',
+        });
+      await page.getByRole('button', { name: 'Mode gelap' }).click();
+      await expect(map).toHaveAttribute('data-basemap', 'positron');
+    }
     await page.getByLabel('Jangkauan').selectOption('1000');
     await expect(page.locator('#hubs tr').first()).toBeVisible();
     await page.getByLabel('Lapisan peta').selectOption('network');

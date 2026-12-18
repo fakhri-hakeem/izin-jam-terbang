@@ -54,6 +54,7 @@
   } from '#lib/map/map-popup-position.ts';
   import { mapPreferences } from '#lib/map/map-preferences.svelte.ts';
   import { getOverlayPixelRatio } from '#lib/map/overlay-pixel-ratio.ts';
+  import { routeArcAlpha, routeArcWidth } from '#lib/map/route-arc-style.ts';
   import type { Airport } from '#lib/db/types.ts';
   import { PreciseArcEndpointsExtension } from '#lib/map/precise-arc-endpoints.ts';
   import {
@@ -126,7 +127,6 @@
     onNavigate,
     hoverEnabled = true,
     fadeFutureRoutes = true,
-    flowmap,
     showFlows = false,
   }: {
     flights: FlightData[];
@@ -137,7 +137,6 @@
     hoverEnabled?: boolean;
     /** Off when every route shown is a future one, so none of them is faint. */
     fadeFutureRoutes?: boolean;
-    flowmap?: typeof import('@flowmap.gl/layers');
     showFlows?: boolean;
   } = $props();
 
@@ -739,7 +738,7 @@
 
   type DirectedFlow = { origin: number; dest: number; count: number };
   const flowData = $derived.by(() => {
-    if (!showFlows) return { locations: [], flows: [] };
+    if (!showFlows) return { locations: new Map<number, Airport>(), flows: [] };
     const locations = new Map<number, Airport>();
     const flows = new Map<string, DirectedFlow>();
     for (const { from, to } of flights) {
@@ -755,40 +754,58 @@
       entry.count++;
       flows.set(key, entry);
     }
-    return { locations: [...locations.values()], flows: [...flows.values()] };
+    return { locations, flows: [...flows.values()] };
   });
 
   const buildLayers = () => {
-    if (showFlows && flowmap && !isGlobe && flowData.flows.length) {
-      const { FlowmapLayer, PickingType } = flowmap;
+    if (showFlows && !isGlobe && flowData.flows.length) {
+      const { locations, flows } = flowData;
+      const maxCount = Math.max(...flows.map((flow) => flow.count));
+      const degree = new Map(
+        visitedAirports.map((airport) => [airport.id, airport.frequency]),
+      );
+      const dark = isDarkMode;
+      const position = (id: number): Position => {
+        const airport = locations.get(id)!;
+        return [airport.lon, airport.lat];
+      };
+      const alpha = (flow: DirectedFlow) =>
+        routeArcAlpha(
+          Math.max(degree.get(flow.origin) ?? 1, degree.get(flow.dest) ?? 1),
+          dark,
+        );
       return [
-        new FlowmapLayer<Airport, DirectedFlow>({
+        new ArcLayer<DirectedFlow>({
           id: 'ijt-directed-flows',
-          data: flowData,
-          getLocationId: (airport) => airport.id,
-          getLocationName: (airport) =>
-            airport.iata ?? airport.icao ?? airport.name,
-          getLocationLat: (airport) => airport.lat,
-          getLocationLon: (airport) => airport.lon,
-          getFlowOriginId: (flow) => flow.origin,
-          getFlowDestId: (flow) => flow.dest,
-          getFlowMagnitude: (flow) => flow.count,
-          darkMode: isDarkMode,
-          clusteringEnabled: false,
+          data: flows,
+          greatCircle: true,
+          getHeight: 0,
+          numSegments: 96,
+          parameters: MERCATOR_ROUTE_PARAMETERS,
+          getSourcePosition: (flow) => position(flow.origin),
+          getTargetPosition: (flow) => position(flow.dest),
+          getWidth: (flow) => routeArcWidth(flow.count, maxCount),
+          getSourceColor: (flow) =>
+            dark ? [111, 194, 250, alpha(flow)] : [23, 80, 157, alpha(flow)],
+          getTargetColor: (flow) =>
+            dark ? [100, 240, 204, alpha(flow)] : [0, 118, 111, alpha(flow)],
+          updateTriggers: {
+            getWidth: [maxCount],
+            getSourceColor: [dark, flows],
+            getTargetColor: [dark, flows],
+          },
           pickable: !!tempFilters,
+          autoHighlight: hoverEnabled,
           onClick: ({ object }) => {
-            if (!object || !tempFilters) return;
-            if (object.type === PickingType.LOCATION)
-              openAirportDetails(Number(object.id));
-            else
+            if (object && tempFilters)
               openRouteDetails(
-                normalizeRoute(
-                  String(object.origin.id),
-                  String(object.dest.id),
-                ),
+                normalizeRoute(String(object.origin), String(object.dest)),
               );
           },
         }),
+        ...(mapPreferences.airportCircles !== 'off'
+          ? [new ScatterplotLayer<VisitedAirport>(airportOptions)]
+          : []),
       ];
     }
     const layers: Layer[] = [];
@@ -890,6 +907,20 @@
     layer.setProps({
       onClick: handleMapClick,
       layers: buildLayers(),
+      getTooltip: ({ layer: pickedLayer, object }) => {
+        if (
+          !hoverEnabled ||
+          pickedLayer?.id !== 'ijt-directed-flows' ||
+          !object
+        )
+          return null;
+        const flow = object as DirectedFlow;
+        const code = (id: number) => {
+          const airport = flowData.locations.get(id);
+          return airport?.iata ?? airport?.icao ?? airport?.name ?? '';
+        };
+        return `${code(flow.origin)} → ${code(flow.dest)} · ${flow.count} penerbangan · Estimasi lingkaran besar`;
+      },
     });
   });
 

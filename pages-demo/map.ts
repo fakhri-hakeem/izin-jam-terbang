@@ -1,14 +1,15 @@
 import { ArcLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { MapLibreOverlay } from '@deck.gl/maplibre';
-import { FlowmapLayer, PickingType } from '@flowmap.gl/layers';
+import { routeArcAlpha, routeArcWidth } from '../src/lib/map/route-arc-style';
 import {
   Map as MapLibreMap,
   NavigationControl,
   AttributionControl,
   LngLatBounds,
+  Popup,
 } from 'maplibre-gl';
 import type { GeoJSONSource, StyleSpecification } from 'maplibre-gl';
-import { airports, distanceKm } from './analysis';
+import { airports } from './analysis';
 import type { Airport, Filters, Flow, summarize } from './analysis';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { setWorkerUrl } from 'maplibre-gl';
@@ -78,6 +79,7 @@ export function createMap(options: {
   filters: () => Filters;
   selectAirport: (id: string) => void;
   describe: (text: string) => void;
+  dark: () => boolean;
 }) {
   const map = new MapLibreMap({
     container: options.element,
@@ -96,6 +98,12 @@ export function createMap(options: {
   });
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   map.addControl(new AttributionControl({ compact: true }), 'bottom-right');
+  const tooltip = new Popup({
+    closeButton: false,
+    closeOnClick: false,
+    offset: 12,
+    className: 'route-tooltip',
+  });
   const overlay = new MapLibreOverlay({
     interleaved: true,
     layers: [],
@@ -110,6 +118,7 @@ export function createMap(options: {
   let styleReady = false;
   const update = () => {
     if (!styleReady) return;
+    tooltip.remove();
     const stats = options.data();
     const mode = options.mode();
     const filters = options.filters();
@@ -139,57 +148,25 @@ export function createMap(options: {
       overlay.setProps({ layers: [] });
       return;
     }
-    const describeFlow = (flow: Flow) =>
-      options.describe(
-        flow.origin +
-          ' → ' +
-          flow.dest +
-          ' · ' +
-          flow.count +
-          ' penerbangan · ' +
-          Math.round(flow.km).toLocaleString('id-ID') +
-          ' km per rute',
-      );
-    if (mode === 'flow') {
-      overlay.setProps({
-        layers: [
-          new FlowmapLayer<Airport, Flow>({
-            id: 'flight-flows',
-            data: { locations: stats.locations, flows: stats.flows },
-            getLocationId: (entry) => entry.id,
-            getLocationName: (entry) => entry.id,
-            getLocationLat: (entry) => entry.lat,
-            getLocationLon: (entry) => entry.lon,
-            getFlowOriginId: (entry) => entry.origin,
-            getFlowDestId: (entry) => entry.dest,
-            getFlowMagnitude: (entry) => entry.count,
-            clusteringEnabled: false,
-            pickable: true,
-            onClick: ({ object }) => {
-              if (!object) return;
-              if (object.type === PickingType.LOCATION && airports[object.id]) {
-                options.selectAirport(String(object.id));
-              } else if (object.type === PickingType.FLOW) {
-                const origin = String(object.origin.id);
-                const dest = String(object.dest.id);
-                if (airports[origin] && airports[dest]) {
-                  describeFlow({
-                    origin,
-                    dest,
-                    count: object.count,
-                    km: distanceKm(airports[origin], airports[dest]),
-                  });
-                }
-              }
-            },
-          }),
-        ],
-      });
-      return;
-    }
+    const flowText = (flow: Flow) =>
+      flow.origin +
+      ' → ' +
+      flow.dest +
+      ' · ' +
+      flow.count +
+      ' penerbangan · ' +
+      Math.round(flow.km).toLocaleString('id-ID') +
+      ' km · estimasi lingkaran besar';
     const degree = new Map(
       stats.hubs.map((hub) => [hub.id, hub.neighbors.size]),
     );
+    const dark = options.dark();
+    const maxCount = Math.max(1, ...stats.flows.map((flow) => flow.count));
+    const alpha = (flow: Flow) =>
+      routeArcAlpha(
+        Math.max(degree.get(flow.origin) ?? 1, degree.get(flow.dest) ?? 1),
+        dark,
+      );
     overlay.setProps({
       layers: [
         new ArcLayer<Flow>({
@@ -197,14 +174,40 @@ export function createMap(options: {
           data: stats.flows,
           greatCircle: true,
           getHeight: 0,
+          numSegments: 96,
           getSourcePosition: (flow) => position(flow.origin),
           getTargetPosition: (flow) => position(flow.dest),
-          getWidth: mode === 'network' ? 1 : 2,
-          getSourceColor: [17, 87, 134, 155],
-          getTargetColor: [10, 120, 127, 185],
+          getWidth: (flow) =>
+            routeArcWidth(flow.count, maxCount) *
+            (mode === 'network' ? 0.8 : 1),
+          getSourceColor: (flow) =>
+            dark ? [111, 194, 250, alpha(flow)] : [23, 80, 157, alpha(flow)],
+          getTargetColor: (flow) =>
+            mode === 'flow'
+              ? dark
+                ? [100, 240, 204, alpha(flow)]
+                : [0, 118, 111, alpha(flow)]
+              : dark
+                ? [111, 194, 250, alpha(flow)]
+                : [23, 80, 157, alpha(flow)],
+          updateTriggers: {
+            getWidth: [maxCount, mode],
+            getSourceColor: [stats, dark],
+            getTargetColor: [stats, dark, mode],
+          },
           pickable: true,
+          autoHighlight: true,
+          highlightColor: dark ? [255, 219, 125, 220] : [173, 77, 0, 190],
+          onHover: ({ object, x, y }) => {
+            if (object)
+              tooltip
+                .setLngLat(map.unproject([x, y]))
+                .setText(flowText(object))
+                .addTo(map);
+            else tooltip.remove();
+          },
           onClick: ({ object }) => {
-            if (object) describeFlow(object);
+            if (object) options.describe(flowText(object));
           },
         }),
         new ScatterplotLayer<Airport>({
@@ -216,12 +219,20 @@ export function createMap(options: {
             mode === 'network'
               ? 4 + Math.sqrt(degree.get(airport.id) ?? 0) * 2
               : 5,
-          getFillColor: [0, 113, 128],
+          getFillColor: dark ? [98, 223, 207] : [0, 113, 128],
           stroked: true,
           lineWidthUnits: 'pixels',
           getLineWidth: 2,
-          getLineColor: [255, 255, 255],
+          getLineColor: dark ? [14, 32, 50] : [255, 255, 255],
           pickable: true,
+          onHover: ({ object, x, y }) => {
+            if (object)
+              tooltip
+                .setLngLat(map.unproject([x, y]))
+                .setText(object.id + ' · ' + object.name)
+                .addTo(map);
+            else tooltip.remove();
+          },
           onClick: ({ object }) => {
             if (object) options.selectAirport(object.id);
           },
@@ -238,6 +249,7 @@ export function createMap(options: {
   };
   map.on('style.load', () => {
     styleReady = true;
+    delete options.element.dataset.styleLoading;
     update();
   });
   map.once('load', () => {
@@ -245,23 +257,37 @@ export function createMap(options: {
     update();
     fit();
   });
-  void fetch('https://tiles.openfreemap.org/styles/positron')
-    .then((response) => {
-      if (!response.ok) throw Error('basemap');
-      return response.json() as Promise<StyleSpecification>;
-    })
-    .then((style) => {
-      styleReady = false;
-      map.setStyle(style, { diff: false });
-    })
-    .catch(() =>
-      options.describe(
-        'Peta dasar sedang tidak tersedia. Lapisan analisis tetap dapat digunakan.',
-      ),
-    );
+  let themeRequest = 0;
+  const changeTheme = () => {
+    const request = ++themeRequest;
+    const styleName = options.dark() ? 'dark' : 'positron';
+    void fetch('https://tiles.openfreemap.org/styles/' + styleName)
+      .then((response) => {
+        if (!response.ok) throw Error('basemap');
+        return response.json() as Promise<StyleSpecification>;
+      })
+      .then((style) => {
+        if (request !== themeRequest) return;
+        styleReady = false;
+        options.element.dataset.basemap = 'loading';
+        map.once('style.load', () => {
+          if (request === themeRequest)
+            options.element.dataset.basemap = styleName;
+        });
+        map.setStyle(style, { diff: false });
+      })
+      .catch(() => {
+        if (request !== themeRequest) return;
+        options.describe(
+          'Peta dasar sedang tidak tersedia. Lapisan analisis tetap dapat digunakan.',
+        );
+      });
+  };
+  changeTheme();
   return {
     update,
     fit,
+    changeTheme,
     focus: (id: string) =>
       map.jumpTo({ center: position(id), zoom: Math.max(3, map.getZoom()) }),
   };

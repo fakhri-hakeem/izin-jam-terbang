@@ -8,7 +8,7 @@
 
 ### Atlas statis
 
-Atlas memakai 65 penerbangan sintetis dari AirTrail dan koordinat referensi OurAirports. Peta interaktif menyediakan arus searah Flowmap.gl, rute lingkaran besar, serta ukuran simpul menurut jumlah tetangga. Penyaring tahun, maskapai, bandara, dan radius memperbarui peta, grafik bulanan, metrik, dan tabel. Atlas memuat data publik dari berkas di bundel. Pengelolaan data, akun, dan impor tersedia di aplikasi utama.
+Atlas memakai 65 penerbangan sintetis dari AirTrail dan koordinat referensi OurAirports. MapLibre dan deck.gl menggambar arus searah sebagai lengkungan lingkaran besar, dengan ketebalan sesuai frekuensi dan transparansi di simpul padat. Atlas tidak memuat lintasan ADS-B terekam. Penyaring tahun, maskapai, bandara, dan radius memperbarui peta, grafik bulanan, metrik, dan tabel. Pengelolaan data, akun, dan impor tersedia di aplikasi utama.
 
 ```powershell
 bun install --frozen-lockfile

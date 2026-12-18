@@ -73,12 +73,17 @@ const readFilters = (): Filters => ({
   radius: Number(select('radius').value),
 });
 const labels = {
-  flow: 'Ketebalan garis menunjukkan jumlah penerbangan searah.',
+  flow: 'Lengkungan lingkaran besar. Garis lebih tebal menunjukkan lebih banyak penerbangan searah.',
   network: 'Ukuran simpul menunjukkan jumlah bandara yang terhubung langsung.',
   routes: 'Garis menunjukkan jalur lingkaran besar antara bandara.',
 };
 let view:
-  | { update: () => void; fit: () => void; focus: (airport: string) => void }
+  | {
+      update: () => void;
+      fit: () => void;
+      focus: (airport: string) => void;
+      changeTheme: () => void;
+    }
   | undefined;
 const getMode = () => select('layer').value as keyof typeof labels;
 const selectAirport = (id: string) => {
@@ -217,6 +222,17 @@ byId('filters').addEventListener('change', () => {
 byId('filters').addEventListener('reset', () => setTimeout(render));
 select('layer').addEventListener('change', render);
 byId('fit').addEventListener('click', () => view?.fit());
+const dark = () => document.documentElement.dataset.theme === 'dark';
+const applyTheme = (enabled: boolean) => {
+  document.documentElement.dataset.theme = enabled ? 'dark' : 'light';
+  byId('theme').setAttribute('aria-pressed', String(enabled));
+};
+applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+byId('theme').addEventListener('click', () => {
+  applyTheme(!dark());
+  view?.update();
+  view?.changeTheme();
+});
 render();
 
 void import('./map')
@@ -226,6 +242,7 @@ void import('./map')
       message: byId('map-message'),
       data: () => summarize(filterFlights(readFilters())),
       mode: getMode,
+      dark,
       filters: readFilters,
       selectAirport,
       describe: (text) => {
