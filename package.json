@@ -39,7 +39,7 @@
     "data:check": "bun scripts/data/format-data.js --check",
     "data:validate": "bun scripts/data/validate-data.js",
     "data:validate-icons": "bun scripts/data/validate-icons.js",
-    "build:pages": "vite build --config pages-demo/vite.config.ts"
+    "build:pages": "svelte-kit sync && vite build --config pages-demo/vite.config.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
