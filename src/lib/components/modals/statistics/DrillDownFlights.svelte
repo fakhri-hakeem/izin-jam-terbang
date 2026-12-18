@@ -3,7 +3,7 @@
 
   import FlightCard from '../list-flights/FlightCard.svelte';
 
-  import { pluralize, type FlightData } from '#lib/utils/index.ts';
+  import type { FlightData } from '#lib/utils/index.ts';
 
   const PREVIEW_LIMIT = 5;
 
@@ -51,7 +51,7 @@
       class="rounded px-1 py-1.5 text-[12.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
       onclick={onShowAll}
     >
-      Show {hidden} lainnya {pluralize(hidden, 'flight')}
+      Tampilkan {hidden} penerbangan lainnya
     </button>
   {/if}
 </div>

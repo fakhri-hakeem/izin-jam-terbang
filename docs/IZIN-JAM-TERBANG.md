@@ -98,6 +98,8 @@ Demo berjalan dengan PostgreSQL 16 khusus dan 65 penerbangan sintetis. Pemeriksa
 
 Pemeriksaan browser publik mencakup peta, riwayat dan statistik pada lebar 320, 375, 768, 1024, dan 1440 piksel. Basemap dan garis rute terlihat setelah tile selesai dimuat. Filter negara keberangkatan mengubah riwayat, dan pergantian tema terang dan gelap berfungsi. Saat koneksi Quick Tunnel terputus sesaat, beberapa modul gagal dimuat; pengujian ulang pada 1440 piksel berhasil. Pemeriksaan ini memakai emulasi ukuran layar di Chromium.
 
+Setelah pelokalan kontrol peta dan rincian statistik, 12 skenario Playwright lulus pada image Docker produksi dengan database uji terpisah. Pemeriksaan ulang URL publik mencakup kontrol peta, 65 penerbangan, dan panel statistik pada 320 dan 1440 piksel.
+
 ## Pembaruan mandiri
 
 Setelah source diunggah ke `main`, pull perubahan di host dan bangun ulang aplikasi. Perintah berikut mempertahankan volume bernama; tetap ambil backup PostgreSQL sebelum perubahan skema:

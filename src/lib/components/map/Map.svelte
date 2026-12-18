@@ -538,6 +538,17 @@
     bind:map
     {style}
     {projection}
+    locale={{
+      'Map.Title': 'Peta',
+      'Marker.Title': 'Penanda peta',
+      'NavigationControl.ZoomIn': 'Perbesar peta',
+      'NavigationControl.ZoomOut': 'Perkecil peta',
+      'NavigationControl.ResetBearing':
+        'Seret untuk memutar peta, klik untuk menghadap utara',
+      'GeolocateControl.FindMyLocation': 'Temukan lokasi saya',
+      'GeolocateControl.LocationNotAvailable': 'Lokasi tidak tersedia',
+      'Popup.Close': 'Tutup informasi peta',
+    }}
     dragRotate={mapRotationEnabled}
     pitchWithRotate={false}
     maxPitch={0}
@@ -574,15 +585,18 @@
     {#if flights.length}
       <Control position="top-right">
         <ControlGroup>
-          <ControlButton onclick={fitFlights} title="Fit visible flights">
+          <ControlButton
+            onclick={fitFlights}
+            title="Sesuaikan peta dengan rute yang terlihat"
+          >
             <Fullscreen size={20} />
           </ControlButton>
           {#if filters}
             {#if $isMediumScreen}
               <Popover.Root bind:open={filterPopoverOpen}>
                 <Popover.Trigger
-                  aria-label="Filter flights"
-                  title="Filter flights"
+                  aria-label="Saring penerbangan"
+                  title="Saring penerbangan"
                 >
                   <span class="relative inline-flex">
                     <Funnel size={18} />
@@ -611,7 +625,7 @@
             {:else}
               <ControlButton
                 onclick={() => (filterDrawerOpen = true)}
-                title="Filter flights"
+                title="Saring penerbangan"
               >
                 <span class="relative inline-flex">
                   <Funnel size={18} />

@@ -46,7 +46,7 @@ test('closing a drill-down keeps the statistics scroll position', async ({
   const { row, scroller, sheet, scrollTop } =
     await openDrillDownFromBottomOfStatistics(page);
 
-  await sheet.getByRole('button', { name: 'Back to statistics' }).click();
+  await sheet.getByRole('button', { name: 'Kembali ke statistik' }).click();
   await expect(sheet).toHaveCount(0);
   expect(await scroller.evaluate((el) => el.scrollTop)).toBe(scrollTop);
   // Keyboard users resume on the row that opened the drill-down.
@@ -61,7 +61,7 @@ test('dismissing a drill-down with Escape keeps the statistics scroll position',
 
   // Focus a control in the sheet, as a keyboard user browsing it would be,
   // so closing it removes the focused element from the DOM.
-  await sheet.getByRole('button', { name: 'Back to statistics' }).focus();
+  await sheet.getByRole('button', { name: 'Kembali ke statistik' }).focus();
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   // The statistics stay open behind the dismissed sheet.

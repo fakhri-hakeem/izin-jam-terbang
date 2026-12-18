@@ -36,5 +36,7 @@
     testId="flights-per-year"
   />
 {:else}
-  <p class="text-sm text-muted-foreground">No flights with a date</p>
+  <p class="text-sm text-muted-foreground">
+    Belum ada penerbangan dengan tanggal tercatat
+  </p>
 {/if}

@@ -53,7 +53,7 @@
     type FlightChartKey,
   } from '#lib/stats/aggregations.ts';
   import type { PunctualityGroupKey } from '#lib/stats/punctuality.ts';
-  import { pluralize, type FlightData } from '#lib/utils/index.ts';
+  import type { FlightData } from '#lib/utils/index.ts';
   import { isCompletedFlight } from '#lib/utils/data/flight-timeline.ts';
   import { Duration } from '#lib/utils/datetime/index.ts';
   import { round } from '#lib/utils/number.ts';
@@ -453,11 +453,8 @@
         Tidak ada penerbangan yang cocok
       </h3>
       <p class="mt-1 text-sm text-muted-foreground">
-        None of your {flightsInTimeView.length}
-        {timeView && timeView !== 'all' ? `${timeView} ` : ''}{pluralize(
-          flightsInTimeView.length,
-          'flight',
-        )} fit the current filters.
+        Tidak satu pun dari {flightsInTimeView.length} penerbangan dalam tampilan
+        ini cocok dengan penyaring yang aktif.
       </p>
       <Button
         class="mt-4"
@@ -476,11 +473,11 @@
        rather than a tooltip, so a tap opens it too. -->
   <HelpTooltip>
     <span class="underline decoration-dotted underline-offset-2">
-      {round(earthCircumnavigations, 2)}× around Earth
+      {round(earthCircumnavigations, 2)} kali keliling Bumi
     </span>
     {#snippet content()}
-      <p>{round(totalDistance / MOON_DISTANCE_KM, 2)}× to the Moon</p>
-      <p>{round(totalDistance / SUN_DISTANCE_KM, 4)}× to the Sun</p>
+      <p>{round(totalDistance / MOON_DISTANCE_KM, 2)} kali jarak ke Bulan</p>
+      <p>{round(totalDistance / SUN_DISTANCE_KM, 4)} kali jarak ke Matahari</p>
     {/snippet}
   </HelpTooltip>
 {/snippet}

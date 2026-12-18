@@ -20,7 +20,7 @@
 <!-- The modal's own overlay handles dismissing; this only returns to the page. -->
 <button
   type="button"
-  aria-label="Back to statistics"
+  aria-label="Kembali ke statistik"
   tabindex="-1"
   class="absolute inset-0 z-10 hidden cursor-default bg-black/30 animate-in fade-in-0 duration-150 md:block dark:bg-black/60"
   onclick={onBack}
@@ -43,7 +43,7 @@
       variant="ghost"
       size="icon-sm"
       class="hidden text-muted-foreground md:inline-flex"
-      aria-label="Back to statistics"
+      aria-label="Kembali ke statistik"
       onclick={onBack}
     >
       <X size={16} />

@@ -17,7 +17,7 @@
     type PunctualityEntry,
     type PunctualityGroupKey,
   } from '#lib/stats/punctuality.ts';
-  import { pluralize, type FlightData } from '#lib/utils/index.ts';
+  import type { FlightData } from '#lib/utils/index.ts';
 
   let {
     group,
@@ -47,12 +47,12 @@
   const detailsFor = $derived(createDetailsLookup(labelKey, flights));
 
   const title = $derived(
-    `${mode === 'average' ? 'Average delay' : 'Delays'} by ${noun}`,
+    `${mode === 'average' ? 'Rata-rata keterlambatan' : 'Keterlambatan'} berdasarkan ${noun}`,
   );
   const subtitle = $derived(
     mode === 'average'
-      ? `${entries.length} ${plural} with delayed flights. Average minutes late per delayed flight.`
-      : `${entries.length} ${plural} across ${report.assessedFlights} assessed ${pluralize(report.assessedFlights, 'flight')}. Time lost on flights that landed more than ${DELAY_THRESHOLD_MINUTES} minutes late.`,
+      ? `${entries.length} ${plural} dengan penerbangan terlambat. Rata-rata dihitung per penerbangan yang terlambat.`
+      : `${entries.length} ${plural} dari ${report.assessedFlights} penerbangan yang dinilai. Total dihitung dari penerbangan yang tiba lebih dari ${DELAY_THRESHOLD_MINUTES} menit setelah jadwal.`,
   );
 
   const amountOf = (entry: PunctualityEntry) =>
@@ -92,7 +92,7 @@
     >
       <Tabs.List class="h-9">
         <Tabs.Trigger value="total">Total</Tabs.Trigger>
-        <Tabs.Trigger value="average">Average</Tabs.Trigger>
+        <Tabs.Trigger value="average">Rata-rata</Tabs.Trigger>
       </Tabs.List>
     </Tabs.Root>
   </div>
@@ -121,7 +121,9 @@
         />
       {/if}
     {:else}
-      <p class="py-3 text-sm text-muted-foreground">No delayed flights</p>
+      <p class="py-3 text-sm text-muted-foreground">
+        Tidak ada penerbangan terlambat
+      </p>
     {/each}
   </div>
 </DrillDownSheet>

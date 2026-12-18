@@ -51,14 +51,16 @@ test('punctuality rows open a drill-down ranked by total or average delay', asyn
 
   const sheet = page.getByTestId('statistics-drill-down');
   await expect(
-    sheet.getByRole('heading', { name: 'Delays by rute' }),
+    sheet.getByRole('heading', { name: 'Keterlambatan berdasarkan rute' }),
   ).toBeVisible();
   // The clicked route opens expanded, with its flights' delays.
   await expect(sheet.getByText('+40m')).toHaveCount(2);
 
-  await sheet.getByRole('tab', { name: 'Average' }).click();
+  await sheet.getByRole('tab', { name: 'Rata-rata' }).click();
   await expect(
-    sheet.getByRole('heading', { name: 'Average delay by rute' }),
+    sheet.getByRole('heading', {
+      name: 'Rata-rata keterlambatan berdasarkan rute',
+    }),
   ).toBeVisible();
   const rows = sheet.getByRole('button', { name: /–/ });
   await expect(rows.first()).toContainText('CDG – LHR');

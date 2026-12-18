@@ -109,7 +109,7 @@
       <button
         type="button"
         class="absolute inset-0 cursor-pointer rounded-tl-md focus-visible:outline-2 focus-visible:outline-ring"
-        aria-label="Show map credits"
+        aria-label="Tampilkan atribusi peta"
         onclick={() => (open = true)}
       ></button>
     {/if}
@@ -118,10 +118,10 @@
 
 <Modal bind:open class="max-w-md">
   <ModalHeader>
-    <h2 class="text-lg font-medium">Map credits</h2>
+    <h2 class="text-lg font-medium">Atribusi peta</h2>
   </ModalHeader>
   <ModalBody>
-    <p class="text-sm text-muted-foreground">The map is drawn from:</p>
+    <p class="text-sm text-muted-foreground">Sumber peta</p>
     <ul
       class="mt-2 mb-4 flex flex-col gap-2 text-sm [&_a]:underline [&_a]:underline-offset-2"
     >
