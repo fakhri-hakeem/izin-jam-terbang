@@ -2,7 +2,23 @@
 
 **WebGIS dan Analisis Penerbangan** — jelajahi jurnal penerbangan melalui peta, rute, serta ringkasan statistik dalam antarmuka berbahasa Indonesia.
 
-**[Buka demo publik](https://reserve-tourist-shipping-certainly.trycloudflare.com/demo)**. Demo berjalan di Docker Desktop melalui [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). Alamat ini sementara dan hanya aktif selama host serta proses tunnel berjalan.
+**[Atlas statis di GitHub Pages](https://fakhri-hakeem.github.io/izin-jam-terbang/)** adalah target publik untuk visualisasi dan analisis contoh di browser. Build GitHub Pages diterbitkan setelah GitHub Actions diaktifkan.
+
+**[Buka demo aplikasi utama](https://reserve-tourist-shipping-certainly.trycloudflare.com/demo)**. Demo baca saja ini berjalan di Docker Desktop melalui [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). Alamat sementara aktif selama host dan tunnel berjalan.
+
+### Atlas statis
+
+Atlas memakai 65 penerbangan sintetis dari AirTrail dan koordinat referensi OurAirports. Peta interaktif menyediakan arus searah Flowmap.gl, rute lingkaran besar, serta ukuran simpul menurut jumlah tetangga. Penyaring tahun, maskapai, bandara, dan radius memperbarui peta, grafik bulanan, metrik, dan tabel. Atlas memuat data publik dari berkas di bundel. Pengelolaan data, akun, dan impor tersedia di aplikasi utama.
+
+```powershell
+bun install --frozen-lockfile
+bun test pages-demo
+bunx tsc -p pages-demo/tsconfig.json
+bun run build:pages
+bunx vite preview --config pages-demo/vite.config.ts --port 4177
+```
+
+Buka `http://localhost:4177/izin-jam-terbang/`. Build tersimpan di `dist-pages/`. Workflow `ijt-pages.yml` menjalankan tes dan menerbitkan folder itu pada setiap push ke `main` di repo tujuan. Pilih **GitHub Actions** pada pengaturan Pages saat pertama kali mengaktifkan situs.
 
 ## Tentang proyek
 

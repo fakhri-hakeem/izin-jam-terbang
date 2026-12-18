@@ -3,6 +3,7 @@
 /static/airport-overlay.pmtiles
 
 /build
+/dist-pages
 /dev-dist
 
 /test-results/

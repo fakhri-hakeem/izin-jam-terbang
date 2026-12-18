@@ -54,6 +54,7 @@
   } from '#lib/map/map-popup-position.ts';
   import { mapPreferences } from '#lib/map/map-preferences.svelte.ts';
   import { getOverlayPixelRatio } from '#lib/map/overlay-pixel-ratio.ts';
+  import type { Airport } from '#lib/db/types.ts';
   import { PreciseArcEndpointsExtension } from '#lib/map/precise-arc-endpoints.ts';
   import {
     closeMapDetails,
@@ -125,6 +126,8 @@
     onNavigate,
     hoverEnabled = true,
     fadeFutureRoutes = true,
+    flowmap,
+    showFlows = false,
   }: {
     flights: FlightData[];
     flightArcs: FlightArc[];
@@ -134,6 +137,8 @@
     hoverEnabled?: boolean;
     /** Off when every route shown is a future one, so none of them is faint. */
     fadeFutureRoutes?: boolean;
+    flowmap?: typeof import('@flowmap.gl/layers');
+    showFlows?: boolean;
   } = $props();
 
   const visitedAirports = $derived.by(() => {
@@ -732,7 +737,60 @@
     arcFrequencyPercentileByRoute,
   ]);
 
+  type DirectedFlow = { origin: number; dest: number; count: number };
+  const flowData = $derived.by(() => {
+    if (!showFlows) return { locations: [], flows: [] };
+    const locations = new Map<number, Airport>();
+    const flows = new Map<string, DirectedFlow>();
+    for (const { from, to } of flights) {
+      if (!from || !to || from.id === to.id) continue;
+      locations.set(from.id, from);
+      locations.set(to.id, to);
+      const key = `${from.id}:${to.id}`;
+      const entry = flows.get(key) ?? {
+        origin: from.id,
+        dest: to.id,
+        count: 0,
+      };
+      entry.count++;
+      flows.set(key, entry);
+    }
+    return { locations: [...locations.values()], flows: [...flows.values()] };
+  });
+
   const buildLayers = () => {
+    if (showFlows && flowmap && !isGlobe && flowData.flows.length) {
+      const { FlowmapLayer, PickingType } = flowmap;
+      return [
+        new FlowmapLayer<Airport, DirectedFlow>({
+          id: 'ijt-directed-flows',
+          data: flowData,
+          getLocationId: (airport) => airport.id,
+          getLocationName: (airport) =>
+            airport.iata ?? airport.icao ?? airport.name,
+          getLocationLat: (airport) => airport.lat,
+          getLocationLon: (airport) => airport.lon,
+          getFlowOriginId: (flow) => flow.origin,
+          getFlowDestId: (flow) => flow.dest,
+          getFlowMagnitude: (flow) => flow.count,
+          darkMode: isDarkMode,
+          clusteringEnabled: false,
+          pickable: !!tempFilters,
+          onClick: ({ object }) => {
+            if (!object || !tempFilters) return;
+            if (object.type === PickingType.LOCATION)
+              openAirportDetails(Number(object.id));
+            else
+              openRouteDetails(
+                normalizeRoute(
+                  String(object.origin.id),
+                  String(object.dest.id),
+                ),
+              );
+          },
+        }),
+      ];
+    }
     const layers: Layer[] = [];
     layers.push(new ArcLayer(arcOptions));
     layers.push(new ArcLayer(ghostArcOptions));

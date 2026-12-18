@@ -6,6 +6,14 @@
 
 Repository kustomisasi: [github.com/fakhri-hakeem/izin-jam-terbang](https://github.com/fakhri-hakeem/izin-jam-terbang).
 
+## Atlas statis untuk GitHub Pages
+
+Folder `pages-demo/` adalah aplikasi statis terpisah. Vite mengeluarkan HTML, JavaScript, lisensi, dan worker MapLibre ke `dist-pages/` dengan awalan jalur `/izin-jam-terbang/`. Dataset rilis memuat tanggal lokal, nomor penerbangan, kode maskapai, dan pasangan bandara dari itinerary sintetis. Data pengguna, pengaturan instance, dan isi database pribadi tidak digunakan. Jika itinerary berubah, jalankan `bun pages-demo/export-flights.ts` dari akar repositori.
+
+Atlas menghitung jarak lingkaran besar, arus searah, jumlah penerbangan per bulan, tetangga dan komponen jaringan bandara. Radius haversine hanya mengevaluasi ujung rute. Semua nilai mengikuti penyaring aktif. Aplikasi utama juga menyediakan mode arus Flowmap.gl pada proyeksi Mercator. Peta dunia aplikasi utama tetap memiliki proyeksi globe dan mode rute yang sudah tersedia.
+
+Workflow `ijt-pages.yml` memeriksa dataset, tipe, tes analisis, dan build. Sesudah publikasi, job terpisah menguji URL Pages pada Chromium dengan lebar 320, 375, 768, 1024, dan 1440 piksel. Paket peta dimuat terpisah dari tabel dan grafik. Peta dasar berasal dari OpenFreeMap sehingga detail geografis bergantung pada koneksi ke penyedia tile.
+
 ## Arsitektur
 
 | Bagian | Implementasi |

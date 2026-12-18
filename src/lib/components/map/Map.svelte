@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Funnel, Fullscreen, Undo2 } from '@o7/icon/lucide';
+  import { Funnel, Fullscreen, Network, Undo2 } from '@o7/icon/lucide';
   import type { Map as MapLibreMap } from 'maplibre-gl';
   import { mode } from 'mode-watcher';
   import { onDestroy, onMount, untrack } from 'svelte';
@@ -124,6 +124,27 @@
   // Hover cards would open over these panels while the pointer crosses the
   // map on its way to them, so map hover pauses while either is open.
   let appearancePopoverOpen = $state(false);
+  let flowmap = $state.raw<typeof import('@flowmap.gl/layers')>();
+  let showFlows = $state(false);
+  let loadingFlows = $state(false);
+  let flowError = $state(false);
+  async function toggleFlows() {
+    if (loadingFlows) return;
+    if (showFlows) {
+      showFlows = false;
+      return;
+    }
+    loadingFlows = true;
+    flowError = false;
+    try {
+      flowmap ??= await import('@flowmap.gl/layers');
+      showFlows = true;
+    } catch {
+      flowError = true;
+    } finally {
+      loadingFlows = false;
+    }
+  }
   let filterPopoverOpen = $state(false);
   let canRenderMap = $state(!browser);
   let filterDrawerOpen = $state(false);
@@ -591,6 +612,18 @@
           >
             <Fullscreen size={20} />
           </ControlButton>
+          {#if projection.type === 'mercator'}
+            <ControlButton
+              onclick={toggleFlows}
+              title={loadingFlows
+                ? 'Memuat arus penerbangan'
+                : showFlows
+                  ? 'Kembali ke peta rute'
+                  : 'Tampilkan arus penerbangan'}
+            >
+              <Network size={18} />
+            </ControlButton>
+          {/if}
           {#if filters}
             {#if $isMediumScreen}
               <Popover.Root bind:open={filterPopoverOpen}>
@@ -696,8 +729,18 @@
       />
     {/if}
 
+    {#if flowError}
+      <p
+        class="absolute bottom-8 left-3 z-10 rounded bg-background px-3 py-2 text-sm"
+        role="status"
+      >
+        Arus penerbangan gagal dimuat. Gunakan peta rute.
+      </p>
+    {/if}
     <AirportsArcsLayer
       flights={drawnFlights}
+      {flowmap}
+      {showFlows}
       {flightArcs}
       {flightTracks}
       bind:tempFilters

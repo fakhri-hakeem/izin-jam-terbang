@@ -1,0 +1,457 @@
+[
+  {
+    "origin": "CPH",
+    "dest": "LHR",
+    "date": "2019-02-14",
+    "number": "BA811",
+    "airline": "BAW"
+  },
+  {
+    "origin": "LHR",
+    "dest": "CPH",
+    "date": "2019-02-17",
+    "number": "BA818",
+    "airline": "BAW"
+  },
+  {
+    "origin": "CPH",
+    "dest": "BCN",
+    "date": "2019-05-02",
+    "number": "D83660",
+    "airline": "NOZ"
+  },
+  {
+    "origin": "BCN",
+    "dest": "CPH",
+    "date": "2019-05-08",
+    "number": "D83661",
+    "airline": "NOZ"
+  },
+  {
+    "origin": "CPH",
+    "dest": "JFK",
+    "date": "2019-09-12",
+    "number": "SK909",
+    "airline": "SAS"
+  },
+  {
+    "origin": "JFK",
+    "dest": "CPH",
+    "date": "2019-09-22",
+    "number": "SK910",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "ARN",
+    "date": "2019-11-05",
+    "number": "SK1417",
+    "airline": "SAS"
+  },
+  {
+    "origin": "ARN",
+    "dest": "CPH",
+    "date": "2019-11-06",
+    "number": "SK1426",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "HEL",
+    "date": "2020-02-03",
+    "number": "AY952",
+    "airline": "FIN"
+  },
+  {
+    "origin": "HEL",
+    "dest": "CPH",
+    "date": "2020-02-05",
+    "number": "AY957",
+    "airline": "FIN"
+  },
+  {
+    "origin": "CPH",
+    "dest": "ATH",
+    "date": "2021-08-01",
+    "number": "SK775",
+    "airline": "SAS"
+  },
+  {
+    "origin": "ATH",
+    "dest": "CPH",
+    "date": "2021-08-15",
+    "number": "SK776",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "KEF",
+    "date": "2022-03-10",
+    "number": "FI205",
+    "airline": "ICE"
+  },
+  {
+    "origin": "KEF",
+    "dest": "CPH",
+    "date": "2022-03-14",
+    "number": "FI204",
+    "airline": "ICE"
+  },
+  {
+    "origin": "CPH",
+    "dest": "AMS",
+    "date": "2022-05-19",
+    "number": "KL1124",
+    "airline": "KLM"
+  },
+  {
+    "origin": "AMS",
+    "dest": "CPH",
+    "date": "2022-05-20",
+    "number": "KL1135",
+    "airline": "KLM"
+  },
+  {
+    "origin": "CPH",
+    "dest": "DXB",
+    "date": "2022-10-20",
+    "number": "EK152",
+    "airline": "UAE"
+  },
+  {
+    "origin": "DXB",
+    "dest": "SIN",
+    "date": "2022-10-21",
+    "number": "EK354",
+    "airline": "UAE"
+  },
+  {
+    "origin": "SIN",
+    "dest": "CPH",
+    "date": "2022-11-05",
+    "number": "SQ352",
+    "airline": "SIA"
+  },
+  {
+    "origin": "CPH",
+    "dest": "FRA",
+    "date": "2022-12-01",
+    "number": "LH827",
+    "airline": "DLH"
+  },
+  {
+    "origin": "FRA",
+    "dest": "CPH",
+    "date": "2022-12-02",
+    "number": "LH830",
+    "airline": "DLH"
+  },
+  {
+    "origin": "CPH",
+    "dest": "LIS",
+    "date": "2023-04-06",
+    "number": "TP755",
+    "airline": "TAP"
+  },
+  {
+    "origin": "LIS",
+    "dest": "CPH",
+    "date": "2023-04-12",
+    "number": "TP754",
+    "airline": "TAP"
+  },
+  {
+    "origin": "CPH",
+    "dest": "EWR",
+    "date": "2023-06-20",
+    "number": "SK911",
+    "airline": "SAS"
+  },
+  {
+    "origin": "EWR",
+    "dest": "SFO",
+    "date": "2023-06-24",
+    "number": "UA1181",
+    "airline": "UAL"
+  },
+  {
+    "origin": "SFO",
+    "dest": "CPH",
+    "date": "2023-07-02",
+    "number": "SK936",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "OSL",
+    "date": "2023-09-14",
+    "number": "SK1456",
+    "airline": "SAS"
+  },
+  {
+    "origin": "OSL",
+    "dest": "CPH",
+    "date": "2023-09-15",
+    "number": "SK1469",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "ZRH",
+    "date": "2023-12-20",
+    "number": "LX1263",
+    "airline": "SWR"
+  },
+  {
+    "origin": "ZRH",
+    "dest": "CPH",
+    "date": "2023-12-28",
+    "number": "LX1268",
+    "airline": "SWR"
+  },
+  {
+    "origin": "CPH",
+    "dest": "HEL",
+    "date": "2024-03-28",
+    "number": "AY952",
+    "airline": "FIN"
+  },
+  {
+    "origin": "HEL",
+    "dest": "HND",
+    "date": "2024-03-28",
+    "number": "AY61",
+    "airline": "FIN"
+  },
+  {
+    "origin": "HND",
+    "dest": "HEL",
+    "date": "2024-04-12",
+    "number": "AY62",
+    "airline": "FIN"
+  },
+  {
+    "origin": "HEL",
+    "dest": "CPH",
+    "date": "2024-04-13",
+    "number": "AY951",
+    "airline": "FIN"
+  },
+  {
+    "origin": "CPH",
+    "dest": "DUB",
+    "date": "2024-05-30",
+    "number": "FR3301",
+    "airline": "RYR"
+  },
+  {
+    "origin": "DUB",
+    "dest": "CPH",
+    "date": "2024-06-02",
+    "number": "FR3302",
+    "airline": "RYR"
+  },
+  {
+    "origin": "CPH",
+    "dest": "CDG",
+    "date": "2024-09-05",
+    "number": "AF1751",
+    "airline": "AFR"
+  },
+  {
+    "origin": "CDG",
+    "dest": "CPH",
+    "date": "2024-09-08",
+    "number": "AF1750",
+    "airline": "AFR"
+  },
+  {
+    "origin": "CPH",
+    "dest": "IST",
+    "date": "2024-10-17",
+    "number": "TK1784",
+    "airline": "THY"
+  },
+  {
+    "origin": "IST",
+    "dest": "CPH",
+    "date": "2024-10-21",
+    "number": "TK1783",
+    "airline": "THY"
+  },
+  {
+    "origin": "CPH",
+    "dest": "ARN",
+    "date": "2024-11-20",
+    "number": "SK1417",
+    "airline": "SAS"
+  },
+  {
+    "origin": "ARN",
+    "dest": "CPH",
+    "date": "2024-11-21",
+    "number": "SK1424",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "KEF",
+    "date": "2025-02-10",
+    "number": "FI205",
+    "airline": "ICE"
+  },
+  {
+    "origin": "KEF",
+    "dest": "YYZ",
+    "date": "2025-02-10",
+    "number": "FI603",
+    "airline": "ICE"
+  },
+  {
+    "origin": "YYZ",
+    "dest": "KEF",
+    "date": "2025-02-18",
+    "number": "FI602",
+    "airline": "ICE"
+  },
+  {
+    "origin": "KEF",
+    "dest": "CPH",
+    "date": "2025-02-19",
+    "number": "FI204",
+    "airline": "ICE"
+  },
+  {
+    "origin": "CPH",
+    "dest": "FCO",
+    "date": "2025-04-17",
+    "number": "SK683",
+    "airline": "SAS"
+  },
+  {
+    "origin": "FCO",
+    "dest": "CPH",
+    "date": "2025-04-22",
+    "number": "SK684",
+    "airline": "SAS"
+  },
+  {
+    "origin": "CPH",
+    "dest": "BER",
+    "date": "2025-06-06",
+    "number": "U28116",
+    "airline": "EZY"
+  },
+  {
+    "origin": "BER",
+    "dest": "CPH",
+    "date": "2025-06-08",
+    "number": "U28117",
+    "airline": "EZY"
+  },
+  {
+    "origin": "CPH",
+    "dest": "DOH",
+    "date": "2025-11-02",
+    "number": "QR160",
+    "airline": "QTR"
+  },
+  {
+    "origin": "DOH",
+    "dest": "MLE",
+    "date": "2025-11-03",
+    "number": "QR672",
+    "airline": "QTR"
+  },
+  {
+    "origin": "MLE",
+    "dest": "DOH",
+    "date": "2025-11-14",
+    "number": "QR673",
+    "airline": "QTR"
+  },
+  {
+    "origin": "DOH",
+    "dest": "CPH",
+    "date": "2025-11-15",
+    "number": "QR159",
+    "airline": "QTR"
+  },
+  {
+    "origin": "CPH",
+    "dest": "LHR",
+    "date": "2025-12-11",
+    "number": "BA811",
+    "airline": "BAW"
+  },
+  {
+    "origin": "LHR",
+    "dest": "CPH",
+    "date": "2025-12-14",
+    "number": "BA818",
+    "airline": "BAW"
+  },
+  {
+    "origin": "CPH",
+    "dest": "AMS",
+    "date": "2026-01-22",
+    "number": "KL1124",
+    "airline": "KLM"
+  },
+  {
+    "origin": "AMS",
+    "dest": "CPH",
+    "date": "2026-01-23",
+    "number": "KL1135",
+    "airline": "KLM"
+  },
+  {
+    "origin": "CPH",
+    "dest": "MAD",
+    "date": "2026-03-19",
+    "number": "IB3281",
+    "airline": "IBE"
+  },
+  {
+    "origin": "MAD",
+    "dest": "CPH",
+    "date": "2026-03-24",
+    "number": "IB3282",
+    "airline": "IBE"
+  },
+  {
+    "origin": "CPH",
+    "dest": "SPU",
+    "date": "2026-05-28",
+    "number": "D83550",
+    "airline": "NOZ"
+  },
+  {
+    "origin": "SPU",
+    "dest": "CPH",
+    "date": "2026-06-04",
+    "number": "D83551",
+    "airline": "NOZ"
+  },
+  {
+    "origin": "CPH",
+    "dest": "LHR",
+    "date": "2026-07-02",
+    "number": "BA811",
+    "airline": "BAW"
+  },
+  {
+    "origin": "LHR",
+    "dest": "CPH",
+    "date": "2026-07-03",
+    "number": "BA818",
+    "airline": "BAW"
+  },
+  {
+    "origin": "CPH",
+    "dest": "HEL",
+    "date": "2026-08-14",
+    "number": "AY952",
+    "airline": "FIN"
+  }
+]

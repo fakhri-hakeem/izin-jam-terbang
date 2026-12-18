@@ -38,7 +38,8 @@
     "data:format": "bun scripts/data/format-data.js",
     "data:check": "bun scripts/data/format-data.js --check",
     "data:validate": "bun scripts/data/validate-data.js",
-    "data:validate-icons": "bun scripts/data/validate-icons.js"
+    "data:validate-icons": "bun scripts/data/validate-icons.js",
+    "build:pages": "vite build --config pages-demo/vite.config.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -61,6 +62,7 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
     "@floating-ui/dom": "^1.8.0",
+    "@flowmap.gl/layers": "9.5.0",
     "@formkit/auto-animate": "^0.11.0",
     "@humanspeak/svelte-markdown": "^2.4.2",
     "@humanspeak/svelte-virtual-list": "^0.5.16",

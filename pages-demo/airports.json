@@ -1,0 +1,198 @@
+{
+  "AMS": {
+    "id": "AMS",
+    "name": "Amsterdam Airport Schiphol",
+    "lat": 52.308601,
+    "lon": 4.76389,
+    "country": "NL"
+  },
+  "EWR": {
+    "id": "EWR",
+    "name": "Newark Liberty International Airport",
+    "lat": 40.6894,
+    "lon": -74.170545,
+    "country": "US"
+  },
+  "ARN": {
+    "id": "ARN",
+    "name": "Stockholm-Arlanda Airport",
+    "lat": 59.64849,
+    "lon": 17.928829,
+    "country": "SE"
+  },
+  "KEF": {
+    "id": "KEF",
+    "name": "Keflavik International Airport",
+    "lat": 63.985001,
+    "lon": -22.6056,
+    "country": "IS"
+  },
+  "DUB": {
+    "id": "DUB",
+    "name": "Dublin Airport",
+    "lat": 53.428713,
+    "lon": -6.262121,
+    "country": "IE"
+  },
+  "HND": {
+    "id": "HND",
+    "name": "Tokyo Haneda International Airport",
+    "lat": 35.549678,
+    "lon": 139.786958,
+    "country": "JP"
+  },
+  "SPU": {
+    "id": "SPU",
+    "name": "Split Saint Jerome Airport",
+    "lat": 43.538898,
+    "lon": 16.298,
+    "country": "HR"
+  },
+  "YYZ": {
+    "id": "YYZ",
+    "name": "Toronto Pearson International Airport",
+    "lat": 43.675935,
+    "lon": -79.629421,
+    "country": "CA"
+  },
+  "ZRH": {
+    "id": "ZRH",
+    "name": "Zürich Airport",
+    "lat": 47.458056,
+    "lon": 8.548056,
+    "country": "CH"
+  },
+  "DXB": {
+    "id": "DXB",
+    "name": "Dubai International Airport",
+    "lat": 25.24979,
+    "lon": 55.370992,
+    "country": "AE"
+  },
+  "IST": {
+    "id": "IST",
+    "name": "İstanbul Airport",
+    "lat": 41.274874,
+    "lon": 28.732136,
+    "country": "TR"
+  },
+  "LIS": {
+    "id": "LIS",
+    "name": "Lisbon Humberto Delgado Airport",
+    "lat": 38.7813,
+    "lon": -9.13592,
+    "country": "PT"
+  },
+  "CDG": {
+    "id": "CDG",
+    "name": "Charles de Gaulle International Airport",
+    "lat": 49.00896,
+    "lon": 2.554117,
+    "country": "FR"
+  },
+  "JFK": {
+    "id": "JFK",
+    "name": "John F. Kennedy International Airport",
+    "lat": 40.639447,
+    "lon": -73.779317,
+    "country": "US"
+  },
+  "DOH": {
+    "id": "DOH",
+    "name": "Hamad International Airport",
+    "lat": 25.273056,
+    "lon": 51.608056,
+    "country": "QA"
+  },
+  "LHR": {
+    "id": "LHR",
+    "name": "London Heathrow Airport",
+    "lat": 51.470748,
+    "lon": -0.459909,
+    "country": "GB"
+  },
+  "ATH": {
+    "id": "ATH",
+    "name": "Athens Eleftherios Venizelos International Airport",
+    "lat": 37.936401,
+    "lon": 23.9445,
+    "country": "GR"
+  },
+  "FRA": {
+    "id": "FRA",
+    "name": "Frankfurt Main Airport",
+    "lat": 50.026706,
+    "lon": 8.55835,
+    "country": "DE"
+  },
+  "CPH": {
+    "id": "CPH",
+    "name": "Copenhagen Kastrup Airport",
+    "lat": 55.617900848389,
+    "lon": 12.656000137329,
+    "country": "DK"
+  },
+  "BER": {
+    "id": "BER",
+    "name": "Berlin Brandenburg Airport",
+    "lat": 52.361738,
+    "lon": 13.502341,
+    "country": "DE"
+  },
+  "OSL": {
+    "id": "OSL",
+    "name": "Oslo Airport",
+    "lat": 60.193901,
+    "lon": 11.1004,
+    "country": "NO"
+  },
+  "SIN": {
+    "id": "SIN",
+    "name": "Singapore Changi Airport",
+    "lat": 1.35019,
+    "lon": 103.994003,
+    "country": "SG"
+  },
+  "HEL": {
+    "id": "HEL",
+    "name": "Helsinki Vantaa Airport",
+    "lat": 60.318363,
+    "lon": 24.963341,
+    "country": "FI"
+  },
+  "SFO": {
+    "id": "SFO",
+    "name": "San Francisco International Airport",
+    "lat": 37.619806,
+    "lon": -122.374821,
+    "country": "US"
+  },
+  "BCN": {
+    "id": "BCN",
+    "name": "Josep Tarradellas Barcelona-El Prat Airport",
+    "lat": 41.2971,
+    "lon": 2.07846,
+    "country": "ES"
+  },
+  "FCO": {
+    "id": "FCO",
+    "name": "Rome–Fiumicino Leonardo da Vinci International Airport",
+    "lat": 41.804532,
+    "lon": 12.251998,
+    "country": "IT"
+  },
+  "MLE": {
+    "id": "MLE",
+    "name": "Velana International Airport",
+    "lat": 4.19183,
+    "lon": 73.529099,
+    "country": "MV"
+  },
+  "MAD": {
+    "id": "MAD",
+    "name": "Adolfo Suárez Madrid–Barajas Airport",
+    "lat": 40.493407,
+    "lon": -3.572249,
+    "country": "ES"
+  }
+}
