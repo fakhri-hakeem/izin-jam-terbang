@@ -96,6 +96,8 @@ Pemeriksaan rilis mencatat 0 error tipe dan 119 peringatan Svelte, serta 1.327 t
 
 Demo berjalan dengan PostgreSQL 16 khusus dan 65 penerbangan sintetis. Pemeriksaan HTTP dari luar host memverifikasi respons demo, pemblokiran mutasi (403), dan layanan byte range PMTiles (206). [Buka demo publik](https://reserve-tourist-shipping-certainly.trycloudflare.com/demo).
 
+Pemeriksaan browser publik mencakup peta, riwayat dan statistik pada lebar 320, 375, 768, 1024, dan 1440 piksel. Basemap dan garis rute terlihat setelah tile selesai dimuat. Filter negara keberangkatan mengubah riwayat, dan pergantian tema terang dan gelap berfungsi. Saat koneksi Quick Tunnel terputus sesaat, beberapa modul gagal dimuat; pengujian ulang pada 1440 piksel berhasil. Pemeriksaan ini memakai emulasi ukuran layar di Chromium.
+
 ## Pembaruan mandiri
 
 Setelah source diunggah ke `main`, pull perubahan di host dan bangun ulang aplikasi. Perintah berikut mempertahankan volume bernama; tetap ambil backup PostgreSQL sebelum perubahan skema:
