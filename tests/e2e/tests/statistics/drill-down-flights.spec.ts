@@ -23,7 +23,7 @@ test('lists drill-down flights newest first', async ({ page }) => {
   // None of the flights has an airline, so this opens with all three listed.
   await page
     .getByTestId('statistics-scroll')
-    .getByRole('button', { name: /^Not recorded/ })
+    .getByRole('button', { name: /^Belum dicatat/ })
     .first()
     .click();
   const sheet = page.getByTestId('statistics-drill-down');

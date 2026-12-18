@@ -65,13 +65,11 @@
 >
   <div class="flex flex-col gap-4 min-w-0">
     <div class="flex flex-col gap-1">
-      <h2 class="text-lg font-semibold">Delete flight</h2>
+      <h2 class="text-lg font-semibold">Hapus penerbangan</h2>
+      <p class="text-sm text-muted-foreground">Hapus penerbangan ini?</p>
       <p class="text-sm text-muted-foreground">
-        Are you sure you want to delete this flight?
-      </p>
-      <p class="text-sm text-muted-foreground">
-        This action cannot be undone. All associated data will be permanently
-        removed.
+        Tindakan ini tidak dapat dibatalkan. Semua data terkait akan dihapus
+        secara permanen.
       </p>
     </div>
 
@@ -85,7 +83,9 @@
     <!-- Confirmation input -->
     <div class="flex flex-col gap-2">
       <label for="confirmation" class="text-sm">
-        To verify, type <span class="font-semibold">{confirmationCode}</span> below
+        Untuk mengonfirmasi, ketik <span class="font-semibold">
+          {confirmationCode}
+        </span> di bawah.
       </label>
       <Input
         id="confirmation"
@@ -102,14 +102,14 @@
         disabled={isDeleting}
         onclick={() => (open = false)}
       >
-        Cancel
+        Batal
       </Button>
       <Button
         variant="destructive"
         disabled={!isConfirmed || isDeleting}
         onclick={handleDelete}
       >
-        {isDeleting ? 'Deleting...' : 'Delete flight'}
+        {isDeleting ? 'Menghapus...' : 'Hapus penerbangan'}
       </Button>
     </div>
   </div>

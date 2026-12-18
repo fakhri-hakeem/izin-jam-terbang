@@ -141,12 +141,12 @@
 {/snippet}
 
 <PageHeader
-  title="Appearance"
+  title="Tampilan"
   subtitle="Customize the appearance of the application."
 >
   <div class="space-y-6">
     <div class="space-y-2">
-      <h3 class="text-sm font-medium">Color Theme</h3>
+      <h3 class="text-sm font-medium">Tema warna</h3>
       <p class="text-muted-foreground text-[0.8rem]">
         By default, the application will use the system's theme.
       </p>

@@ -22,7 +22,10 @@
     if (isFlightTimeView(value)) setFlightTimeView(value);
   }}
 >
-  <Tabs.List class={cn('h-8 w-full', listClass)} aria-label="Flights to show">
+  <Tabs.List
+    class={cn('h-8 w-full', listClass)}
+    aria-label="Penerbangan yang ditampilkan"
+  >
     {#each FLIGHT_TIME_VIEWS as view (view)}
       <Tabs.Trigger value={view} class={cn('px-3', triggerClass)}>
         {FLIGHT_TIME_VIEW_COPY[view].tab}

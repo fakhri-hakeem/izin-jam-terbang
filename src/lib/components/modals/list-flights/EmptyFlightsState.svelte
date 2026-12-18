@@ -143,24 +143,28 @@
     timeView && timeView !== 'all' ? timeView : undefined,
   );
   const title = $derived.by(() => {
-    if (kind === 'none') return 'No flights yet';
-    if (kind === 'time-view') return `No ${viewing} flights`;
-    return 'No flights found';
+    if (kind === 'none') return 'Belum ada penerbangan';
+    if (kind === 'time-view' && viewing) {
+      return viewing === 'upcoming'
+        ? 'Belum ada penerbangan mendatang'
+        : 'Belum ada penerbangan lampau';
+    }
+    return 'Penerbangan tidak ditemukan';
   });
   const description = $derived.by(() => {
     if (kind === 'none') {
-      return 'Start logging your flights to track routes, airlines, and travel patterns over time.';
+      return 'Catat penerbangan Anda untuk melihat rute, maskapai, dan pola perjalanan.';
     }
     if (kind === 'temp') {
-      return 'No flights match this airport or route. Try showing all flights or adjusting your filters.';
+      return 'Tidak ada penerbangan yang cocok dengan bandara atau rute ini. Tampilkan semua penerbangan atau ubah penyaring.';
     }
     if (kind === 'time-view' && viewing) {
       return FLIGHT_TIME_VIEW_COPY[viewing].empty;
     }
     if (viewing) {
-      return `None of your ${viewing} flights match the current filters.`;
+      return `Tidak ada penerbangan ${viewing} yang cocok dengan penyaring saat ini.`;
     }
-    return 'Your current filters don\u2019t match any flights. Try relaxing them to see results.';
+    return 'Tidak ada penerbangan yang cocok dengan penyaring saat ini. Sesuaikan penyaring untuk melihat hasil.';
   });
   const showAll = $derived(
     kind === 'temp'
@@ -207,7 +211,7 @@
 
   <!-- Text -->
   <div class="max-w-sm text-pretty text-center">
-    <span class="text-base font-medium text-foreground">{title}</span>
+    <h2 class="text-base font-medium text-foreground">{title}</h2>
     <p class="mt-2 text-pretty text-sm text-muted-foreground">
       {description}
     </p>
@@ -218,13 +222,13 @@
     {#if (kind === 'none' || (kind === 'time-view' && viewing === 'upcoming')) && onAddFlight}
       <Button class="gap-2" onclick={onAddFlight}>
         <Plus size={16} />
-        Add flight
+        Tambah penerbangan
       </Button>
     {/if}
     {#if showAll}
       <Button variant="outline" class="gap-2" onclick={showAll}>
         <PlaneTakeoff size={16} />
-        Show all flights
+        Tampilkan semua penerbangan
       </Button>
     {/if}
   </div>

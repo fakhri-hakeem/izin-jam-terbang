@@ -99,7 +99,7 @@
     {#if loading}
       <LoaderCircle size={16} class="animate-spin mr-2" />
     {/if}
-    Save
+    Simpan
   </Button>
 </Modal>
 

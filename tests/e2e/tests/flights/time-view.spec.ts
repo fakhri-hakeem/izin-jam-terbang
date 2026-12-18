@@ -30,7 +30,7 @@ const seedFlights = async (page: Page, flights: [string, string][]) => {
 };
 
 const flightList = (page: Page) =>
-  page.getByRole('dialog').filter({ hasText: /(All|Upcoming|Past) Flights/ });
+  page.getByRole('dialog', { name: 'Riwayat penerbangan' });
 
 const flightRow = (page: Page, flightNumber: string) =>
   flightList(page).getByText(flightNumber, { exact: true });
@@ -46,26 +46,29 @@ test.describe('Upcoming and past flights', () => {
     const list = flightList(page);
     await expect(flightRow(page, 'BA100')).toBeVisible();
     await expect(flightRow(page, 'BA200')).toBeVisible();
-    await expect(list.getByRole('tab', { name: 'All' })).toHaveAttribute(
+    await expect(list.getByRole('tab', { name: 'Semua' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
 
-    await list.getByRole('tab', { name: 'Upcoming' }).click();
+    await list.getByRole('tab', { name: 'Mendatang' }).click();
     await expect(
-      list.getByRole('heading', { name: 'Upcoming Flights' }),
+      list.getByRole('heading', {
+        name: 'Penerbangan mendatang',
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(flightRow(page, 'BA200')).toBeVisible();
     await expect(flightRow(page, 'BA100')).toHaveCount(0);
 
-    await list.getByRole('tab', { name: 'Past' }).click();
+    await list.getByRole('tab', { name: 'Lampau' }).click();
     await expect(flightRow(page, 'BA100')).toBeVisible();
     await expect(flightRow(page, 'BA200')).toHaveCount(0);
 
-    await list.getByRole('tab', { name: 'Upcoming' }).click();
+    await list.getByRole('tab', { name: 'Mendatang' }).click();
     await page.reload();
     await expect(
-      flightList(page).getByRole('tab', { name: 'Upcoming' }),
+      flightList(page).getByRole('tab', { name: 'Mendatang' }),
     ).toHaveAttribute('aria-selected', 'true');
     await expect(flightRow(page, 'BA200')).toBeVisible();
     await expect(flightRow(page, 'BA100')).toHaveCount(0);
@@ -77,25 +80,31 @@ test.describe('Upcoming and past flights', () => {
       ['BA200', daysFromNow(30)],
       ['BA300', daysFromNow(60)],
     ]);
-    await flightList(page).getByRole('tab', { name: 'Upcoming' }).click();
+    await flightList(page).getByRole('tab', { name: 'Mendatang' }).click();
     await page.goto('/statistics');
 
     const statistics = page.getByRole('dialog');
     await expect(
-      statistics.getByRole('tab', { name: 'Upcoming' }),
+      statistics.getByRole('tab', { name: 'Mendatang' }),
     ).toHaveAttribute('aria-selected', 'true');
     const flightsTotal = statistics
-      .getByText('Flights', { exact: true })
+      .getByText('Penerbangan', { exact: true })
       .locator('..');
-    await expect(flightsTotal).toMatchAriaSnapshot('- text: /Flights 2 since/');
+    await expect(flightsTotal).toMatchAriaSnapshot(
+      '- text: /Penerbangan 2 sejak/',
+    );
 
     // All counts upcoming flights too, so there is nothing for a switch to add.
-    await statistics.getByRole('tab', { name: 'All' }).click();
-    await expect(flightsTotal).toMatchAriaSnapshot('- text: /Flights 3 since/');
+    await statistics.getByRole('tab', { name: 'Semua' }).click();
+    await expect(flightsTotal).toMatchAriaSnapshot(
+      '- text: /Penerbangan 3 sejak/',
+    );
     await expect(statistics.getByRole('switch')).toHaveCount(0);
 
-    await statistics.getByRole('tab', { name: 'Past' }).click();
-    await expect(flightsTotal).toMatchAriaSnapshot('- text: /Flights 1 since/');
+    await statistics.getByRole('tab', { name: 'Lampau' }).click();
+    await expect(flightsTotal).toMatchAriaSnapshot(
+      '- text: /Penerbangan 1 sejak/',
+    );
   });
 
   test('offers a way back to all flights when the view is empty', async ({
@@ -104,11 +113,23 @@ test.describe('Upcoming and past flights', () => {
     await seedFlights(page, [['BA100', '2024-03-01']]);
     const list = flightList(page);
 
-    await list.getByRole('tab', { name: 'Upcoming' }).click();
-    await expect(list.getByText('No upcoming flights')).toBeVisible();
+    await list.getByRole('tab', { name: 'Mendatang' }).click();
+    await expect(
+      list.getByRole('heading', {
+        name: 'Belum ada penerbangan mendatang',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      list.getByText(
+        'Penerbangan yang belum Anda jalani akan tampil di sini hingga tiba.',
+      ),
+    ).toBeVisible();
 
-    await list.getByRole('button', { name: 'Show all flights' }).click();
-    await expect(list.getByRole('tab', { name: 'All' })).toHaveAttribute(
+    await list
+      .getByRole('button', { name: 'Tampilkan semua penerbangan' })
+      .click();
+    await expect(list.getByRole('tab', { name: 'Semua' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
@@ -120,7 +141,7 @@ test.describe('Upcoming and past flights', () => {
     await login(page, user);
     await page.goto('/flights');
 
-    await expect(page.getByText('No flights yet')).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Upcoming' })).toHaveCount(0);
+    await expect(page.getByText('Belum ada penerbangan')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Mendatang' })).toHaveCount(0);
   });
 });

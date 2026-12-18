@@ -66,8 +66,8 @@
   class="max-w-lg"
 >
   <ModalBreadcrumbHeader
-    section="Airports"
-    title="Edit airport"
+    section="Bandara"
+    title="Ubah bandara"
     icon={SquarePen}
   />
   <form method="POST" action="/api/airport/save/form" use:enhance>
@@ -77,7 +77,7 @@
       </div>
     </ModalBody>
     <ModalFooter>
-      <Form.Button>Save</Form.Button>
+      <Form.Button>Simpan</Form.Button>
     </ModalFooter>
   </form>
 </Modal>

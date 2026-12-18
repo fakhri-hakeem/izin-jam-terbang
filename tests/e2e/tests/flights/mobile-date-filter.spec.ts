@@ -20,8 +20,11 @@ const openDateFilter = async (page: Page) => {
   });
   await login(page, user);
   await page.goto('/flights');
-  await page.getByRole('button', { name: 'Filters' }).click();
-  await page.getByRole('button', { name: /^Date/ }).click();
+  await page.getByRole('button', { name: 'Penyaring' }).click();
+  await page
+    .getByRole('button', { name: 'Tanggal Belum diterapkan', exact: true })
+    .first()
+    .click();
 };
 
 const day = (page: Page, n: number) =>
@@ -31,7 +34,7 @@ const day = (page: Page, n: number) =>
 
 test('selects a date range on mobile', async ({ page }) => {
   await openDateFilter(page);
-  const range = page.getByRole('button', { name: 'Range', exact: true });
+  const range = page.getByRole('button', { name: 'Rentang', exact: true });
   await range.click();
   await expect(range).toHaveAttribute('aria-pressed', 'true');
 
@@ -51,7 +54,7 @@ test('moves the exact date to the tapped day on mobile', async ({ page }) => {
   await day(page, 17).click();
 
   await expect(
-    page.getByRole('button', { name: 'Exact', exact: true }),
+    page.getByRole('button', { name: 'Tanggal', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
   await expect(day(page, 17)).toHaveAttribute('data-selected', '');
   await expect(day(page, 10)).not.toHaveAttribute('data-selected', '');

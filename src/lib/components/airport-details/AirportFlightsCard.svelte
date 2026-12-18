@@ -145,7 +145,7 @@
           class="ml-auto h-8 px-2 text-xs text-muted-foreground hover:text-foreground"
           onclick={() => onShowAll?.()}
         >
-          Show all {items.length}
+          Tampilkan semua {items.length}
         </Button>
       {:else}
         <span class="ml-auto text-xs text-muted-foreground">

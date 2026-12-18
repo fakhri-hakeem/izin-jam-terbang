@@ -44,7 +44,7 @@
       <Form.Field {form} name="aircraftReg" class="flex flex-col">
         <Form.Control>
           {#snippet children({ props })}
-            <Form.Label>Registration</Form.Label>
+            <Form.Label>Nomor registrasi</Form.Label>
             <div class="relative">
               <Input
                 bind:value={$formData.aircraftReg}
@@ -66,7 +66,7 @@
     <Form.Field {form} name="note">
       <Form.Control>
         {#snippet children({ props })}
-          <Form.Label>Notes</Form.Label>
+          <Form.Label>Catatan</Form.Label>
           <Textarea
             bind:value={$formData.note}
             class="resize-y h-20 min-h-10 max-h-32"

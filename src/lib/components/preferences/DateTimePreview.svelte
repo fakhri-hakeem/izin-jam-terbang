@@ -23,7 +23,7 @@
   };
 
   // Day initials in the user's preferred week order.
-  const dayNarrowFormatter = new Intl.DateTimeFormat(undefined, {
+  const dayNarrowFormatter = new Intl.DateTimeFormat('id-ID', {
     weekday: 'narrow',
   });
   const orderedWeek = $derived.by(() => {
@@ -61,7 +61,7 @@
   <div
     class="text-[10px] uppercase tracking-wider text-muted-foreground font-medium leading-none"
   >
-    Preview
+    Pratinjau
   </div>
 
   <div class="grid grid-cols-2 gap-3">
@@ -73,7 +73,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Today
+          Hari ini
         </div>
         <div class="text-sm font-semibold tabular-nums truncate">
           {todayLabel}
@@ -89,7 +89,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Now
+          Sekarang
         </div>
         <div class="text-sm font-semibold tabular-nums truncate">
           {nowLabel}
@@ -102,7 +102,7 @@
     <div
       class="text-[10px] uppercase tracking-wider text-muted-foreground mb-1"
     >
-      Week
+      Pekan
     </div>
     <div class="flex gap-1">
       {#each orderedWeek as day}
@@ -124,7 +124,7 @@
     <div
       class="text-[10px] uppercase tracking-wider text-muted-foreground mb-1"
     >
-      Sample flight
+      Contoh penerbangan
     </div>
     <div class="flex items-center gap-2 rounded-md bg-background px-2.5 py-2">
       <Plane size={14} class="shrink-0 text-muted-foreground" />

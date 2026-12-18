@@ -61,16 +61,17 @@
       <AddFlightModal bind:open={openModalsState.addFlight} />
       <TimeDisplayHost />
 
-      <main class="h-full" data-drawer-wrapper>
-        {@render children()}
-      </main>
-
-      {#if data.user && !page.error && page.data.chrome !== false}
-        <NavigationDock />
-        {#if data.demo}
+      <div class="flex h-full min-h-0 flex-col">
+        {#if data.user && !page.error && page.data.chrome !== false}
+          <NavigationDock />
+        {/if}
+        {#if data.user && !page.error && page.data.chrome !== false && data.demo}
           <DemoBanner demo={data.demo} />
         {/if}
-      {/if}
+        <main class="relative min-h-0 flex-1" data-drawer-wrapper>
+          {@render children()}
+        </main>
+      </div>
     </TooltipProvider>
   </QueryClientProvider>
 {:else}

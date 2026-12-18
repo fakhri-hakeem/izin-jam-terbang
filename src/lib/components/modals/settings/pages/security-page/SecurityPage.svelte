@@ -31,9 +31,9 @@
   };
 </script>
 
-<PageHeader title="Security" subtitle="Manage your account security settings.">
+<PageHeader title="Keamanan" subtitle="Kelola keamanan akun Anda.">
   <div class="flex items-center justify-between p-4 rounded-lg border">
-    <h4 class="font-medium leading-4">Password</h4>
+    <h4 class="font-medium leading-4">Kata sandi</h4>
     {#if page.data.demo}
       <span class="text-sm text-muted-foreground">
         Can't be changed in the demo
@@ -53,13 +53,13 @@
   <ConnectedApps />
   {#if hasClientPermission(page.data.authorization, 'flight.delete.own')}
     <div class="flex items-center justify-between p-4 rounded-lg border">
-      <h4 class="font-medium leading-4">Danger zone</h4>
+      <h4 class="font-medium leading-4">Zona berbahaya</h4>
       <div>
         <Confirm
           onConfirm={deleteFlights}
           title="Delete all flights"
           description="Are you sure you want to delete all your flights? This does not include flights you share with other users. This action cannot be undone."
-          confirmText="Delete"
+          confirmText="Hapus"
         >
           {#snippet triggerContent({ props })}
             <Button variant="destructiveOutline" {...props}>

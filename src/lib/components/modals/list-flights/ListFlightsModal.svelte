@@ -423,19 +423,19 @@
   const tempFilterAirport = $derived.by(() => {
     if (tempFilters?.departureAirports.length) {
       return {
-        label: 'Departures',
+        label: 'Keberangkatan',
         airport: findAirportById(tempFilters.departureAirports[0]!),
       };
     }
     if (tempFilters?.arrivalAirports.length) {
       return {
-        label: 'Arrivals',
+        label: 'Kedatangan',
         airport: findAirportById(tempFilters.arrivalAirports[0]!),
       };
     }
     if (tempFilters?.airportsEither.length) {
       return {
-        label: 'Airport',
+        label: 'Bandara',
         airport: findAirportById(tempFilters.airportsEither[0]!),
       };
     }
@@ -457,12 +457,15 @@
 </script>
 
 <Modal
+  label="Riwayat penerbangan"
   bind:open
   class="md:max-w-full flex flex-col md:h-full md:rounded-none!"
   drawerNoPadding
   historyUrl={() => urlForView('flights')}
 >
-  <div class="max-md:max-h-[calc(100dvh-200px)] max-md:overflow-auto">
+  <div
+    class="bg-background max-md:max-h-[calc(100dvh-200px)] max-md:overflow-auto"
+  >
     {#if years.show && !$isMediumScreen}
       <StickyYear
         years={flightList.years}
@@ -471,7 +474,9 @@
         onJump={years.jump}
       />
     {/if}
-    <div class="flex flex-col gap-2 max-md:px-4 max-md:py-4">
+    <div
+      class="flex flex-col gap-3 border-b border-border pb-4 max-md:px-4 max-md:pt-4"
+    >
       {#if hasTempFilters}
         <div class="flex flex-col gap-1">
           {#if tempFilterAirport?.airport}
@@ -520,7 +525,7 @@
 
       {#if focusedFlightOutsideFilters}
         <p class="text-xs text-muted-foreground">
-          Selected flight is shown outside the active filters.
+          Penerbangan terpilih ditampilkan di luar penyaring aktif.
         </p>
       {/if}
 
@@ -888,8 +893,8 @@
               {...props}
               variant="outline"
               size="icon"
-              aria-label="More actions"
-              title="More actions"
+              aria-label="Tindakan lainnya"
+              title="Tindakan lainnya"
               data-testid="flight-actions-button"
             >
               <EllipsisVertical size={16} />
@@ -915,19 +920,19 @@
   {#if canMap}
     <DropdownMenu.Item onSelect={() => showFlightOnMap(flight)}>
       <MapPin size={16} />
-      Show on map
+      Tampilkan di peta
     </DropdownMenu.Item>
   {/if}
   {#if moves?.later}
     <DropdownMenu.Item onSelect={() => moveFlight?.(flight.id, 'later')}>
       <ArrowUp size={16} />
-      Move later
+      Pindahkan ke tanggal lebih baru
     </DropdownMenu.Item>
   {/if}
   {#if moves?.earlier}
     <DropdownMenu.Item onSelect={() => moveFlight?.(flight.id, 'earlier')}>
       <ArrowDown size={16} />
-      Move earlier
+      Pindahkan ke tanggal lebih lama
     </DropdownMenu.Item>
   {/if}
   {#if canDelete}
@@ -939,7 +944,7 @@
       onSelect={() => handleDelete(flight)}
     >
       <Trash2 size={16} />
-      Delete
+      Hapus
     </DropdownMenu.Item>
   {/if}
 {/snippet}

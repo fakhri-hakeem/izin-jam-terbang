@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { fly } from 'svelte/transition';
 
@@ -44,11 +45,15 @@
 {#if $isMediumScreen}
   {#if open}
     <div
-      in:fly={{ x: -420, duration: 260, easing: cubicOut }}
-      class="absolute top-3 left-3 z-20 flex max-w-[calc(100vw-1.5rem)] items-start gap-2"
+      in:fly={{
+        x: prefersReducedMotion.current ? 0 : -24,
+        duration: 170,
+        easing: cubicOut,
+      }}
+      class="absolute top-3 bottom-3 left-3 z-20 flex max-w-[calc(100vw-1.5rem)] items-start gap-2"
     >
       <aside
-        class="glass-pane flex max-h-[calc(100vh-1.5rem)] w-[380px] max-w-full flex-col overflow-hidden rounded-xl"
+        class="flex max-h-full w-[380px] max-w-full flex-col overflow-hidden rounded-xl border bg-card shadow-lg"
       >
         {@render header()}
         <Separator />
@@ -70,6 +75,7 @@
   {/if}
 {:else}
   <Modal
+    label="Map details"
     {open}
     bind:activeSnapPoint
     drawerRawContent

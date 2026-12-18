@@ -66,7 +66,7 @@
 <Form.Field {form} name="manualDistance" class="flex flex-col">
   <Form.Control>
     {#snippet children({ props })}
-      <Form.Label>Distance</Form.Label>
+      <Form.Label>Jarak</Form.Label>
       <div class="relative">
         <Input
           type="number"

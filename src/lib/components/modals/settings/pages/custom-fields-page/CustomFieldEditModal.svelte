@@ -217,11 +217,11 @@
               <Select.Item value="number" label="Number" />
               <Select.Item value="boolean" label="Boolean" />
               <Select.Item value="date" label="Date" />
-              <Select.Item value="select" label="Select" />
+              <Select.Item value="select" label="Pilih" />
               <Select.Item value="multi-select" label="Multi-select" />
-              <Select.Item value="airport" label="Airport" />
-              <Select.Item value="airline" label="Airline" />
-              <Select.Item value="aircraft" label="Aircraft" />
+              <Select.Item value="airport" label="Bandara" />
+              <Select.Item value="airline" label="Maskapai" />
+              <Select.Item value="aircraft" label="Pesawat" />
             </Select.Content>
           </Select.Root>
         </div>
@@ -364,9 +364,9 @@
 
         <div class="flex justify-end gap-2 pt-2">
           <Button variant="outline" disabled={saving} onclick={close}>
-            Cancel
+            Batal
           </Button>
-          <Button loading={saving} onclick={save}>Save</Button>
+          <Button loading={saving} onclick={save}>Simpan</Button>
         </div>
       </div>
     </ModalBody>

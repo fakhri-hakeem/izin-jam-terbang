@@ -73,7 +73,7 @@ test.describe('OAuth', () => {
 
     await expect(
       page.getByText(
-        'Log in with your AirTrail password to link this OAuth account.',
+        'Masuk dengan kata sandi jurnal untuk menautkan akun OAuth ini.',
       ),
     ).toBeVisible();
     await expect(
@@ -138,7 +138,7 @@ test.describe('OAuth', () => {
     const callbackResponse = await callbackResponsePromise;
 
     expect(callbackResponse.status()).toBe(400);
-    await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible();
 
     const dbUser = await db
       .selectFrom('user')
@@ -162,7 +162,7 @@ test.describe('OAuth', () => {
     await page.waitForURL(isPathname('/'));
 
     await page.locator('id=settings-button').click();
-    await page.getByRole('button', { name: 'Log out' }).click();
+    await page.getByRole('button', { name: 'Keluar' }).click();
     await page.waitForURL('/login?autoLogin=false');
 
     const providerRequests: string[] = [];
@@ -171,7 +171,7 @@ test.describe('OAuth', () => {
         providerRequests.push(request.url());
       }
     });
-    await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible();
     await page.waitForLoadState('networkidle');
     expect(providerRequests).toEqual([]);
     await expect(page).toHaveURL('/login?autoLogin=false');
@@ -200,13 +200,13 @@ test.describe('OAuth', () => {
     await expect(
       page.getByText('Username must be at most 20 characters long'),
     ).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible();
     await expect(page).toHaveURL('/login?autoLogin=false');
     await page.waitForLoadState('networkidle');
     expect(providerRequests).toHaveLength(1);
 
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible();
     await page.waitForLoadState('networkidle');
     expect(providerRequests).toHaveLength(1);
   });
@@ -218,7 +218,7 @@ test.describe('OAuth', () => {
     await page.route('**/api/trpc/oauth.authorize*', (route) => route.abort());
 
     await page.goto('/login');
-    await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Log in with SSO' }),
     ).toBeEnabled();
@@ -261,12 +261,11 @@ test.describe('OAuth', () => {
       ),
     ).toBeVisible();
     await expect(
-      page.getByRole('button', { name: 'Save role assignment' }),
+      page.getByRole('button', { name: 'Simpan penetapan peran' }),
     ).toBeDisabled();
-    await expect(page.getByRole('button', { name: 'Add rule' })).toHaveCSS(
-      'pointer-events',
-      'none',
-    );
+    await expect(
+      page.getByRole('button', { name: 'Tambah aturan', includeHidden: true }),
+    ).toHaveCSS('pointer-events', 'none');
 
     await page.getByText('Test with sample claims').click();
     await page
@@ -314,8 +313,8 @@ test.describe('OAuth', () => {
 
     await page.reload();
     await page.locator('id=settings-button').click();
-    const dialog = page.getByRole('dialog').filter({ hasText: 'Settings' });
-    await dialog.getByRole('button', { name: 'General', exact: true }).click();
+    const dialog = page.getByRole('dialog').filter({ hasText: 'Pengaturan' });
+    await dialog.getByRole('button', { name: 'Umum', exact: true }).click();
     await expect(
       dialog.getByRole('img', {
         name: 'Picture managed by your identity provider',

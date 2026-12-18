@@ -24,10 +24,10 @@ test('shows the time tooltip above the flight details card', async ({
 
   await page.goto('/flights');
   await page.getByTestId('flight-actions-button').first().click();
-  await page.getByRole('menuitem', { name: 'Show on map' }).click();
+  await page.getByRole('menuitem', { name: 'Tampilkan di peta' }).click();
 
-  const route = page.getByRole('button', { name: 'Open route details' });
-  await route.getByText('10:00').hover();
+  const route = page.getByRole('button', { name: 'Buka detail rute' });
+  await route.getByText('10.00').hover();
 
   const tooltip = page.locator('[data-tooltip-content]');
   await expect(tooltip.getByText('UTC', { exact: true })).toBeVisible();

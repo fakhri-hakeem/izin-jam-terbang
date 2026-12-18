@@ -133,17 +133,17 @@ const pwaOptions = {
   ],
   manifest: {
     id: '/',
-    name: 'AirTrail',
-    short_name: 'AirTrail',
-    description: 'A modern, open-source personal flight tracking system',
-    lang: 'en',
+    name: 'IZIN JAM TERBANG',
+    short_name: 'IZIN JAM TERBANG',
+    description: 'IZIN JAM TERBANG — WebGIS dan Analisis Penerbangan',
+    lang: 'id',
     categories: ['travel', 'navigation', 'utilities'],
     start_url: '/',
     scope: '/',
     display: 'standalone',
     orientation: 'any',
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: '#080F1C',
+    theme_color: '#080F1C',
     icons: [
       {
         src: '/favicon.png',

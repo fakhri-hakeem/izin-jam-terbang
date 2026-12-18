@@ -17,8 +17,8 @@ test.describe('Profile picture', () => {
     await login(page, user);
 
     await page.locator('id=settings-button').click();
-    const dialog = page.getByRole('dialog').filter({ hasText: 'Settings' });
-    await dialog.getByRole('button', { name: 'General', exact: true }).click();
+    const dialog = page.getByRole('dialog').filter({ hasText: 'Pengaturan' });
+    await dialog.getByRole('button', { name: 'Umum', exact: true }).click();
 
     await dialog.locator('input[type="file"]').setInputFiles({
       name: 'me.png',

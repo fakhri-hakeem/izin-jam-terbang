@@ -170,13 +170,13 @@
         </p>
         <p class="text-sm text-muted-foreground mt-0.5">
           {#if importedCount > 0}
-            Successfully imported {importedCount}
+            Berhasil diimpor {importedCount}
             {pluralize(importedCount, 'flight')}
             {#if updatedCount > 0}
               and updated {updatedCount} {pluralize(updatedCount, 'flight')}
             {/if}
           {:else if updatedCount > 0}
-            Successfully updated {updatedCount}
+            Berhasil diperbarui {updatedCount}
             {pluralize(updatedCount, 'flight')}
           {:else if unmatchedCount > 0}
             No flights were imported yet.
@@ -224,7 +224,7 @@
             {/each}
             {#if importFailures.length > 5}
               <p>
-                Plus {importFailures.length - 5} more
+                Plus {importFailures.length - 5} lainnya
                 {pluralize(importFailures.length - 5, 'error')}.
               </p>
             {/if}
@@ -257,7 +257,7 @@
 
       <ScrollArea class="h-[28dvh] mt-4 pr-2">
         <div class="space-y-3">
-          <UnknownMappingSection title="Airports" codes={unknownAirportCodes}>
+          <UnknownMappingSection title="Bandara" codes={unknownAirportCodes}>
             {#snippet children(code)}
               <AirportPicker
                 placeholder="Search for airport..."
@@ -272,7 +272,7 @@
           </UnknownMappingSection>
 
           <UnknownMappingSection
-            title="Airlines"
+            title="Maskapai"
             codes={unknownAirlineCodes}
             separated={unknownAirportCodes.length > 0}
           >
@@ -290,7 +290,7 @@
           </UnknownMappingSection>
 
           <UnknownMappingSection
-            title="Aircraft"
+            title="Pesawat"
             codes={unknownAircraftCodes}
             separated={unknownAirportCodes.length > 0 ||
               unknownAirlineCodes.length > 0}
@@ -341,7 +341,7 @@
       </div>
     {:else}
       <div class="mt-4 flex justify-end">
-        <Button onclick={() => onclose?.()}>Done</Button>
+        <Button onclick={() => onclose?.()}>Selesai</Button>
       </div>
     {/if}
   </Card>

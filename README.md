@@ -1,116 +1,93 @@
-<div align="center">
-  <br/>
-  <a href="https://hub.docker.com/r/johly/airtrail/">
-    <img src="https://img.shields.io/docker/pulls/johly/airtrail?style=for-the-badge" alt="Docker pulls">
-  </a>
-  <a href="https://github.com/johanohly/AirTrail/releases/latest">
-    <img src="https://img.shields.io/github/v/release/johanohly/AirTrail?style=for-the-badge" alt="Latest version">
-  </a>
-  <a href="https://github.com/johanohly/AirTrail/stargazers">
-    <img src="https://img.shields.io/github/stars/johanohly/AirTrail?style=for-the-badge" alt="Stars">
-  </a>
-  <br/>
-  <br/>
-</div>
+# IZIN JAM TERBANG
 
-<div align="center">
-  <a href="https://airtrail.johan.ohly.dk/">
-    <img src="static/favicon.png" alt="AirTrail logo" width="80" height="80">
-  </a>
+**WebGIS dan Analisis Penerbangan** — jelajahi jurnal penerbangan melalui peta, rute, serta ringkasan statistik dalam antarmuka berbahasa Indonesia.
 
-<h3 align="center">AirTrail</h3>
+**[Buka demo publik](https://reserve-tourist-shipping-certainly.trycloudflare.com/demo)**. Demo berjalan di Docker Desktop melalui [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). Alamat ini sementara dan hanya aktif selama host serta proses tunnel berjalan.
 
-  <p align="center">
-    A web application that allows users to track their flights and view their flight history.
-  </p>
-</div>
+## Tentang proyek
 
-<img src="static/showcase/toggle.png" alt="AirTrail Preview">
+IZIN JAM TERBANG adalah kustomisasi untuk tugas KIVD B di Universitas Indonesia oleh **Fakhri Hakeem**. Proyek ini dikembangkan dari [AirTrail](https://github.com/johanohly/AirTrail) karya Johan Ohly dan para kontributor. Aplikasi mempertahankan arsitektur, perilaku, data referensi, serta lisensi sumbernya, sambil menghadirkan antarmuka dan pengalaman WebGIS berbahasa Indonesia.
 
-## ✨ Features
+Data pada demonstrasi terdiri atas **65 penerbangan sintetis**. Data tersebut dibuat untuk memperlihatkan visualisasi dan analitik; bukan rekam perjalanan orang sungguhan. Demonstrasi publik hanya dapat dibaca dan tidak membuka hak administrator.
 
-- **World Map**: View all your flights on an interactive world map.
-- **Flight History**: Keep track of all your flights in one place.
-- **Statistics**: Get insights into your flight history with statistics.
-- **Multiple Users**: Manage multiple users, share flights among them, secure your data with user authentication and
-  integrate with your OAuth provider.
-- **Responsive Design**: Use the application on any device with a responsive design.
-- **Dark Mode**: Switch between light and dark mode.
-- **Import Flights**: Import flights from various sources including MyFlightRadar24, App in the Air, JetLog, TripIt, Flighty, byAir, JetLovers, OpenFlights and LogMyTrip.
+## Fitur
 
-## 🚀 Getting Started
+- Peta dunia interaktif dengan basemap MapLibre, bandara, dan rute penerbangan great-circle.
+- Riwayat penerbangan yang tersinkron dengan pilihan filter dan peta.
+- Statistik penerbangan, jarak, bandara, maskapai, negara, serta ketepatan waktu.
+- Panel detail penerbangan dan bandara dengan informasi rute dan track bila tersedia.
+- Filter tanggal dan atribut penerbangan, navigasi papan ketik, serta mode terang dan gelap.
+- Impor dan ekspor jurnal dalam instalasi milik sendiri. Fitur yang mengubah data dinonaktifkan pada demo publik.
+- Tata letak responsif untuk layar ponsel, tablet, dan desktop.
 
-- [Documentation](https://airtrail.johan.ohly.dk/docs/overview/introduction)
-- [Installation](https://airtrail.johan.ohly.dk/docs/overview/quick-start)
-- [About](https://airtrail.johan.ohly.dk/docs/overview/introduction)
-- [Demo](https://demo.airtrail.johan.ohly.dk)
-- [Contributing](https://airtrail.johan.ohly.dk/docs/overview/contributing)
+## Teknologi dan arsitektur
 
-## 🤝 Contributing
+- **Antarmuka:** Svelte 5, SvelteKit, TypeScript, Tailwind CSS.
+- **Peta:** MapLibre GL JS, deck.gl, PMTiles, dan arsip overlay bandara.
+- **Server:** SvelteKit Node adapter, tRPC, REST API, OpenAPI.
+- **Penyimpanan:** PostgreSQL 16, Kysely, Prisma Migrate.
+- **Rilis mandiri:** Docker Compose dengan database dan volume persisten.
 
-Want to contribute to AirTrail? Awesome! Check out the [contributing documentation](CONTRIBUTING.md) to get started.
+```mermaid
+flowchart LR
+  B[Browser · SvelteKit] --> S[Node.js · SvelteKit]
+  S --> T[tRPC dan REST API]
+  S --> D[(PostgreSQL)]
+  B --> M[MapLibre dan deck.gl]
+  M --> P[PMTiles dan sumber basemap]
+```
 
-If you find an issue, please report it on the [issue tracker](https://github.com/johanohly/AirTrail/issues/new/choose).
+## Menjalankan secara lokal
 
-## 💛 Supporting AirTrail
+Diperlukan Bun, Node.js, Docker, dan PostgreSQL. Variabel koneksi disimpan di berkas `.env` lokal; jangan memasukkannya ke Git.
 
-AirTrail is free and open source, and every feature stays that way. If it's useful to you and you'd like to say thanks, you can [sponsor me on GitHub](https://github.com/sponsors/johanohly) or [buy me a coffee on Ko-fi](https://ko-fi.com/johanohly). Starring the repo, reporting bugs and telling a friend help just as much.
+```powershell
+bun install
+Copy-Item .env.example .env
+```
 
-## Build Status
+Atur `DB_URL` di `.env` agar menunjuk ke database PostgreSQL lokal, lalu jalankan migrasi, seed opsional, dan server pengembangan:
 
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/JohanOhly/AirTrail/build.yml?logo=github&style=for-the-badge)](https://github.com/JohanOhly/AirTrail/releases/latest)
+```powershell
+bun run db:migrate-deploy
+bun run db:seed
+bun run dev
+```
 
-#### Sonarcloud Quality metrics
+Buka alamat lokal yang ditampilkan Vite. Untuk demo sintetis lokal, gunakan `DEMO_MODE=true`. Mode tersebut menyediakan pengalaman demo AirTrail penuh dan **tidak** membatasi perubahan seperti demo publik.
 
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=bugs)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=johanohly_AirTrail&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=johanohly_AirTrail)
+## Menjalankan dengan Docker
 
-#### FOSSA license and security scans
+Sesuaikan `.env` dengan password acak yang kuat, `DB_URL` yang cocok, dan `ORIGIN` aplikasi. Contoh ini menjalankan aplikasi serta PostgreSQL secara lokal:
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail?ref=badge_shield&issueType=license)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail.svg?type=shield&issueType=security)](https://app.fossa.com/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail?ref=badge_shield&issueType=security)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail.svg?type=small)](https://app.fossa.com/projects/git%2Bgithub.com%2Fjohanohly%2FAirTrail?ref=badge_small)
+```powershell
+docker compose --env-file .env -p izin-jam-terbang -f docker/production/compose.ijt.yml up -d --build --wait
+```
 
-#### OpenSSF best practices
+Aplikasi hanya dipublikasikan pada loopback host. PostgreSQL tidak mempunyai port publik. Volume database dan unggahan tetap ada saat container dibuat ulang. Sebelum pembaruan versi, cadangkan database dan direktori unggahan.
 
-[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/9689/badge)](https://bestpractices.coreinfrastructure.org/projects/9689)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/johanohly/AirTrail/badge)](https://scorecard.dev/viewer/?uri=github.com/johanohly/AirTrail)
+## Konfigurasi demo baca-saja
 
-## Star History
+`DEMO_MODE=readonly` mengisi database kosong dengan dataset demonstrasi, lalu menerapkan pembatasan server: metode mutasi ditolak, sesi demo hanya memperoleh izin baca dan ekspor, akun admin tidak dapat dipilih, dan endpoint OAuth/MCP ditutup. Gunakan mode ini untuk demonstrasi yang dapat diakses publik. Jangan gunakan kredensial contoh pada instalasi publik.
 
-<a href="https://www.star-history.com/?repos=johanohly%2Fairtrail&type=timeline&releases&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=johanohly/airtrail&type=date&theme=dark&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=johanohly/airtrail&type=date&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=johanohly/airtrail&type=date&legend=bottom-right" />
- </picture>
-</a>
+Peta membutuhkan akses jaringan ke penyedia basemap yang dikonfigurasi. Overlay bandara PMTiles dibundel dalam image produksi dan mendukung permintaan byte-range HTTP.
 
-## Acknowledgements
+## Pemeriksaan dan dokumentasi
 
-### Data Sources
+Lihat [panduan instalasi, konfigurasi, keamanan, dan pengujian](docs/IZIN-JAM-TERBANG.md). Perintah pemeriksaan utama:
 
-> [Airport Data](https://ourairports.com)
+```powershell
+bun run check
+bun run check:e2e
+bun run lint
+bun run test:unit -- --testTimeout=20000
+bun run build
+```
 
-> [Country Borders](https://gisco-services.ec.europa.eu/distribution/v2/countries/geojson/CNTR_RG_01M_2024_4326.geojson), [NUTS Level 0 Borders](https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_0.geojson), and [Natural Earth Admin 0 Countries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)
+Pengujian browser memakai Playwright dan database pengujian yang terpisah. Jangan mengarahkan pengujian ke database demonstrasi atau production.
 
-> [EU Countries and Territories Vocabulary](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories)
+## Kredit dan lisensi
 
-> [Country Flags](https://flagpedia.net)
+IZIN JAM TERBANG adalah karya turunan dari [AirTrail](https://github.com/johanohly/AirTrail). Hak cipta, pemberitahuan lisensi, atribusi, aset, serta lisensi komponen sumber dipertahankan; lihat berkas [`LICENSE`](LICENSE) dan [atribusi upstream](https://github.com/johanohly/AirTrail#acknowledgements). Data bandara, perbatasan negara, ikon maskapai, dan logo pihak ketiga mengikuti sumber serta pemberitahuan masing-masing di proyek upstream. Nama dan logo maskapai tetap milik pemegang haknya.
 
-### Airline Icons
-
-The airline icon list ([`static/airlines`](static/airlines)) is based on [Soaring Symbols](https://github.com/anhthang/soaring-symbols) by Anh Thang.
-
-Airline logos/icons are provided for identification and reference purposes only. AirTrail does not claim ownership of any trademarks or copyrighted materials in those logos. All logos remain the intellectual property of their respective airlines.
-
-### Logo
-
-The logo is from Lucide, which is a free icon pack that can be found [here](https://www.lucide.dev/).
-
-> Copyright (c) for portions of Lucide are held by Cole Bemis 2013-present as part of Feather (MIT). All other copyright (
-> c) for Lucide are held by Lucide Contributors 2026.
+**Kustomisasi:** Fakhri Hakeem · KIVD B · Universitas Indonesia.

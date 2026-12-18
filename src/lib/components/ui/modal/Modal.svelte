@@ -59,6 +59,7 @@
   let {
     open = $bindable(),
     class: className,
+    label,
     preset = 'default',
     dialogOnly = false,
     closeOnOutsideClick = true,
@@ -86,6 +87,7 @@
   }: {
     open: boolean;
     class?: string;
+    label?: string;
     preset?: ModalPreset;
     dialogOnly?: boolean;
     closeOnOutsideClick?: boolean;
@@ -295,6 +297,7 @@
 {#if $useDialog || dialogOnly}
   <Dialog.Root bind:open>
     <Dialog.Content
+      aria-label={label}
       bind:ref={contentRef}
       class={cn(
         'max-h-full overflow-y-auto',
@@ -329,6 +332,7 @@
     beforeDismiss={({ settle }) => approveClose('gesture', settle)}
   >
     <Drawer.Content
+      aria-label={label}
       bind:ref={contentRef}
       noPadding={drawerNoPadding || modalState.hasHeader}
       raw={drawerRawContent}

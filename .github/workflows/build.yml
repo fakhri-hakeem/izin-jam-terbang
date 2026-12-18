@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build_and_push:
+    if: github.repository == 'johanohly/AirTrail'
     name: Build and Push
     runs-on: ${{ github.repository == 'johanohly/AirTrail' && 'ubicloud-standard-4' || 'ubuntu-latest' }}
 

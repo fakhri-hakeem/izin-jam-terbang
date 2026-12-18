@@ -29,10 +29,12 @@ test.describe('Flight list scrolling', () => {
     await page.goto('/');
     await page.getByTestId('list-flights-button').click();
 
-    const list = page.getByRole('dialog').filter({ hasText: 'All Flights' });
+    const list = page
+      .getByRole('dialog')
+      .filter({ hasText: 'Semua penerbangan' });
     const newest = list.locator(`#flight-list-row-${ids.at(-1)}`);
     const oldest = list.locator(`#flight-list-row-${ids[0]}`);
-    await newest.getByRole('button', { name: 'Edit flight' }).focus();
+    await newest.getByRole('button', { name: 'Ubah penerbangan' }).focus();
 
     await list.evaluate((element) => element.scrollTo(0, element.scrollHeight));
     await expect(oldest).toBeInViewport();

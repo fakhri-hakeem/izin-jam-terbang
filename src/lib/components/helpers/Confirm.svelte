@@ -9,8 +9,8 @@
     title,
     description,
     triggerContent,
-    confirmText = 'Confirm',
-    cancelText = 'Cancel',
+    confirmText = 'Konfirmasi',
+    cancelText = 'Batal',
   }: {
     onConfirm: (() => void) | (() => Promise<void>);
     title: string;

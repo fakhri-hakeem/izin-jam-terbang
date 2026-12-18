@@ -14,8 +14,8 @@ const FLIGHT_TIME_DISPLAY_DEFAULT: Preferences['flightTimeDisplay'] = 'airport';
 export const presets: Record<PresetKey, Preset> = {
   metric: {
     key: 'metric',
-    label: 'Metric',
-    description: 'Kilometers, °C, 24-hour clock. Common in most of the world.',
+    label: 'Metrik',
+    description: 'Kilometer, °C, format waktu 24 jam.',
     values: {
       distanceUnit: 'km',
       windSpeedUnit: 'kmh',
@@ -30,7 +30,7 @@ export const presets: Record<PresetKey, Preset> = {
   imperial: {
     key: 'imperial',
     label: 'Imperial',
-    description: 'Miles, °F, 12-hour clock. Common in the US.',
+    description: 'Mil, °F, format waktu 12 jam.',
     values: {
       distanceUnit: 'mi',
       windSpeedUnit: 'mph',
@@ -44,9 +44,8 @@ export const presets: Record<PresetKey, Preset> = {
   },
   aviation: {
     key: 'aviation',
-    label: 'Aviation',
-    description:
-      'Nautical miles, knots, °C, hPa, ISO dates. Pilot and METAR conventions.',
+    label: 'Penerbangan',
+    description: 'Mil laut, knot, °C, hPa, format tanggal ISO.',
     values: {
       distanceUnit: 'nm',
       windSpeedUnit: 'kt',

@@ -92,7 +92,7 @@
         const fallback = response.headers.get('x-airtrail-basemap-fallback');
         if (fallback) {
           throw new Error(
-            `the configured provider failed and AirTrail used ${fallback}`,
+            `the configured provider failed and the map used ${fallback}`,
           );
         }
 
@@ -133,7 +133,7 @@
       <Badge variant="secondary" class="text-[10px]">Admin only</Badge>
     </div>
     <p class="text-muted-foreground text-[0.8rem]">
-      Choose where street-map data comes from. AirTrail adds its airport detail
+      Choose where street-map data comes from. The map adds its airport detail
       layers to every managed provider.
     </p>
   </div>
@@ -169,7 +169,7 @@
   {#if $formData.provider === 'openfreemap'}
     <p class="text-muted-foreground text-[0.8rem]">
       OpenFreeMap uses vector tiles and needs no account or API key. It is the
-      recommended default for most AirTrail instances.
+      recommended default for most workspaces.
     </p>
   {:else if $formData.provider === 'carto'}
     <div class="space-y-3 border-t pt-4">
@@ -188,7 +188,7 @@
             class="text-primary underline underline-offset-2"
           >
             Request a CARTO basemap key
-          </a>. Use a key issued for this AirTrail domain. Each user's browser
+          </a>. Use a key issued for this workspace domain. Each user's browser
           sends the key directly to CARTO.
         </p>
       </div>
@@ -302,7 +302,7 @@
                 class="text-primary underline underline-offset-2"
               >
                 Create a Protomaps API key
-              </a>, then add this AirTrail origin to its CORS allowlist. Leave
+              </a>, then add this workspace origin to its CORS allowlist. Leave
               blank to keep the configured key.
             </Form.Description>
             <Form.FieldErrors />
@@ -414,7 +414,7 @@
     <div class="mt-3 space-y-4">
       <p class="text-muted-foreground text-[0.8rem]">
         Raw MapLibre style URLs replace the managed provider style for a theme.
-        Leave them blank to retain AirTrail's airport styling.
+        Leave them blank to retain the default airport styling.
       </p>
       <Locked
         locked={appConfig.envConfigured?.map?.lightStyleUrl ?? false}

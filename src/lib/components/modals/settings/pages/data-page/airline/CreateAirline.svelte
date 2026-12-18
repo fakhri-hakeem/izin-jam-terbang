@@ -78,7 +78,7 @@
 {#if !withoutTrigger}
   <Button variant="outline" onclick={() => (open = true)}>
     <Plus size={16} class="shrink-0" />
-    Create
+    Buat
   </Button>
 {/if}
 
@@ -92,7 +92,11 @@
     pendingIconFile = null;
   }}
 >
-  <ModalBreadcrumbHeader section="Airlines" title="Add airline" icon={Plus} />
+  <ModalBreadcrumbHeader
+    section="Maskapai"
+    title="Tambah maskapai"
+    icon={Plus}
+  />
   <ModalBody>
     <form
       method="POST"
@@ -110,7 +114,7 @@
           bind:pendingFile={pendingIconFile}
         />
       </div>
-      <Form.Button>Create</Form.Button>
+      <Form.Button>Buat</Form.Button>
     </form>
   </ModalBody>
 </Modal>

@@ -17,7 +17,7 @@
   import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
   import { MONTHS } from '#lib/data/datetime.ts';
   import { DateField } from '#lib/primitives/index.ts';
-  import { cn, toTitleCase } from '#lib/utils/index.ts';
+  import { cn } from '#lib/utils/index.ts';
   import { dateValueFromISO } from '#lib/utils/datetime/index.ts';
   import { formatTimeValue, parseTimeValue } from '#lib/utils/datetime/time.ts';
   import {
@@ -53,6 +53,7 @@
 
   const timeKey = `${field}Time` as 'departureTime' | 'arrivalTime';
   const counterpartField = field === 'departure' ? 'arrival' : 'departure';
+  const fieldLabel = field === 'departure' ? 'Keberangkatan' : 'Kedatangan';
   const counterpartTimeKey = `${counterpartField}Time` as
     'departureTime' | 'arrivalTime';
 
@@ -304,7 +305,7 @@
         {#snippet children({ props })}
           <div class="flex h-5 items-center justify-between gap-2">
             <Form.Label class="leading-5">
-              {toTitleCase(field)}{field === 'departure' ? ' *' : ''}
+              {fieldLabel}{field === 'departure' ? ' *' : ''}
             </Form.Label>
             {#if field === 'departure' && onEnablePartialDateMode}
               <Tooltip.Root delayDuration={0} disableHoverableContent>
@@ -322,7 +323,7 @@
                   {/snippet}
                 </Tooltip.Trigger>
                 <Tooltip.Portal>
-                  <Tooltip.Content>Use partial date</Tooltip.Content>
+                  <Tooltip.Content>Gunakan tanggal parsial</Tooltip.Content>
                 </Tooltip.Portal>
               </Tooltip.Root>
             {/if}
@@ -412,14 +413,14 @@
       <Form.Control>
         {#snippet children({ props })}
           <Form.Label class="flex items-center gap-2">
-            Time
+            Waktu
             <Popover.Root>
               <Popover.Trigger>
                 {#snippet child({ props })}
                   <button
                     {...props}
                     type="button"
-                    aria-label="Time display preferences"
+                    aria-label="Preferensi tampilan waktu"
                     class="-m-1 inline-flex h-5 w-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
                   >
                     <Settings2 size={14} />
@@ -428,15 +429,15 @@
               </Popover.Trigger>
               <Popover.Content align="start" sideOffset={6} class="w-64 p-3">
                 <p class="text-xs text-muted-foreground leading-snug pb-3">
-                  You're entering times in
+                  Anda memasukkan waktu dalam zona
                   <span class="font-medium text-foreground">
                     {prefs.flightTimeDisplay === 'airport'
-                      ? 'airport-local time'
+                      ? 'waktu lokal bandara'
                       : prefs.flightTimeDisplay === 'utc'
                         ? 'UTC'
-                        : `your system timezone (${editTz})`}
-                  </span>. These preferences apply to this form and the rest of
-                  AirTrail.
+                        : `zona waktu perangkat (${editTz})`}
+                  </span>. Preferensi ini berlaku untuk formulir ini dan jurnal
+                  penerbangan Anda.
                 </p>
                 <div class="flex flex-col gap-3">
                   <PreferenceField field="flightTimeDisplay" />

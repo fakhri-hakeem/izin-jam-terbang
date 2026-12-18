@@ -179,13 +179,14 @@ export const insertShare = async (
   userId: string,
   values: Omit<ShareValues, 'slug'> & { slug?: string | null },
 ) => {
-  const slug = values.slug || generateRandomString(12);
+  const { slug: requestedSlug, ...shareValues } = values;
+  const slug = requestedSlug || generateRandomString(12);
   await assertSlugAvailable(slug);
   return db
     .insertInto('publicShare')
     .values({
       ...withFlightSelection(
-        withTrackInvariant(values, values.showMap ?? true),
+        withTrackInvariant(shareValues, values.showMap ?? true),
       ),
       slug,
       userId,

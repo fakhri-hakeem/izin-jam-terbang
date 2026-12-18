@@ -400,7 +400,7 @@
   <div class="space-y-1">
     <h3 class="text-lg font-semibold">Role assignment</h3>
     <p class="text-sm leading-relaxed text-muted-foreground">
-      Match identity-provider claims to AirTrail roles. Rules run from top to
+      Match identity-provider claims to workspace roles. Rules run from top to
       bottom, and the first match wins.
     </p>
   </div>
@@ -497,7 +497,7 @@
           {#if !envConfigured && mappings.length === 0}
             <Button variant="outline" size="sm" onclick={addMapping}>
               <Plus />
-              Create first rule
+              Buat aturan pertama
             </Button>
           {:else if !envConfigured && !editInactiveRules}
             <Button
@@ -526,7 +526,7 @@
             </p>
             <Button class="mt-4" size="sm" onclick={addMapping}>
               <Plus />
-              Add first rule
+              Tambah aturan pertama
             </Button>
           </div>
         {:else}
@@ -740,7 +740,7 @@
                     </div>
                     <div class="grid gap-1.5 sm:col-span-2">
                       <Label for={`oauth-rule-${mapping.draftId}-role`}>
-                        AirTrail role
+                        Workspace role
                       </Label>
                       <Select.Root
                         type="single"
@@ -782,7 +782,7 @@
         {#if mappings.length > 0}
           <Button variant="outline" size="sm" onclick={addMapping}>
             <Plus />
-            Add rule
+            Tambah aturan
           </Button>
         {/if}
       </Locked>
@@ -803,8 +803,8 @@
         <div class="space-y-4 border-t p-4">
           <p class="text-sm text-muted-foreground">
             Paste sanitized claims from a recent sign-in. If you changed scopes
-            or provider claim mappings, sign in again first. AirTrail uses the
-            same evaluator as login and does not save this sample.
+            or provider claim mappings, sign in again first. The workspace uses
+            the same evaluator as login and does not save this sample.
           </p>
           <div class="grid gap-3 sm:grid-cols-2">
             <div class="grid gap-1.5">
@@ -921,7 +921,7 @@
           disabled={envConfigured || !isDirty || saving}
           onclick={reset}
         >
-          Reset
+          Atur ulang
         </Button>
         <Button
           size="sm"
@@ -935,7 +935,9 @@
             ? 'Test the current draft before publishing'
             : undefined}
         >
-          {mode === 'on_login' ? 'Publish policy' : 'Save role assignment'}
+          {mode === 'on_login'
+            ? 'Terapkan kebijakan'
+            : 'Simpan penetapan peran'}
         </Button>
       </div>
     </div>

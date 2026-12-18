@@ -59,8 +59,8 @@
   class="max-w-lg"
 >
   <ModalBreadcrumbHeader
-    section="Aircraft"
-    title="Edit aircraft"
+    section="Pesawat"
+    title="Ubah pesawat"
     icon={SquarePen}
   />
   <ModalBody>
@@ -71,7 +71,7 @@
       class="grid gap-4"
     >
       <AircraftFormFields {form} />
-      <Form.Button>Save</Form.Button>
+      <Form.Button>Simpan</Form.Button>
     </form>
   </ModalBody>
 </Modal>

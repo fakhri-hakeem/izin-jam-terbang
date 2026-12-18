@@ -8,16 +8,18 @@ import type { Permission } from '#lib/authorization/permissions.ts';
  * seeds, with dates pinned, so the documentation screenshots stay
  * reproducible and show the app as a normal install.
  */
-export type DemoMode = 'off' | 'public' | 'screenshots';
+export type DemoMode = 'off' | 'public' | 'readonly' | 'screenshots';
 
 export const demoMode = (): DemoMode => {
   const value = DEMO_MODE?.trim().toLowerCase();
   if (value === 'true' || value === '1') return 'public';
+  if (value === 'readonly') return 'readonly';
   if (value === 'screenshots') return 'screenshots';
   return 'off';
 };
 
-export const isPublicDemo = () => demoMode() === 'public';
+export const isReadOnlyDemo = () => demoMode() === 'readonly';
+export const isPublicDemo = () => demoMode() === 'public' || isReadOnlyDemo();
 
 /**
  * Taken from every account in a public demo, whatever its role grants: the SQL

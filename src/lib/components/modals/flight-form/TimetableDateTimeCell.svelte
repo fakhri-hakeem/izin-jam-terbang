@@ -60,7 +60,7 @@
     compareDateTime = null,
     defaultDate = null,
     defaultTime = null,
-    placeholder = 'Add time',
+    placeholder = 'Tambah waktu',
     disabled = false,
   }: {
     form: SuperForm<FlightFormData>;
@@ -404,7 +404,7 @@
                 <div class="grid gap-1.5">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold text-muted-foreground">
-                      {label} date
+                      Tanggal {label.toLowerCase()}
                     </span>
                     {#if dateValue || timeValue}
                       <button
@@ -415,7 +415,7 @@
                           open = false;
                         }}
                       >
-                        Clear
+                        Hapus tanggal dan waktu
                       </button>
                     {/if}
                   </div>

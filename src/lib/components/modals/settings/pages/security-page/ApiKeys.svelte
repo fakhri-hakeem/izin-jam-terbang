@@ -34,7 +34,7 @@
 </script>
 
 <Collapsible
-  title="API Keys"
+  title="Kunci API"
   subtitle="Manage your API keys"
   disabled={!loaded}
   class={{ 'opacity-80': !loaded }}
@@ -67,7 +67,7 @@
         </div>
         <div class="flex items-center pr-1">
           <Confirm
-            title="Delete API Key"
+            title="Hapus kunci API"
             description="Are you sure you want to delete this API key? This action cannot be undone."
             onConfirm={async () => deleteKey(key)}
           >
@@ -80,7 +80,7 @@
         </div>
       </Card>
     {:else}
-      <p class="pb-2 text-center text-muted-foreground">No API keys found</p>
+      <p class="pb-2 text-center text-muted-foreground">Belum ada kunci API</p>
     {/each}
   </div>
   <CreateKey bind:keys />

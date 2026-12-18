@@ -90,7 +90,7 @@
   const { enhance, submitting, tainted } = form;
 </script>
 
-<TextTooltip content="Edit share">
+<TextTooltip content="Ubah tautan berbagi">
   <Button variant="outline" size="icon" onclick={() => (open = true)}>
     <SquarePen size={16} />
   </Button>
@@ -103,7 +103,11 @@
   busy={$submitting}
   onDiscard={() => form.reset()}
 >
-  <ModalBreadcrumbHeader section="Shares" title="Edit share" icon={SquarePen} />
+  <ModalBreadcrumbHeader
+    section="Shares"
+    title="Ubah tautan berbagi"
+    icon={SquarePen}
+  />
   <ModalBody>
     <form
       method="POST"

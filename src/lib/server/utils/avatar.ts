@@ -40,7 +40,7 @@ export const processAvatar = async (input: Uint8Array): Promise<Buffer> => {
 
   // Reading the metadata only parses the header, so it is safe before the
   // pixel check.
-  let metadata: sharp.Metadata;
+  let metadata: Awaited<ReturnType<ReturnType<typeof sharp>['metadata']>>;
   try {
     metadata = await sharp(input, { limitInputPixels: false }).metadata();
   } catch {

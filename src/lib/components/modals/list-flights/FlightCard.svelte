@@ -83,7 +83,7 @@
           compact ? 'text-[13px]' : 'text-[15px]',
         ]}
       >
-        {getCityName(flight.from)} to {getCityName(flight.to)}
+        {getCityName(flight.from)} ke {getCityName(flight.to)}
       </span>
     </div>
 

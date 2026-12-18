@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { ControlButton } from 'svelte-maplibre';
-
   import FlightsAppearanceTab from './map-appearance/FlightsAppearanceTab.svelte';
   import LayersAppearanceTab from './map-appearance/LayersAppearanceTab.svelte';
   import MapAppearanceTab from './map-appearance/MapAppearanceTab.svelte';
@@ -41,31 +39,29 @@
 </script>
 
 <Popover.Root bind:open={popoverOpen}>
-  <Popover.Trigger>
-    <ControlButton title="Map appearance">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path
-          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
-        />
-        <path
-          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-        />
-        <path
-          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-        />
-      </svg>
-    </ControlButton>
+  <Popover.Trigger aria-label="Tampilan peta" title="Tampilan peta">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
+      />
+      <path
+        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+      />
+      <path
+        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+      />
+    </svg>
   </Popover.Trigger>
   <Popover.Content
     side="left"
@@ -78,13 +74,13 @@
         <div
           class="flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3"
         >
-          <h2 class="text-sm font-semibold leading-none">Map appearance</h2>
+          <h2 class="text-sm font-semibold leading-none">Tampilan peta</h2>
           <button
             type="button"
             class="text-muted-foreground hover:text-foreground rounded-sm px-1.5 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
             onclick={resetMapPreferences}
           >
-            Reset
+            Atur ulang
           </button>
         </div>
 
@@ -94,9 +90,9 @@
         >
           <div class="shrink-0 border-b px-3 py-2">
             <Tabs.List class="grid w-full grid-cols-3">
-              <Tabs.Trigger value="map">Map</Tabs.Trigger>
-              <Tabs.Trigger value="flights">Flights</Tabs.Trigger>
-              <Tabs.Trigger value="layers">Layers</Tabs.Trigger>
+              <Tabs.Trigger value="map">Peta</Tabs.Trigger>
+              <Tabs.Trigger value="flights">Penerbangan</Tabs.Trigger>
+              <Tabs.Trigger value="layers">Lapisan</Tabs.Trigger>
             </Tabs.List>
           </div>
 

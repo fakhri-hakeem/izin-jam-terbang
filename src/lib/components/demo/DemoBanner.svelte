@@ -6,8 +6,7 @@
   import * as Popover from '#lib/components/ui/popover/index.ts';
   import { cn } from '#lib/utils/index.ts';
 
-  const INSTALL_URL =
-    'https://airtrail.johan.ohly.dk/docs/overview/quick-start';
+  const PROJECT_URL = 'https://github.com/fakhri-hakeem/izin-jam-terbang';
 
   let {
     demo,
@@ -29,6 +28,7 @@
 
   let now = $state(Date.now());
   onMount(() => {
+    if (!demo.endsAt) return;
     const timer = setInterval(() => (now = Date.now()), 1000);
     return () => clearInterval(timer);
   });
@@ -47,58 +47,60 @@
 </script>
 
 <div
-  class="z-10 absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full border bg-background/70 backdrop-blur-md py-1 pl-3 pr-1 text-sm shadow-xs"
+  class="flex min-h-9 shrink-0 flex-wrap items-center justify-center gap-x-2 border-b bg-muted px-3 text-xs"
 >
-  <span class="text-muted-foreground">Demo</span>
+  <span class="text-muted-foreground">Demonstrasi · hanya baca</span>
   {#if timeLeft}
     <span
       class="text-muted-foreground tabular-nums"
-      title="Time left before this demo resets"
+      title="Waktu tersisa sebelum demonstrasi diatur ulang"
     >
       · {timeLeft}
     </span>
   {/if}
 
-  <Popover.Root bind:open>
-    <Popover.Trigger
-      class="ml-1 flex items-center gap-1 rounded-full px-2 py-1 font-medium hover:bg-accent"
-    >
-      {current?.displayName ?? page.data.user?.displayName}
-      <ChevronDown size={14} class="text-muted-foreground" />
-    </Popover.Trigger>
-    <Popover.Content class="w-72 p-1" align="center">
-      <p class="px-2 pt-1.5 pb-1 text-xs text-muted-foreground">
-        Try AirTrail as
-      </p>
-      {#each demo.accounts as account (account.key)}
-        <a
-          href="/demo?as={account.key}"
-          data-sveltekit-reload
-          class={cn(
-            'flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-accent',
-            { 'pointer-events-none': account.key === current?.key },
-          )}
-        >
-          <div class="flex-1">
-            <div class="font-medium">{account.displayName}</div>
-            <div class="text-xs text-muted-foreground">
-              {account.description}
+  {#if !page.data.demo?.readOnly}
+    <Popover.Root bind:open>
+      <Popover.Trigger
+        class="flex min-h-8 items-center gap-1 rounded-md px-2 font-medium hover:bg-accent"
+      >
+        {current?.displayName ?? page.data.user?.displayName}
+        <ChevronDown size={14} class="text-muted-foreground" />
+      </Popover.Trigger>
+      <Popover.Content class="w-72 p-1" align="center">
+        <p class="px-2 pt-1.5 pb-1 text-xs text-muted-foreground">
+          Jelajahi sebagai
+        </p>
+        {#each demo.accounts as account (account.key)}
+          <a
+            href="/demo?as={account.key}"
+            data-sveltekit-reload
+            class={cn(
+              'flex items-start gap-2 rounded-md px-2 py-1.5 hover:bg-accent',
+              { 'pointer-events-none': account.key === current?.key },
+            )}
+          >
+            <div class="flex-1">
+              <div class="font-medium">{account.displayName}</div>
+              <div class="text-xs text-muted-foreground">
+                {account.description}
+              </div>
             </div>
-          </div>
-          {#if account.key === current?.key}
-            <Check size={16} class="mt-0.5 text-muted-foreground" />
-          {/if}
-        </a>
-      {/each}
-    </Popover.Content>
-  </Popover.Root>
+            {#if account.key === current?.key}
+              <Check size={16} class="mt-0.5 text-muted-foreground" />
+            {/if}
+          </a>
+        {/each}
+      </Popover.Content>
+    </Popover.Root>
+  {/if}
 
   <a
-    href={INSTALL_URL}
+    href={PROJECT_URL}
     target="_blank"
     rel="noreferrer"
-    class="rounded-full bg-primary dark:bg-foreground px-3 py-1 font-medium text-primary-foreground"
+    class="inline-flex min-h-8 items-center px-2 text-muted-foreground underline underline-offset-4 hover:text-foreground"
   >
-    Install
+    Dokumentasi proyek
   </a>
 </div>

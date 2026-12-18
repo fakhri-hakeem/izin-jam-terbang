@@ -100,7 +100,7 @@
 />
 
 <PageHeader
-  title="Roles"
+  title="Peran"
   subtitle="Define what users can access. User and Administrator are editable defaults, just like every other role."
 >
   {#snippet headerRight()}

@@ -412,7 +412,7 @@
         onclick={handleShowOnMapClick}
       >
         <MapPin size={22} />
-        <span class="text-xs font-medium">Map</span>
+        <span class="text-xs font-medium">Peta</span>
       </button>
       <div class="w-px bg-border"></div>
     {/if}
@@ -423,7 +423,7 @@
         onclick={handleEditClick}
       >
         <SquarePen size={22} />
-        <span class="text-xs font-medium">Edit</span>
+        <span class="text-xs font-medium">Ubah</span>
       </button>
     {/if}
     {#if onEdit && onDelete}
@@ -436,7 +436,7 @@
         onclick={handleDeleteClick}
       >
         <Trash2 size={22} />
-        <span class="text-xs font-medium">Delete</span>
+        <span class="text-xs font-medium">Hapus</span>
       </button>
     {/if}
   </div>

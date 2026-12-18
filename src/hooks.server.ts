@@ -3,6 +3,7 @@ import { sequence, type Handle, type ServerInit } from '@sveltejs/kit/hooks';
 import type { Cookie } from 'lucia';
 
 import '#lib/zod/setup.ts';
+import { hasPermission } from '#lib/authorization/permissions.ts';
 import {
   corsPreflight,
   isCorsPath,
@@ -12,7 +13,11 @@ import { isCrossSiteFormPost } from '#lib/server/security/csrf.ts';
 import { lucia } from '#lib/server/auth.ts';
 import { loadAuthorizationContext } from '#lib/server/authorization/context.ts';
 import { applyOAuthRoleMappingEnv } from '#lib/server/authorization/oauth-role-mapping-env.ts';
-import { demoMode, isPublicDemo } from '#lib/server/demo/mode.ts';
+import {
+  demoMode,
+  isPublicDemo,
+  isReadOnlyDemo,
+} from '#lib/server/demo/mode.ts';
 import { seedDemo } from '#lib/server/demo/seed.ts';
 import { validateAirlineIcons } from '#lib/server/utils/airline.ts';
 import { isSetup } from '#lib/server/utils/auth.ts';
@@ -69,6 +74,18 @@ export const init: ServerInit = async () => {
 
 // Demo instances are throwaway copies that search engines shouldn't index.
 const demoHandle: Handle = async ({ event, resolve }) => {
+  if (isReadOnlyDemo()) {
+    const { method } = event.request;
+    const path = event.url.pathname;
+    const signOut = method === 'POST' && event.route.id === '/(auth)/log-out';
+    if (
+      (!['GET', 'HEAD', 'OPTIONS'].includes(method) && !signOut) ||
+      path.startsWith('/oauth/') ||
+      path.startsWith('/api/mcp')
+    ) {
+      return text('Demonstrasi ini hanya dapat dibaca.', { status: 403 });
+    }
+  }
   const response = await resolve(event);
   if (isPublicDemo()) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
@@ -166,6 +183,18 @@ const authHandle: Handle = async ({ event, resolve }) => {
   event.locals.authorization = user
     ? await loadAuthorizationContext(user.id)
     : null;
+  if (isReadOnlyDemo() && event.locals.authorization) {
+    const authorization = event.locals.authorization;
+    event.locals.authorization = {
+      ...authorization,
+      isOwner: false,
+      permissions: new Set(
+        (['flight.read.own', 'flight.export.own'] as const).filter(
+          (permission) => hasPermission(authorization, permission),
+        ),
+      ),
+    };
+  }
   return resolve(event);
 };
 
@@ -204,10 +233,10 @@ const dropExcessiveLinkHeaderHandle: Handle = async ({ event, resolve }) => {
 };
 
 export const handle: Handle = sequence(
+  demoHandle,
   corsHandle,
   csrfHandle,
   authHandle,
-  demoHandle,
   frameDenyHandle,
   dropExcessiveLinkHeaderHandle,
 );

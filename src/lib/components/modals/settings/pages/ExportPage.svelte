@@ -183,7 +183,7 @@
   };
 </script>
 
-<PageHeader title="Export">
+<PageHeader title="Ekspor">
   {#snippet subtitleHtml()}
     <p class="text-muted-foreground text-sm">
       Export your data. Learn more about the data formats <a

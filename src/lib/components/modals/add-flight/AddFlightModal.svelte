@@ -104,6 +104,7 @@
 </script>
 
 <Modal
+  label="Penerbangan baru"
   bind:open
   dismissal="form"
   dirty={form.isTainted($tainted) || customFieldsDirty}
@@ -115,7 +116,11 @@
   }}
   class="max-w-screen-lg"
 >
-  <ModalBreadcrumbHeader section="Flights" title="New flight" icon={Globe} />
+  <ModalBreadcrumbHeader
+    section="Penerbangan"
+    title="Penerbangan baru"
+    icon={Globe}
+  />
   <form method="POST" action="/api/flight/save/form" use:enhance>
     <FlightForm
       bind:this={flightForm}
@@ -154,7 +159,9 @@
               : undefined}
           />
         </div>
-        <Form.Button size="sm" loading={$submitting}>Add flight</Form.Button>
+        <Form.Button size="sm" loading={$submitting}>
+          Tambah penerbangan
+        </Form.Button>
       </div>
     </ModalFooter>
   </form>

@@ -295,6 +295,7 @@
 {/if}
 
 <Modal
+  label="Ubah penerbangan"
   bind:open
   dismissal="form"
   dirty={form.isTainted($tainted) || customFieldsDirty}
@@ -307,8 +308,8 @@
   class="max-w-screen-lg"
 >
   <ModalBreadcrumbHeader
-    section="Flights"
-    title="Edit flight"
+    section="Penerbangan"
+    title="Ubah penerbangan"
     icon={SquarePen}
   />
   <form method="POST" action="/api/flight/save/form" use:enhance>
@@ -352,7 +353,7 @@
               : undefined}
           />
         </div>
-        <Form.Button size="sm" loading={$submitting}>Save</Form.Button>
+        <Form.Button size="sm" loading={$submitting}>Simpan</Form.Button>
       </div>
     </ModalFooter>
   </form>

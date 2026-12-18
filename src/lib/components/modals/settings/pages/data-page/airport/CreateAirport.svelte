@@ -57,7 +57,7 @@
 {#if !withoutTrigger}
   <Button variant="outline" onclick={() => (open = true)}>
     <Plus size={16} class="shrink-0" />
-    Create
+    Buat
   </Button>
 {/if}
 
@@ -68,7 +68,7 @@
   busy={$submitting}
   onDiscard={() => form.reset()}
 >
-  <ModalBreadcrumbHeader section="Airports" title="Add airport" icon={Plus} />
+  <ModalBreadcrumbHeader section="Bandara" title="Tambah bandara" icon={Plus} />
   <form method="POST" action="/api/airport/save/form" use:enhance>
     <ModalBody>
       <div class="grid gap-4">
@@ -76,7 +76,7 @@
       </div>
     </ModalBody>
     <ModalFooter>
-      <Form.Button>Create</Form.Button>
+      <Form.Button>Buat</Form.Button>
     </ModalFooter>
   </form>
 </Modal>

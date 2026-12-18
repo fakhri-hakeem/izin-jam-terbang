@@ -74,12 +74,14 @@ test.describe('Moving flights without a time', () => {
     const newest = page.locator(`#flight-list-row-${third}`);
     await newest.getByTestId('flight-actions-button').click();
     await expect(
-      page.getByRole('menuitem', { name: 'Move earlier' }),
+      page.getByRole('menuitem', { name: 'Pindahkan ke tanggal lebih lama' }),
     ).toBeVisible();
     await expect(
-      page.getByRole('menuitem', { name: 'Move later' }),
+      page.getByRole('menuitem', { name: 'Pindahkan ke tanggal lebih baru' }),
     ).toHaveCount(0);
-    await page.getByRole('menuitem', { name: 'Move earlier' }).click();
+    await page
+      .getByRole('menuitem', { name: 'Pindahkan ke tanggal lebih lama' })
+      .click();
 
     await expect
       .poll(() => listedFlightIds(page))
@@ -96,7 +98,9 @@ test.describe('Moving flights without a time', () => {
 
     const oldest = page.locator(`#flight-list-row-${first}`);
     await oldest.getByTestId('flight-actions-button').click();
-    await page.getByRole('menuitem', { name: 'Move later' }).click();
+    await page
+      .getByRole('menuitem', { name: 'Pindahkan ke tanggal lebih baru' })
+      .click();
     await expect
       .poll(() => listedFlightIds(page))
       .toEqual([third, first, second]);
@@ -104,7 +108,7 @@ test.describe('Moving flights without a time', () => {
 
     await page.keyboard.press('Escape');
     await page.locator('#settings-button').first().click();
-    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await page.getByRole('button', { name: 'Ekspor', exact: true }).click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: '.json' }).click(),
@@ -122,22 +126,22 @@ test.describe('Moving flights without a time', () => {
     await page.context().clearCookies();
     await login(page, other);
     await page.locator('#settings-button').first().click();
-    await page.getByRole('button', { name: 'Import', exact: true }).click();
+    await page.getByRole('button', { name: 'Impor', exact: true }).click();
     await page.locator('label[for="airtrail"]').click();
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Lanjut' }).click();
     await page.locator('#file').setInputFiles({
       name: 'airtrail.json',
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(backup)),
     });
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Lanjut' }).click();
     await page
-      .getByRole('button', { name: 'Import', exact: true })
+      .getByRole('button', { name: 'Impor', exact: true })
       .last()
       .click();
-    await page.getByRole('button', { name: 'Continue Import' }).click();
+    await page.getByRole('button', { name: 'Lanjutkan impor' }).click();
     await expect(
-      page.getByText('Successfully imported 3 flights'),
+      page.getByText('Berhasil diimpor 3 flights'),
     ).toBeVisible();
 
     expect(await julyRoutes(other.id)).toEqual(expected);

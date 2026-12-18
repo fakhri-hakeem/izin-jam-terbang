@@ -28,8 +28,8 @@
 <RouteDisplayToggle {hasTrack} />
 {#if hasFilters}
   <DetailsActionButton
-    label={filterActive ? 'Clear route filter' : 'Filter map to route'}
-    shortLabel={filterActive ? 'Clear' : 'Filter'}
+    label={filterActive ? 'Hapus penyaring rute' : 'Tampilkan rute saja'}
+    shortLabel={filterActive ? 'Hapus penyaring' : 'Saring rute'}
     icon={Funnel}
     onclick={onToggleFilter}
     pressed={filterActive}
@@ -37,7 +37,7 @@
 {/if}
 <DetailsActionButton
   label="Close details"
-  shortLabel="Close"
+  shortLabel="Tutup"
   icon={X}
   onclick={closeMapDetails}
 />

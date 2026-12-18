@@ -24,17 +24,17 @@ export type BreakdownDetails = {
 };
 
 export const CHART_NOUNS: Record<FlightChartKey, [string, string]> = {
-  'seat-class': ['seat class', 'seat classes'],
-  seat: ['seat position', 'seat positions'],
-  'seat-numbers': ['seat', 'seats'],
-  reason: ['reason', 'reasons'],
-  continents: ['continent', 'continents'],
-  airlines: ['airline', 'airlines'],
-  'aircraft-models': ['aircraft type', 'aircraft types'],
-  'aircraft-regs': ['aircraft', 'aircraft'],
-  airports: ['airport', 'airports'],
-  countries: ['country', 'countries'],
-  routes: ['route', 'routes'],
+  'seat-class': ['kelas kabin', 'kelas kabin'],
+  seat: ['posisi kursi', 'posisi kursi'],
+  'seat-numbers': ['kursi', 'kursi'],
+  reason: ['alasan', 'alasan'],
+  continents: ['benua', 'benua'],
+  airlines: ['maskapai', 'maskapai'],
+  'aircraft-models': ['tipe pesawat', 'tipe pesawat'],
+  'aircraft-regs': ['pesawat', 'pesawat'],
+  airports: ['bandara', 'bandara'],
+  countries: ['negara', 'negara'],
+  routes: ['rute', 'rute'],
 };
 
 const cityOf = (airport: Airport | null | undefined) =>

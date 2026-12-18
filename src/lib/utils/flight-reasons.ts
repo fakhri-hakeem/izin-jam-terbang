@@ -33,8 +33,19 @@ export const customFlightReasonsSchema = z
 // Saved reasons are kept verbatim, including ones removed from settings.
 export const flightReasonSchema = z.string().min(1).max(100).nullable();
 
+const BUILTIN_REASON_LABELS: Record<BuiltinFlightReason, string> = {
+  leisure: 'Wisata',
+  business: 'Bisnis',
+  crew: 'Awak',
+  other: 'Lainnya',
+};
+
 export const flightReasonLabel = (reason: string): string =>
   isBuiltinFlightReason(reason) ? toTitleCase(reason) : reason;
+
+/** Localized display copy; keep `flightReasonLabel` as the stable category key. */
+export const flightReasonDisplayLabel = (reason: string): string =>
+  isBuiltinFlightReason(reason) ? BUILTIN_REASON_LABELS[reason] : reason;
 
 /*
  * Built-ins first, then the user's own reasons, then Other. A saved reason that

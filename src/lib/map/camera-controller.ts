@@ -226,7 +226,6 @@ export const createMapCameraController = (
         {
           center: target.center,
           zoom: target.zoom,
-          essential: true,
         },
         beginProgrammaticMove(),
       );
@@ -264,7 +263,6 @@ export const createMapCameraController = (
       zoom: target.zoom,
       padding: intent.padding,
       duration: cameraMoved ? 1200 : 300,
-      essential: true,
     };
     const eventData = beginProgrammaticMove();
     if (cameraMoved) {
@@ -288,7 +286,6 @@ export const createMapCameraController = (
           {
             padding: intent.padding,
             duration: 300,
-            essential: true,
           },
           beginProgrammaticMove(),
         );
@@ -303,7 +300,6 @@ export const createMapCameraController = (
             bearing: intent.rotationEnabled ? previousCamera.bearing : 0,
             pitch: 0,
             duration: 650,
-            essential: true,
           },
           beginProgrammaticMove(),
         );
@@ -317,7 +313,6 @@ export const createMapCameraController = (
             pitch: 0,
             bearing,
             duration: 0,
-            essential: true,
           },
           beginProgrammaticMove(),
         );

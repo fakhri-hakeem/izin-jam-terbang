@@ -80,8 +80,10 @@ test.describe('Edit flight timetable', () => {
       await input.press('Backspace');
     }
 
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
 
     const saved = await readTimes(flight.id);
     expect(saved.departure).toBeNull();
@@ -102,8 +104,10 @@ test.describe('Edit flight timetable', () => {
     await input.press('Backspace');
     await input.pressSequentially('12');
 
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
 
     const saved = await readTimes(flight.id);
     expect(isoInstant(saved.departure)).toBe('2026-12-12T11:05:00.000Z');
@@ -116,12 +120,16 @@ test.describe('Edit flight timetable', () => {
       .locator('div:has(> input[name="departure"]) > button')
       .filter({ visible: true });
     await trigger.click();
-    await page.getByRole('button', { name: 'Clear', exact: true }).click();
+    await page
+      .getByRole('button', { name: 'Hapus tanggal dan waktu', exact: true })
+      .click();
     await expect(trigger).toBeFocused();
-    await expect(trigger).toHaveText('Add time');
+    await expect(trigger).toHaveText('Tambah waktu');
 
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
 
     const saved = await readTimes(flight.id);
     expect(saved.departure).toBeNull();

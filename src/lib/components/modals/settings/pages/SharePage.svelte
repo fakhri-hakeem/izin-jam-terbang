@@ -80,7 +80,11 @@
 >
   <div class="space-y-4">
     <div class="flex gap-2 justify-between">
-      <Input oninput={handleSearch} class="h-9" placeholder="Search shares" />
+      <Input
+        oninput={handleSearch}
+        class="h-9"
+        placeholder="Cari tautan berbagi"
+      />
       {#if canPublish}
         <CreateShare />
       {/if}
@@ -128,7 +132,7 @@
                     <span
                       class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"
                     >
-                      Map
+                      Peta
                     </span>
                   {/if}
                   {#if share.showMap && share.showTracks}
@@ -142,7 +146,7 @@
                     <span
                       class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/50 text-secondary-foreground"
                     >
-                      Statistics
+                      Statistik
                     </span>
                   {/if}
                   {#if share.showFlightList}
@@ -189,7 +193,7 @@
                 {/if}
                 <TextTooltip content="Delete share">
                   <Confirm
-                    title="Delete Share"
+                    title="Hapus tautan berbagi"
                     description="Are you sure you want to delete this share? This action cannot be undone."
                     onConfirm={() => deleteShare(share.id)}
                   >

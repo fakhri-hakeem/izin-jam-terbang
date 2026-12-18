@@ -120,7 +120,7 @@
 </script>
 
 <PageHeader
-  title="Custom Fields"
+  title="Kolom khusus"
   subtitle="Define structured fields for flights and individual passengers."
 >
   {#snippet headerRight()}
@@ -132,7 +132,7 @@
 
   <Tabs.Root bind:value={entityType} class="mb-4">
     <Tabs.List class="grid w-full max-w-sm grid-cols-2">
-      <Tabs.Trigger value="flight">Flight fields</Tabs.Trigger>
+      <Tabs.Trigger value="flight">Kolom penerbangan</Tabs.Trigger>
       <Tabs.Trigger value="flight_passenger">Passenger fields</Tabs.Trigger>
     </Tabs.List>
   </Tabs.Root>

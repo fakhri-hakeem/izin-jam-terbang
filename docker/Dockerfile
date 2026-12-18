@@ -10,6 +10,9 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
 
+# Include PMTiles at build time so adapter-node registers it in the asset table.
+COPY --from=airport_overlay /airport-overlay.pmtiles /app/static/airport-overlay.pmtiles
+
 ENV NODE_ENV=production
 RUN bun run build
 
@@ -22,7 +25,6 @@ FROM node:22-slim AS release
 WORKDIR /app
 COPY --from=install /app/node_modules node_modules
 COPY --from=build /app/build build
-COPY --from=airport_overlay /airport-overlay.pmtiles /app/build/client/airport-overlay.pmtiles
 COPY --from=build /app/package.json .
 COPY --from=build /app/prisma/migrations ./prisma/migrations
 
@@ -32,7 +34,9 @@ COPY ./docker/healthcheck.js /app/docker/
 COPY ./docker/entrypoint.sh /app/bin/
 COPY ./docker/airtrail-admin /app/bin/
 COPY ./docker/airtrail-healthcheck /app/bin/
-RUN chmod +x /app/bin/entrypoint.sh /app/bin/airtrail-admin /app/bin/airtrail-healthcheck
+# Shell scripts may arrive with CRLF when the checkout was created on Windows.
+RUN sed -i 's/\r$//' /app/bin/entrypoint.sh /app/bin/airtrail-admin /app/bin/airtrail-healthcheck \
+    && chmod +x /app/bin/entrypoint.sh /app/bin/airtrail-admin /app/bin/airtrail-healthcheck
 
 ENV PATH="${PATH}:/app/bin"
 ENV BODY_SIZE_LIMIT=20M

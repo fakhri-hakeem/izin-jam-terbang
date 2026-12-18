@@ -53,7 +53,10 @@ import {
   CUSTOM_FIELD_TYPES,
   type FieldType,
 } from '#lib/utils/custom-fields.ts';
-import { flightReasonLabel } from '#lib/utils/flight-reasons.ts';
+import {
+  flightReasonDisplayLabel,
+  flightReasonLabel,
+} from '#lib/utils/flight-reasons.ts';
 
 /*
  * Every flight filter is one entry in `FILTER_DEFINITIONS`. The entry says
@@ -102,14 +105,14 @@ export type FilterScope = {
 type FlightValue = string | number | null | undefined;
 
 export const FILTER_GROUPS = [
-  { id: 'location', label: 'Location' },
-  { id: 'date', label: 'Date' },
-  { id: 'airline', label: 'Airline & aircraft' },
-  { id: 'flight', label: 'Flight' },
-  { id: 'seat', label: 'Seat' },
-  { id: 'people', label: 'People' },
-  { id: 'flightFields', label: 'Flight fields' },
-  { id: 'passengerFields', label: 'Passenger fields' },
+  { id: 'location', label: 'Lokasi' },
+  { id: 'date', label: 'Tanggal' },
+  { id: 'airline', label: 'Maskapai dan pesawat' },
+  { id: 'flight', label: 'Penerbangan' },
+  { id: 'seat', label: 'Kursi' },
+  { id: 'people', label: 'Penumpang' },
+  { id: 'flightFields', label: 'Detail penerbangan' },
+  { id: 'passengerFields', label: 'Detail penumpang' },
 ] as const;
 
 export type FilterGroupId = (typeof FILTER_GROUPS)[number]['id'];
@@ -222,7 +225,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'route',
-    label: 'Route',
+    label: 'Rute',
     group: 'location',
     icon: ArrowLeftRight,
     values: routeKey,
@@ -231,7 +234,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'departureAirports',
-    label: 'Departure airport',
+    label: 'Bandara asal',
     group: 'location',
     icon: PlaneTakeoff,
     replacedByDrilldown: true,
@@ -241,7 +244,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'arrivalAirports',
-    label: 'Arrival airport',
+    label: 'Bandara tujuan',
     group: 'location',
     icon: PlaneLanding,
     replacedByDrilldown: true,
@@ -251,8 +254,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'departureCountries',
-    label: 'Departure country',
-    plural: 'Departure countries',
+    label: 'Negara asal',
+    plural: 'Negara asal',
     group: 'location',
     icon: Flag,
     values: (flight) => flight.from?.country,
@@ -261,8 +264,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'arrivalCountries',
-    label: 'Arrival country',
-    plural: 'Arrival countries',
+    label: 'Negara tujuan',
+    plural: 'Negara tujuan',
     group: 'location',
     icon: Flag,
     values: (flight) => flight.to?.country,
@@ -271,7 +274,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'departureContinents',
-    label: 'Departure continent',
+    label: 'Benua asal',
     group: 'location',
     icon: Earth,
     values: (flight) => flight.from?.continent,
@@ -280,7 +283,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'arrivalContinents',
-    label: 'Arrival continent',
+    label: 'Benua tujuan',
     group: 'location',
     icon: Earth,
     values: (flight) => flight.to?.continent,
@@ -289,14 +292,14 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'date',
     id: 'date',
-    label: 'Date',
+    label: 'Tanggal',
     group: 'date',
     icon: Calendar,
   },
   {
     kind: 'option',
     id: 'year',
-    label: 'Year',
+    label: 'Tahun',
     group: 'date',
     icon: Calendar,
     values: (flight) => flight.date?.getFullYear(),
@@ -305,7 +308,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'month',
-    label: 'Month',
+    label: 'Bulan',
     group: 'date',
     icon: CalendarDays,
     // A date saved as just a year has no month to match.
@@ -320,8 +323,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'dayOfMonth',
-    label: 'Day of month',
-    plural: 'Days of month',
+    label: 'Tanggal',
+    plural: 'Tanggal',
     group: 'date',
     icon: CalendarCheck,
     values: (flight) =>
@@ -331,7 +334,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'airline',
-    label: 'Airline',
+    label: 'Maskapai',
     group: 'airline',
     icon: Airlines,
     values: (flight) => flight.airline?.name,
@@ -348,7 +351,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'flightNumber',
-    label: 'Flight number',
+    label: 'Nomor penerbangan',
     group: 'airline',
     icon: Ticket,
     values: (flight) => flight.flightNumber,
@@ -364,8 +367,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'aircraft',
-    label: 'Aircraft',
-    plural: 'Aircraft',
+    label: 'Pesawat',
+    plural: 'Pesawat',
     group: 'airline',
     icon: Plane,
     values: (flight) => flight.aircraft?.name,
@@ -377,7 +380,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'aircraftRegs',
-    label: 'Tail number',
+    label: 'Nomor registrasi',
     group: 'airline',
     icon: Hash,
     values: (flight) => flight.aircraftReg,
@@ -389,8 +392,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'flightType',
-    label: 'Domestic or international',
-    plural: 'Flight types',
+    label: 'Jenis penerbangan',
+    plural: 'Jenis penerbangan',
     group: 'flight',
     icon: Globe,
     values: (flight) =>
@@ -400,28 +403,28 @@ export const FILTER_DEFINITIONS = [
           : 'international'
         : null,
     known: [
-      { value: 'domestic', label: 'Domestic' },
-      { value: 'international', label: 'International' },
+      { value: 'domestic', label: 'Domestik' },
+      { value: 'international', label: 'Internasional' },
     ],
   },
   {
     kind: 'option',
     id: 'duration',
-    label: 'Flight time',
+    label: 'Durasi penerbangan',
     group: 'flight',
     icon: Timer,
     values: (flight) => durationBucket(flight.duration),
     known: [
-      { value: 'short', label: 'Under 3h' },
-      { value: 'medium', label: '3–6h' },
-      { value: 'long', label: '6–12h' },
-      { value: 'ultralong', label: '12h or more' },
+      { value: 'short', label: 'Di bawah 3 jam' },
+      { value: 'medium', label: '3–6 jam' },
+      { value: 'long', label: '6–12 jam' },
+      { value: 'ultralong', label: '12 jam atau lebih' },
     ],
   },
   {
     kind: 'option',
     id: 'flightReason',
-    label: 'Flight reason',
+    label: 'Tujuan perjalanan',
     group: 'flight',
     icon: Briefcase,
     // Options come from the flights rather than a fixed list, so a user's own
@@ -433,21 +436,31 @@ export const FILTER_DEFINITIONS = [
           passenger.flightReason &&
           flightReasonLabel(passenger.flightReason.trim()),
       ),
+    describe: (value) => ({ label: flightReasonDisplayLabel(value) }),
   },
   {
     kind: 'option',
     id: 'seatClass',
-    label: 'Seat class',
+    label: 'Kelas kabin',
     group: 'seat',
     icon: Armchair,
     values: (flight, scope) =>
       scopedPassengers(flight, scope).map((passenger) => passenger.seatClass),
-    known: SeatClasses.map((value) => ({ value, label: toTitleCase(value) })),
+    known: SeatClasses.map((value) => ({
+      value,
+      label: {
+        economy: 'Ekonomi',
+        'economy+': 'Ekonomi+',
+        business: 'Bisnis',
+        first: 'Kelas utama',
+        private: 'Pribadi',
+      }[value],
+    })),
   },
   {
     kind: 'option',
     id: 'seatType',
-    label: 'Seat type',
+    label: 'Posisi kursi',
     group: 'seat',
     icon: PersonStanding,
     values: (flight, scope) =>
@@ -460,7 +473,7 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'seatNumber',
-    label: 'Seat number',
+    label: 'Nomor kursi',
     group: 'seat',
     icon: LocateFixed,
     values: (flight, scope) =>
@@ -474,8 +487,8 @@ export const FILTER_DEFINITIONS = [
   {
     kind: 'option',
     id: 'passengers',
-    label: 'Passenger',
-    plural: 'Passengers',
+    label: 'Penumpang',
+    plural: 'Penumpang',
     group: 'people',
     icon: UsersRound,
     multi: true,
@@ -606,8 +619,8 @@ const customFilterDefinition = ({
   known:
     fieldType === 'boolean'
       ? [
-          { value: 'true', label: 'Yes' },
-          { value: 'false', label: 'No' },
+          { value: 'true', label: 'Ya' },
+          { value: 'false', label: 'Tidak' },
         ]
       : undefined,
   compare: CUSTOM_FIELD_COMPARE[fieldType],

@@ -65,12 +65,12 @@ test.describe('Share flight selection', () => {
       .execute();
 
     await page.goto(`/share/${slug}`);
-    await page.getByRole('button', { name: 'Statistics' }).click();
+    await page.getByRole('button', { name: 'Statistik' }).click();
 
     const statistics = page.getByRole('dialog');
     await expect(
-      statistics.getByText('Flights', { exact: true }).locator('..'),
-    ).toMatchAriaSnapshot('- text: /Flights 1 since 2099/');
+      statistics.getByText('Penerbangan', { exact: true }).locator('..'),
+    ).toMatchAriaSnapshot('- text: /Penerbangan 1 sejak 2099/');
     await expect(statistics.getByRole('switch')).toHaveCount(0);
   });
 

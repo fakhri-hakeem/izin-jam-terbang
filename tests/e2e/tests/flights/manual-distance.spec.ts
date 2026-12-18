@@ -63,23 +63,27 @@ test.describe('Manual flight distance', () => {
 
     await page.goto('/');
     let modal = await openEditFlightModal(page);
-    const distance = modal.getByRole('spinbutton', { name: 'Distance' });
+    const distance = modal.getByRole('spinbutton', { name: 'Jarak' });
     await expect(distance).toHaveAttribute('placeholder', '0');
 
     await distance.fill('66');
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
     await expect.poll(() => storedDistance(flight.id)).toBeCloseTo(106.2, 1);
 
     await page.goto('/');
     modal = await openEditFlightModal(page);
-    await expect(
-      modal.getByRole('spinbutton', { name: 'Distance' }),
-    ).toHaveValue('66');
+    await expect(modal.getByRole('spinbutton', { name: 'Jarak' })).toHaveValue(
+      '66',
+    );
 
-    await modal.getByRole('spinbutton', { name: 'Distance' }).clear();
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('spinbutton', { name: 'Jarak' }).clear();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
     await expect.poll(() => storedDistance(flight.id)).toBeNull();
   });
 
@@ -103,25 +107,27 @@ test.describe('Manual flight distance', () => {
 
     await page.goto('/');
     let modal = await openEditFlightModal(page);
-    const distance = modal.getByRole('spinbutton', { name: 'Distance' });
+    const distance = modal.getByRole('spinbutton', { name: 'Jarak' });
     await expect(distance).toHaveCount(0);
 
-    await modal.getByRole('button', { name: 'Set distance' }).click();
+    await modal.getByRole('button', { name: 'Atur jarak' }).click();
     await expect(distance).toBeFocused();
     await expect(distance).toHaveAttribute('placeholder', /^\d+$/);
 
     await distance.fill('700');
-    await modal.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await modal.getByRole('button', { name: 'Simpan' }).click();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
     await expect.poll(() => storedDistance(flight.id)).toBe(700);
 
     await page.goto('/');
     modal = await openEditFlightModal(page);
-    await expect(
-      modal.getByRole('spinbutton', { name: 'Distance' }),
-    ).toHaveValue('700');
-    await expect(
-      modal.getByRole('button', { name: 'Set distance' }),
-    ).toHaveCount(0);
+    await expect(modal.getByRole('spinbutton', { name: 'Jarak' })).toHaveValue(
+      '700',
+    );
+    await expect(modal.getByRole('button', { name: 'Atur jarak' })).toHaveCount(
+      0,
+    );
   });
 });

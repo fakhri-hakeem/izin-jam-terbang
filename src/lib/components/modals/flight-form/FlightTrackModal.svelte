@@ -311,7 +311,7 @@
 >
   <Route size={16} />
   {#if $isSmallScreen}
-    Flight Track
+    Jejak penerbangan
   {/if}
   {#if hasWarnings}
     <span
@@ -343,14 +343,14 @@
   class="max-w-md"
 >
   <ModalHeader class="pb-0">
-    <h2 class="text-lg font-medium">Flight Track</h2>
+    <h2 class="text-lg font-medium">Jejak penerbangan</h2>
   </ModalHeader>
   <ModalBody class="overflow-x-hidden">
     <div class="grid min-w-0 gap-4">
       <div class="space-y-1">
         <p class="text-sm text-muted-foreground">
-          Add a GPX, KML, CSV, or readsb trace JSON track to draw the actual
-          flown route.
+          Tambahkan jejak GPX, KML, CSV, atau JSON readsb untuk menggambar rute
+          yang benar-benar dilalui.
         </p>
       </div>
 
@@ -364,7 +364,7 @@
       {#if trackCandidates.length > 1}
         <div class="space-y-2 rounded-md border bg-muted/20 p-3">
           <div>
-            <p class="text-sm font-medium">Choose a flight leg</p>
+            <p class="text-sm font-medium">Pilih segmen penerbangan</p>
             <p class="mt-0.5 text-xs text-muted-foreground">
               This trace contains {trackCandidates.length} recorded legs and none
               matched the selected route uniquely.
@@ -390,7 +390,7 @@
                 <span
                   class="shrink-0 text-[11px] tabular-nums text-muted-foreground"
                 >
-                  {candidate.track.coordinates.length.toLocaleString()} points
+                  {candidate.track.coordinates.length.toLocaleString('id-ID')} titik
                 </span>
               </button>
             {/each}
@@ -522,7 +522,7 @@
       {/if}
     </div>
     <Button size="sm" disabled={parsing} onclick={() => (open = false)}>
-      Done
+      Selesai
     </Button>
   </div>
 </Modal>

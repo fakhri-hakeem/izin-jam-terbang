@@ -74,10 +74,10 @@ describe('date preferences', () => {
   );
 
   it('keeps compact detail-panel dates in the short-month style', () => {
-    expect(formatCompactFlightDate(date, 'day', 'UTC')).toBe('Apr 26, 2026');
+    expect(formatCompactFlightDate(date, 'day', 'UTC')).toBe('26 Apr 2026');
     expect(formatCompactFlightDate(date, 'month', 'UTC')).toBe('Apr 2026');
     expect(formatCompactFlightDate(date, 'year', 'UTC')).toBe('2026');
-    expect(formatCompactDateWithWeekday(date, 'UTC')).toBe('Sun, Apr 26');
+    expect(formatCompactDateWithWeekday(date, 'UTC')).toBe('Min, 26 Apr');
   });
 });
 
@@ -85,14 +85,14 @@ describe('time preferences', () => {
   const date = new Date('2026-04-26T22:30:00.000Z');
 
   it('formats explicit 12-hour and 24-hour clocks', () => {
-    expect(formatTime(date, { timeFormat: '12h' }, 'UTC')).toBe('10:30 PM');
-    expect(formatTime(date, { timeFormat: '24h' }, 'UTC')).toBe('22:30');
+    expect(formatTime(date, { timeFormat: '12h' }, 'UTC')).toBe('10.30 PM');
+    expect(formatTime(date, { timeFormat: '24h' }, 'UTC')).toBe('22.30');
   });
 
   it('combines the preferred date and time formats', () => {
     expect(
       formatDateTime(date, { dateFormat: 'iso', timeFormat: '24h' }, 'UTC'),
-    ).toBe('2026-04-26 22:30');
+    ).toBe('2026-04-26 22.30');
   });
 });
 

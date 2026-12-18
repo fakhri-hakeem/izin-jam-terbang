@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   bump_version:
+    if: github.repository == 'johanohly/AirTrail'
     runs-on: ubuntu-latest
 
     outputs:

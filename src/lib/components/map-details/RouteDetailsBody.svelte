@@ -124,7 +124,7 @@
     <div
       class="rounded-lg border border-border/60 bg-background/40 px-3 py-2.5"
     >
-      <p class="text-xs text-muted-foreground">Flights</p>
+      <p class="text-xs text-muted-foreground">Penerbangan</p>
       <p class="mt-1.5 text-2xl leading-none font-semibold tabular-nums">
         <NumberFlow value={routeFlights.length} />
       </p>
@@ -132,7 +132,7 @@
     <div
       class="rounded-lg border border-border/60 bg-background/40 px-3 py-2.5"
     >
-      <p class="text-xs text-muted-foreground">Airlines</p>
+      <p class="text-xs text-muted-foreground">Maskapai</p>
       <p class="mt-1.5 text-2xl leading-none font-semibold tabular-nums">
         <NumberFlow value={airlineCount} />
       </p>
@@ -164,7 +164,7 @@
   <div class="mb-1 flex min-h-8 items-center gap-2">
     <List size={14} class="text-muted-foreground" />
     <h3 class="text-xs tracking-wider text-muted-foreground uppercase">
-      Flights
+      Penerbangan
     </h3>
     <span class="text-xs text-muted-foreground tabular-nums">
       {routeFlights.length}

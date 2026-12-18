@@ -69,7 +69,10 @@
 	<Portal>
 		<Content align="start" sideOffset={8} data-filter-menu-content>
 			<DataSurface content={nodes} deepSearch={{ match: "word-prefix", sortGroups: false }}>
-				<DataInput placeholder="Search filters..." data-filter-menu-input />
+				<DataInput
+					placeholder={locale === "en" ? "Cari penyaring..." : "Search filters..."}
+					data-filter-menu-input
+				/>
 				<DataList data-filter-menu-list>
 					{#snippet children({ nodes: displayNodes })}
 						{#each displayNodes as node, index (`filter-menu-${index}-${"kind" in node ? node.kind : node.node.id}`)}
@@ -83,7 +86,7 @@
 						{/each}
 					{/snippet}
 				</DataList>
-				<DataEmpty data-filter-menu-empty>No matching filters.</DataEmpty>
+				<DataEmpty data-filter-menu-empty>Tidak ada penyaring yang cocok.</DataEmpty>
 			</DataSurface>
 		</Content>
 	</Portal>

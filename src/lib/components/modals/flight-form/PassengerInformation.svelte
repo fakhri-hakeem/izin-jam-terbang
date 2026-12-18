@@ -21,7 +21,7 @@
     flightReasonOptions,
     flightReasonLabel,
   } from '#lib/utils/flight-reasons.ts';
-  import { cn, toTitleCase } from '#lib/utils/index.ts';
+  import { cn } from '#lib/utils/index.ts';
   import type { CustomFieldDefinition } from '#lib/utils/custom-fields.ts';
   import type { flightSchema } from '#lib/zod/flight.ts';
 
@@ -50,6 +50,18 @@
     customFieldsLoading?: boolean;
   } = $props();
   const { form: formData, errors } = form;
+  const seatClassLabel = (value: string | null | undefined) => {
+    if (!value) return 'Pilih kelas';
+    return (
+      {
+        economy: 'Ekonomi',
+        'economy+': 'Ekonomi+',
+        business: 'Bisnis',
+        first: 'Kelas utama',
+        private: 'Pribadi',
+      }[value] ?? value
+    );
+  };
   let customFieldSections = $state<
     Array<ReturnType<typeof PassengerCustomFields>>
   >([]);
@@ -78,7 +90,7 @@
 </script>
 
 <section>
-  <h3 class="font-medium">Passenger Details</h3>
+  <h3 class="font-medium">Detail penumpang</h3>
   <Separator class="my-2" />
   <Form.Fieldset {form} name="passengers">
     <div class="space-y-2" use:autoAnimate>
@@ -124,7 +136,7 @@
                 <Form.ElementField {form} name="passengers[{index}].seatClass">
                   <Form.Control>
                     {#snippet children({ props })}
-                      <Form.Label class="text-xs">Class</Form.Label>
+                      <Form.Label class="text-xs">Kelas</Form.Label>
                       <Select.Root
                         type="single"
                         value={$formData.passengers[index]?.seatClass ??
@@ -142,16 +154,16 @@
                         allowDeselect
                       >
                         <Select.Trigger {...props} size="sm">
-                          {$formData.passengers[index]?.seatClass
-                            ? toTitleCase($formData.passengers[index].seatClass)
-                            : 'Select class'}
+                          {seatClassLabel(
+                            $formData.passengers[index]?.seatClass,
+                          )}
                         </Select.Trigger>
                         <Select.Content>
-                          <Select.Item value="economy" label="Economy" />
-                          <Select.Item value="economy+" label="Economy+" />
-                          <Select.Item value="business" label="Business" />
-                          <Select.Item value="first" label="First" />
-                          <Select.Item value="private" label="Private" />
+                          <Select.Item value="economy" label="Ekonomi" />
+                          <Select.Item value="economy+" label="Ekonomi+" />
+                          <Select.Item value="business" label="Bisnis" />
+                          <Select.Item value="first" label="Utama" />
+                          <Select.Item value="private" label="Pribadi" />
                         </Select.Content>
                       </Select.Root>
                       <input
@@ -171,7 +183,7 @@
                 >
                   <Form.Control>
                     {#snippet children({ props })}
-                      <Form.Label class="text-xs">Reason</Form.Label>
+                      <Form.Label class="text-xs">Tujuan</Form.Label>
                       <Select.Root
                         type="single"
                         value={$formData.passengers[index]?.flightReason ??
@@ -191,7 +203,7 @@
                               ? flightReasonLabel(
                                   $formData.passengers[index].flightReason,
                                 )
-                              : 'Select reason'}
+                              : 'Pilih tujuan'}
                           </span>
                         </Select.Trigger>
                         <Select.Content>
@@ -218,7 +230,7 @@
                 <Form.ElementField {form} name="passengers[{index}].seatNumber">
                   <Form.Control>
                     {#snippet children({ props })}
-                      <Form.Label class="text-xs">Seat</Form.Label>
+                      <Form.Label class="text-xs">Nomor kursi</Form.Label>
                       <Input
                         value={$formData.passengers[index]?.seatNumber ?? ''}
                         oninput={(e) => {
@@ -227,7 +239,7 @@
                               e.currentTarget.value || null;
                           }
                         }}
-                        placeholder="e.g. 12A"
+                        placeholder="mis. 12A"
                         class="h-8 w-24 text-sm not-placeholder-shown:uppercase"
                         {...props}
                       />
@@ -239,7 +251,7 @@
                 <Form.ElementField {form} name="passengers[{index}].seat">
                   <Form.Control>
                     {#snippet children({ props })}
-                      <Form.Label class="sr-only">Seat Type</Form.Label>
+                      <Form.Label class="sr-only">Posisi kursi</Form.Label>
                       <div class="flex flex-wrap gap-1.5">
                         {#each SeatTypes as type}
                           <button
@@ -308,7 +320,7 @@
       }}
     >
       <Plus size={16} class="mr-1" />
-      Add Passenger
+      Tambah penumpang
     </Button>
     <Form.FieldErrors />
   </Form.Fieldset>

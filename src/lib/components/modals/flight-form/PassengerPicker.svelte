@@ -249,7 +249,7 @@
           </div>
         {:else if !hasInput && filteredGuests.length === 0}
           <div class="px-3 py-3 text-sm text-muted-foreground">
-            Start typing to search...
+            Ketik untuk mencari...
           </div>
         {/if}
 

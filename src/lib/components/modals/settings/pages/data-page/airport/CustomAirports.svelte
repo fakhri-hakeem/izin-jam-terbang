@@ -46,12 +46,12 @@
 </script>
 
 <Collapsible
-  title="Custom Airports"
+  title="Bandara khusus"
   subtitle="Add airports not found in the official list."
 >
   <div class="flex flex-col gap-4">
     <div class="flex gap-2 justify-between">
-      <Input oninput={handleSearch} class="h-9" placeholder="Search airports" />
+      <Input oninput={handleSearch} class="h-9" placeholder="Cari bandara" />
       <CreateAirport onAirportCreate={onCreate} />
     </div>
     <div use:autoAnimate class="flex flex-col gap-4">
@@ -86,9 +86,9 @@
       {:else}
         <p class="w-full pb-2 text-center text-muted-foreground">
           {#if airports.length}
-            No airports found.
+            Bandara tidak ditemukan.
           {:else}
-            No custom airports added.
+            Belum ada bandara khusus.
           {/if}
         </p>
       {/each}

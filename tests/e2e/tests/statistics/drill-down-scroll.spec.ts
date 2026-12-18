@@ -29,7 +29,7 @@ async function openDrillDownFromBottomOfStatistics(page: Page) {
   // drill-down listing all of them from the bottom of the page. It is opened
   // from the keyboard because a click lets Playwright scroll the row into view
   // itself, which now and then resets the scroll position under test.
-  const row = scroller.getByRole('button', { name: /^Not recorded/ }).last();
+  const row = scroller.getByRole('button', { name: /^Belum dicatat/ }).last();
   await scroller.evaluate((el) => (el.scrollTop = el.scrollHeight));
   await row.focus();
   await page.keyboard.press('Enter');

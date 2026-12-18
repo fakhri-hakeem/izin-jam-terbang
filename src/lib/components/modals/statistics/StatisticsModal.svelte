@@ -311,11 +311,9 @@
 
 {#snippet section(title: string, body: import('svelte').Snippet)}
   <section
-    class="grid gap-3 border-b py-5 last:border-b-0 lg:grid-cols-[136px_minmax(0,1fr)] lg:gap-4"
+    class="grid gap-4 border-b py-6 last:border-b-0 lg:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] lg:gap-7"
   >
-    <h3
-      class="text-lg font-bold tracking-tight lg:text-[15px] lg:font-semibold"
-    >
+    <h3 class="text-base font-bold leading-snug tracking-tight sm:text-lg">
       {title}
     </h3>
     <div class="min-w-0">{@render body()}</div>
@@ -346,7 +344,7 @@
   {@const compact = flightsPerYearSource.length < 5}
   <div class="grid gap-6 lg:grid-cols-[1.25fr_1.25fr_0.85fr] lg:gap-10">
     <div class="min-w-0">
-      <h4 class="mb-1 text-[13px] font-semibold">Per year</h4>
+      <h4 class="mb-1 text-[13px] font-semibold">Per tahun</h4>
       <FlightsPerYear
         flights={flightsPerYearSource}
         selected={selectedYears}
@@ -357,11 +355,11 @@
       />
     </div>
     <div class="min-w-0">
-      <h4 class="mb-1 text-[13px] font-semibold">Per month</h4>
+      <h4 class="mb-1 text-[13px] font-semibold">Per bulan</h4>
       <FlightsPerMonth flights={filteredFlights} {compact} />
     </div>
     <div class="min-w-0">
-      <h4 class="mb-1 text-[13px] font-semibold">Per weekday</h4>
+      <h4 class="mb-1 text-[13px] font-semibold">Per hari</h4>
       <FlightsPerWeekday flights={filteredFlights} {compact} />
     </div>
   </div>
@@ -371,23 +369,26 @@
   {#if countriesCount === 0 && visitedCountries.length === 0}
     <div class="flex max-w-md items-center justify-between gap-3">
       <p class="text-sm text-muted-foreground">
-        Tracked separately from flights.
+        Dicatat terpisah dari penerbangan.
       </p>
       <Button href={resolve('visited-countries')} variant="secondary" size="sm">
         <Plus size={16} />
-        Add
+        Tambah
       </Button>
     </div>
   {:else}
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-7">
       <div>
-        <div class="text-[13px] text-muted-foreground">Lived or visited</div>
+        <div class="text-[13px] text-muted-foreground">
+          Ditinggali atau dikunjungi
+        </div>
         <div class="text-[26px] font-bold tracking-tight">
           <NumberFlow value={countriesCount} />
         </div>
         <div class="text-[13px] text-muted-foreground">
-          {countryStatus.Lived ?? 0} lived, {countryStatus.Visited ?? 0} visited,
-          {countryStatus.Wishlist ?? 0} wishlist
+          {countryStatus.Lived ?? 0} pernah tinggal, {countryStatus.Visited ??
+            0} dikunjungi,
+          {countryStatus.Wishlist ?? 0} dalam daftar keinginan
         </div>
       </div>
       <div class="space-y-0.5">
@@ -408,17 +409,17 @@
 {#snippet emptyState()}
   <div class="max-w-md py-10">
     {#if flights.length === 0}
-      <h3 class="text-xl font-bold tracking-tight">No flights yet</h3>
+      <h3 class="text-xl font-bold tracking-tight">Belum ada penerbangan</h3>
       <p class="mt-1 text-sm text-muted-foreground">
-        Statistics appear once you have flights.
+        Statistik akan tampil setelah Anda menambahkan penerbangan.
         {#if canAddFlight && canImport}
-          Add one, or import your history from another tracker.
+          Tambahkan penerbangan atau impor riwayat dari aplikasi pencatat lain.
         {/if}
       </p>
       <div class="mt-4 flex gap-2">
         {#if canAddFlight}
           <Button onclick={() => (openModalsState.addFlight = true)}>
-            Add flight
+            Tambah penerbangan
           </Button>
         {/if}
         {#if canImport}
@@ -429,13 +430,13 @@
               openModalsState.settings = true;
             }}
           >
-            Import
+            Impor
           </Button>
         {/if}
       </div>
     {:else if timeView && timeView !== 'all' && (!hasFlightFilters(filters) || flightsInTimeView.length === 0)}
       <h3 class="text-xl font-bold tracking-tight">
-        No {timeView} flights
+        {FLIGHT_TIME_VIEW_COPY[timeView].heading}
       </h3>
       <p class="mt-1 text-sm text-muted-foreground">
         {FLIGHT_TIME_VIEW_COPY[timeView].empty}
@@ -445,10 +446,12 @@
         variant="outline"
         onclick={() => setFlightTimeView('all')}
       >
-        Show all flights
+        Tampilkan semua penerbangan
       </Button>
     {:else}
-      <h3 class="text-xl font-bold tracking-tight">No flights match</h3>
+      <h3 class="text-xl font-bold tracking-tight">
+        Tidak ada penerbangan yang cocok
+      </h3>
       <p class="mt-1 text-sm text-muted-foreground">
         None of your {flightsInTimeView.length}
         {timeView && timeView !== 'all' ? `${timeView} ` : ''}{pluralize(
@@ -461,7 +464,7 @@
         variant="outline"
         onclick={() => (filters = createDefaultFilters())}
       >
-        Clear filters
+        Hapus penyaring
       </Button>
     {/if}
   </div>
@@ -518,6 +521,7 @@
 {/snippet}
 
 <Modal
+  label="Statistik"
   bind:open
   bind:historyHandle={modalHistory}
   class="max-w-full h-full grid-rows-[minmax(0,1fr)] overflow-hidden rounded-none!"
@@ -531,11 +535,13 @@
        the row that opened it was -->
   <div
     bind:this={scrollEl}
-    class="h-full min-h-0 overflow-y-auto p-6"
+    class="h-full min-h-0 overflow-y-auto bg-background px-4 py-5 sm:px-8 lg:px-12"
     inert={drillDownOpen}
     data-testid="statistics-scroll"
   >
-    <h2 class="pr-8 text-3xl font-bold tracking-tight">Statistics</h2>
+    <header class="border-b border-border pb-4 pr-8">
+      <h2 class="text-3xl font-bold tracking-tight">Statistik</h2>
+    </header>
     <div class="mt-3 space-y-3">
       {#if showScopeBanner}
         <AdminScopeBanner />
@@ -560,37 +566,37 @@
     {:else}
       <div
         class={[
-          'mt-4 grid grid-cols-6 border-t lg:border-b',
+          'mt-5 grid grid-cols-6 rounded-xl border bg-card px-3 sm:px-6',
           showCountryStats
             ? 'lg:grid-cols-[0.8fr_1.25fr_1.1fr_0.8fr_0.95fr]'
             : 'lg:grid-cols-[0.8fr_1.25fr_1.1fr_0.8fr]',
         ]}
       >
         {@render total(
-          'Flights',
-          firstYear && !selectedYears.length ? `since ${firstYear}` : null,
+          'Penerbangan',
+          firstYear && !selectedYears.length ? `sejak ${firstYear}` : null,
           showCountryStats
             ? 'order-1 col-span-2 lg:order-none lg:col-span-1'
             : 'order-1 col-span-3 lg:order-none lg:col-span-1',
           flightsValue,
         )}
         {@render total(
-          'Distance',
+          'Jarak',
           distanceSub,
           'order-4 col-span-3 lg:order-none lg:col-span-1 lg:border-l lg:pl-6',
           distanceValue,
         )}
         {@render total(
-          'Duration',
+          'Durasi',
           averageDuration
-            ? `${averageDuration.toString(true)} per flight`
+            ? `${averageDuration.toString(true)} per penerbangan`
             : null,
           'order-5 col-span-3 border-l pl-3 lg:order-none lg:col-span-1 lg:pl-6',
           durationValue,
         )}
         {@render total(
-          'Airports',
-          `in ${airportCountries} ${pluralize(airportCountries, 'country', 'countries')}`,
+          'Bandara',
+          `di ${airportCountries} negara`,
           showCountryStats
             ? 'order-2 col-span-2 border-l pl-3 lg:order-none lg:col-span-1 lg:pl-6'
             : 'order-2 col-span-3 border-l pl-3 lg:order-none lg:col-span-1 lg:pl-6',
@@ -598,9 +604,9 @@
         )}
         {#if showCountryStats}
           {@render total(
-            'Countries',
+            'Negara',
             countryStatus.Wishlist
-              ? `${countryStatus.Wishlist} on wishlist`
+              ? `${countryStatus.Wishlist} dalam daftar keinginan`
               : null,
             'order-3 col-span-2 border-l pl-3 lg:order-none lg:col-span-1 lg:pl-6',
             countriesValue,
@@ -633,10 +639,10 @@
           />
         </div>
       {/snippet}
-      {@render section('When', whenCharts)}
-      {@render section('Where', whereLists)}
-      {@render section('Airlines and aircraft', aircraftLists)}
-      {@render section('On board', boardSection)}
+      {@render section('Waktu', whenCharts)}
+      {@render section('Bandara dan tujuan', whereLists)}
+      {@render section('Maskapai dan pesawat', aircraftLists)}
+      {@render section('Di dalam pesawat', boardSection)}
       {#snippet punctuality()}
         <PunctualitySection
           flights={completedFlights}
@@ -653,11 +659,11 @@
           {onOpenAirport}
         />
       {/snippet}
-      {@render section('Punctuality', punctuality)}
-      {@render section('Records', records)}
+      {@render section('Ketepatan waktu', punctuality)}
+      {@render section('Rekor', records)}
     {/if}
     {#if showCountryStats}
-      {@render section('Countries', countries)}
+      {@render section('Negara', countries)}
     {/if}
   </div>
 

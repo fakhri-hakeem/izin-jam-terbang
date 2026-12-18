@@ -37,7 +37,7 @@
       onclick={onBack}
     >
       <ChevronLeft size={16} />
-      Statistics
+      Statistik
     </Button>
     <Button
       variant="ghost"

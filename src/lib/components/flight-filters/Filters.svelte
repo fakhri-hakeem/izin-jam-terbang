@@ -228,7 +228,7 @@
               {
                 kind: 'submenu',
                 id: 'quickDate',
-                title: 'Quick date',
+                title: 'Tanggal cepat',
                 meta: { kind: 'custom', icon: CalendarClock, search: false },
                 nodes: datePresets.map((preset) => ({
                   kind: 'checkbox-item',
@@ -250,7 +250,7 @@
     strategy: 'server',
     data: [],
     columnsConfig: [],
-    entityName: 'Flight',
+    entityName: 'Penerbangan',
     defaultFilters: flightFiltersToBits(filters),
   });
 
@@ -303,7 +303,7 @@
   filters={filterState.filters}
   actions={filterState.actions}
   strategy={filterState.strategy}
-  entityName="Flight"
+  entityName="Penerbangan"
   variant="clean"
 >
   <Filter.Root
@@ -331,9 +331,9 @@
   <Filter.Menu groups={menuGroups}>
     <Funnel size={16} aria-hidden="true" />
     {#if filterState.filters.length === 0 || layout === 'stacked'}
-      <span>Filter</span>
+      <span>Penyaring</span>
     {:else}
-      <span class="sr-only">Filter</span>
+      <span class="sr-only">Penyaring</span>
     {/if}
   </Filter.Menu>
 {/snippet}
@@ -345,7 +345,7 @@
         <Filter.Subject />
         <Filter.Operator />
         <Filter.Value />
-        <Filter.Remove aria-label={`Remove ${column.displayName} filter`}>
+        <Filter.Remove aria-label={`Hapus penyaring ${column.displayName}`}>
           <X size={16} aria-hidden="true" />
         </Filter.Remove>
       </Filter.Item>
@@ -364,6 +364,6 @@
     }}
   >
     <X size={14} aria-hidden="true" />
-    <span>Clear</span>
+    <span>Hapus</span>
   </button>
 {/snippet}

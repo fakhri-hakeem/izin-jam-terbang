@@ -63,13 +63,10 @@
   };
 </script>
 
-<Collapsible
-  title="Aircraft"
-  subtitle="Manage aircraft types in your database."
->
+<Collapsible title="Pesawat" subtitle="Manage aircraft types in your database.">
   <div class="flex flex-col gap-4">
     <div class="flex gap-2 justify-between">
-      <Input oninput={handleSearch} class="h-9" placeholder="Search aircraft" />
+      <Input oninput={handleSearch} class="h-9" placeholder="Cari pesawat" />
       <div class="flex gap-2">
         <Button
           variant="outline"

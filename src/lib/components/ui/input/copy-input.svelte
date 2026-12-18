@@ -13,7 +13,7 @@
     ...restProps
   }: WithElementRef<HTMLInputAttributes> = $props();
 
-  let label = $state('Copy');
+  let label = $state('Salin');
   let timeout: ReturnType<typeof setTimeout> | undefined;
   const copyToClipboard = async (text: string) => {
     if (timeout) clearTimeout(timeout);
@@ -22,12 +22,12 @@
       await navigator.clipboard.writeText(text);
       label = 'Copied';
       timeout = setTimeout(() => {
-        label = 'Copy';
+        label = 'Salin';
       }, 5000);
     } catch {
       label = 'Failed';
       timeout = setTimeout(() => {
-        label = 'Copy';
+        label = 'Salin';
       }, 5000);
     }
   };

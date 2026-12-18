@@ -157,13 +157,13 @@ export const SeatTypes = [
   'other',
 ] as const;
 export const SeatTypeLabels: Record<(typeof SeatTypes)[number], string> = {
-  window: 'Window',
-  aisle: 'Aisle',
-  middle: 'Middle',
+  window: 'Jendela',
+  aisle: 'Lorong',
+  middle: 'Tengah',
   pilot: 'Pilot',
-  copilot: 'Co-pilot',
-  jumpseat: 'Jumpseat',
-  other: 'Other',
+  copilot: 'Kopilot',
+  jumpseat: 'Kursi tambahan',
+  other: 'Lainnya',
 };
 export const SeatClasses = [
   'economy',

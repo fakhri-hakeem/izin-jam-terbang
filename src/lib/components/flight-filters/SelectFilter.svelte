@@ -160,7 +160,7 @@
               filterValues = [];
             }}
           >
-            Clear
+            Hapus
           </Button>
         {/if}
       </div>

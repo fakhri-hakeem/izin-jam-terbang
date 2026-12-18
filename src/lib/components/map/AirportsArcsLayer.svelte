@@ -67,10 +67,10 @@
   import { type FlightData, prepareVisitedAirports } from '#lib/utils/index.ts';
   import { isMediumScreen } from '#lib/utils/size.ts';
 
-  const AIRPORT_COLOR = (alpha: number): Color => [16, 185, 129, alpha]; // Tailwind emerald-500
+  const AIRPORT_COLOR = (alpha: number): Color => [45, 212, 191, alpha];
   const INACTIVE_COLOR = (alpha: number): Color => [113, 113, 122, alpha];
-  const FROM_COLOR = [59, 130, 246] as const; // Also the primary color
-  const TO_COLOR = [139, 92, 246] as const; // TW violet-500
+  const FROM_COLOR = [35, 153, 227] as const;
+  const TO_COLOR = [99, 102, 241] as const;
   const HIGH_FREQUENCY_COLOR = [239, 68, 68] as const; // TW red-500
   const FUTURE_COLOR: Color = [102, 217, 239, 100];
 

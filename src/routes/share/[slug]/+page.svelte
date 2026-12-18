@@ -114,8 +114,11 @@
 </script>
 
 <svelte:head>
-  <title>Shared Flight Map - AirTrail</title>
-  <meta name="description" content="View shared flight data on AirTrail" />
+  <title>Shared Flight Map · IZIN JAM TERBANG</title>
+  <meta
+    name="description"
+    content="Explore shared routes and airports on IZIN JAM TERBANG"
+  />
 </svelte:head>
 
 {#if shareSettings && flights.length > 0}
@@ -147,7 +150,7 @@
               onclick={() => (showStatistics = true)}
               class="px-3 py-1.5 text-sm bg-secondary hover:bg-secondary/80 rounded-md transition-colors"
             >
-              Statistics
+              Statistik
             </button>
           {/if}
         </div>

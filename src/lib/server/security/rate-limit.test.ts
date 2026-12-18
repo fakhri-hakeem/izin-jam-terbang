@@ -136,7 +136,8 @@ describe('guarded endpoints', () => {
   ] as const)('/oauth/%s answers 429', async (name, limit, load, method) => {
     const address = `198.51.100.${name.length}`;
     exhaust(address, limit);
-    const handler = (await load())[method] as (
+    const route = await load();
+    const handler = ('GET' in route ? route.GET : route.POST) as (
       event: unknown,
     ) => Promise<Response>;
     const url = `https://airtrail.example/oauth/${name}`;

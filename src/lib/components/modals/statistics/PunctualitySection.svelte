@@ -39,7 +39,9 @@
   {@const entries = report.groups[group]}
   {@const detailsFor = createDetailsLookup(labelKey, flights)}
   <div class="min-w-0">
-    <h4 class="mb-1.5 text-[13px] font-semibold">Delays by {noun}</h4>
+    <h4 class="mb-1.5 text-[13px] font-semibold">
+      Keterlambatan berdasarkan {noun}
+    </h4>
     <div class="space-y-0.5">
       {#each entries.slice(0, DISPLAY_LIMIT) as entry (entry.key)}
         <BreakdownRow
@@ -57,7 +59,7 @@
     </div>
     {#if entries.length > DISPLAY_LIMIT}
       <ShowAllButton onclick={() => onOpenGroup(group)}>
-        All {entries.length}
+        Semua {entries.length}
         {plural}
       </ShowAllButton>
     {/if}
@@ -66,46 +68,49 @@
 
 {#if report.assessedFlights === 0}
   <p class="text-sm text-muted-foreground">
-    No flights have both a scheduled and an actual arrival yet.
+    Belum ada penerbangan dengan data waktu kedatangan terjadwal dan aktual.
   </p>
 {:else}
   <div class="grid gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
     <div>
       <div class="flex items-center gap-1 text-[13px] text-muted-foreground">
-        Delayed flights
+        Penerbangan terlambat
         <HelpTooltip
-          text="Based on arrival vs. scheduled arrival. A flight counts as delayed when it lands more than {DELAY_THRESHOLD_MINUTES} minutes late."
+          text="Dihitung dari waktu tiba aktual dibanding jadwal. Penerbangan dinilai terlambat jika mendarat lebih dari {DELAY_THRESHOLD_MINUTES} menit setelah jadwal."
         />
       </div>
       <div class="text-[26px] font-bold tracking-tight">
         {round(report.delayRate, 1)}%
       </div>
       <div class="text-[13px] text-muted-foreground">
-        {report.delayedFlights} of {report.assessedFlights} assessed
+        {report.delayedFlights} dari {report.assessedFlights} penerbangan dinilai
       </div>
     </div>
     <div>
-      <div class="text-[13px] text-muted-foreground">Total time lost</div>
+      <div class="text-[13px] text-muted-foreground">
+        Total waktu keterlambatan
+      </div>
       <div class="text-[26px] font-bold tracking-tight">
         {formatDelay(report.totalDelayMinutes)}
       </div>
       {#if report.worstDelayMinutes > 0}
         <div class="text-[13px] text-muted-foreground">
-          Worst delay {formatDelay(report.worstDelayMinutes)}
+          Keterlambatan terlama {formatDelay(report.worstDelayMinutes)}
         </div>
       {/if}
     </div>
     <div>
-      <div class="text-[13px] text-muted-foreground">Ahead of schedule</div>
+      <div class="text-[13px] text-muted-foreground">
+        Lebih cepat dari jadwal
+      </div>
       <div class="text-[26px] font-bold tracking-tight">
         {formatDelay(report.totalEarlyMinutes)}
       </div>
       {#if report.earlyFlights > 0}
         <div class="text-[13px] text-muted-foreground">
           {report.earlyFlights}
-          {pluralize(report.earlyFlights, 'flight')} early, best {formatDelay(
-            report.bestEarlyMinutes,
-          )}
+          {pluralize(report.earlyFlights, 'penerbangan')} lebih awal, paling cepat
+          {formatDelay(report.bestEarlyMinutes)}
         </div>
       {/if}
     </div>
@@ -113,7 +118,7 @@
 
   {#if report.delayedFlights === 0}
     <p class="mt-6 text-sm text-muted-foreground">
-      Every assessed flight arrived on time.
+      Semua penerbangan yang dinilai tiba tepat waktu.
     </p>
   {:else}
     <div class="mt-6 grid gap-x-7 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -121,7 +126,9 @@
       {@render groupList('routes')}
       {@render groupList('departure-airports')}
       <div class="min-w-0">
-        <h4 class="mb-1.5 text-[13px] font-semibold">Most delayed flights</h4>
+        <h4 class="mb-1.5 text-[13px] font-semibold">
+          Penerbangan dengan keterlambatan terlama
+        </h4>
         <div class="space-y-0.5">
           {#each report.delays.slice(0, DISPLAY_LIMIT) as delay (delay.flight.id)}
             <DelayedFlightRow
@@ -133,7 +140,7 @@
         </div>
         {#if report.delayedFlights > DISPLAY_LIMIT}
           <ShowAllButton onclick={onOpenDelayedFlights}>
-            All {report.delayedFlights} delayed flights
+            Semua {report.delayedFlights} penerbangan terlambat
           </ShowAllButton>
         {/if}
       </div>

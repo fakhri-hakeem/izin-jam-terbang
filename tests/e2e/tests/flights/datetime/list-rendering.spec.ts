@@ -18,9 +18,9 @@ import { expect, test } from '@test/index';
 // The desktop list intentionally uses a compact short-month date even when
 // dateFormat=iso. The clock and timezone still follow the user's preferences.
 // Expected rendered wall-clocks (timeFormat=24h, dateFormat=iso):
-//   airport: dep "Jan 15, 22:30" (JFK)  | arr "Jan 16, 10:00" (LHR)
-//   utc:     dep "Jan 16, 03:30"        | arr "Jan 16, 10:00"
-//   system:  dep "Jan 16, 04:30"        | arr "Jan 16, 11:00"  (Stockholm = CET, UTC+1)
+//   airport: dep "15 Jan, 22.30" (JFK)  | arr "16 Jan, 10.00" (LHR)
+//   utc:     dep "16 Jan, 03.30"        | arr "16 Jan, 10.00"
+//   system:  dep "16 Jan, 04.30"        | arr "16 Jan, 11.00"  (Stockholm = CET, UTC+1)
 test.describe('Flight list time rendering', () => {
   test.use({ timezoneId: 'Europe/Stockholm' });
 
@@ -50,7 +50,9 @@ test.describe('Flight list time rendering', () => {
 
   const openListAndRead = async (page: Parameters<typeof login>[0]) => {
     await page.getByTestId('list-flights-button').click();
-    await expect(page.getByText(/all flights/i)).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText(/semua penerbangan/i)).toBeVisible({
+      timeout: 5000,
+    });
     const dep = page.getByTestId('flight-time-departure').first();
     const arr = page.getByTestId('flight-time-arrival').first();
     await expect(dep).toBeVisible();
@@ -62,19 +64,19 @@ test.describe('Flight list time rendering', () => {
   }) => {
     await seed(page, 'airport');
     const { dep, arr } = await openListAndRead(page);
-    await expect(dep).toContainText('22:30');
-    await expect(dep).toContainText('Jan 15');
-    await expect(arr).toContainText('10:00');
-    await expect(arr).toContainText('Jan 16');
+    await expect(dep).toContainText('22.30');
+    await expect(dep).toContainText('15 Jan');
+    await expect(arr).toContainText('10.00');
+    await expect(arr).toContainText('16 Jan');
   });
 
   test('utc: shows both endpoints in UTC', async ({ page }) => {
     await seed(page, 'utc');
     const { dep, arr } = await openListAndRead(page);
-    await expect(dep).toContainText('03:30');
-    await expect(dep).toContainText('Jan 16');
-    await expect(arr).toContainText('10:00');
-    await expect(arr).toContainText('Jan 16');
+    await expect(dep).toContainText('03.30');
+    await expect(dep).toContainText('16 Jan');
+    await expect(arr).toContainText('10.00');
+    await expect(arr).toContainText('16 Jan');
   });
 
   test('system: shows both endpoints in the browser timezone (CET, UTC+1)', async ({
@@ -82,10 +84,10 @@ test.describe('Flight list time rendering', () => {
   }) => {
     await seed(page, 'system');
     const { dep, arr } = await openListAndRead(page);
-    await expect(dep).toContainText('04:30');
-    await expect(dep).toContainText('Jan 16');
-    await expect(arr).toContainText('11:00');
-    await expect(arr).toContainText('Jan 16');
+    await expect(dep).toContainText('04.30');
+    await expect(dep).toContainText('16 Jan');
+    await expect(arr).toContainText('11.00');
+    await expect(arr).toContainText('16 Jan');
   });
 });
 
@@ -122,16 +124,16 @@ test.describe('Flight list scheduled times', () => {
 
     await page.getByTestId('list-flights-button').click();
     const dep = page.getByTestId('flight-time-departure').first();
-    await expect(dep).toContainText('Jan 15, 22:30');
-    await dep.getByText('22:30').hover();
+    await expect(dep).toContainText('15 Jan, 22.30');
+    await dep.getByText('22.30').hover();
 
     const tooltip = page.getByTestId('time-display-tooltip');
     await expect(tooltip).toContainText('30 min late');
     const jfk = tooltip.getByRole('button').filter({ hasText: 'JFK' });
-    await expect(jfk.locator('s')).toContainText('22:00');
-    await expect(jfk).toContainText('22:30');
+    await expect(jfk.locator('s')).toContainText('22.00');
+    await expect(jfk).toContainText('22.30');
     const utc = tooltip.getByRole('button').filter({ hasText: 'UTC' });
-    await expect(utc.locator('s')).toContainText('03:00');
+    await expect(utc.locator('s')).toContainText('03.00');
   });
 
   // Departure: actual 2024-01-16T05:30Z / scheduled 04:45Z (45 min late).
@@ -162,13 +164,13 @@ test.describe('Flight list scheduled times', () => {
 
     await page.getByTestId('list-flights-button').click();
     const dep = page.getByTestId('flight-time-departure').first();
-    await dep.getByText('00:30').hover();
+    await dep.getByText('00.30').hover();
 
     const tooltip = page.getByTestId('time-display-tooltip');
     await expect(tooltip).toContainText('45 min late');
     const jfk = tooltip.getByRole('button').filter({ hasText: 'JFK' });
-    await expect(jfk.locator('s')).toContainText('2024-01-15 23:45');
+    await expect(jfk.locator('s')).toContainText('2024-01-15 23.45');
     const utc = tooltip.getByRole('button').filter({ hasText: 'UTC' });
-    await expect(utc.locator('s')).toHaveText(/^\s*Scheduled\s*04:45\s*$/);
+    await expect(utc.locator('s')).toHaveText(/^\s*Terjadwal\s*04.45\s*$/);
   });
 });

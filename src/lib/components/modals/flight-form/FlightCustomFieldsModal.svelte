@@ -24,8 +24,8 @@
     disabled = false,
     savedFieldIds,
     onOpenSettings,
-    title = 'Custom Fields',
-    triggerLabel = 'Custom Fields',
+    title = 'Kolom khusus',
+    triggerLabel = 'Kolom khusus',
     entityLabel = 'flight',
     emptyDescription,
   }: {
@@ -169,11 +169,11 @@
         <div class="flex flex-col items-center gap-3 py-4 text-center">
           <SlidersHorizontal size={32} class="text-muted-foreground/50" />
           <div class="space-y-1">
-            <p class="text-sm font-medium">No custom fields yet</p>
+            <p class="text-sm font-medium">Belum ada kolom khusus</p>
             <p class="text-sm text-muted-foreground">
               {#if onOpenSettings}
                 {emptyDescription ??
-                  'Track extra structured details that AirTrail does not include by default.'}
+                  'Track extra structured details beyond the standard flight fields.'}
               {:else}
                 An administrator can configure custom fields in settings.
               {/if}
@@ -222,9 +222,9 @@
           open = false;
         }}
       >
-        Cancel
+        Batal
       </Button>
-      <Button size="sm" onclick={() => (open = false)}>Save</Button>
+      <Button size="sm" onclick={() => (open = false)}>Simpan</Button>
     </div>
   {/if}
 </Modal>

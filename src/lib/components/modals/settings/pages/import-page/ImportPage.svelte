@@ -74,7 +74,7 @@
 
   const steps = $derived(
     platform.value === 'airtrail'
-      ? (['Source', 'File', 'Options', 'Users', 'Status'] as const)
+      ? (['Source', 'File', 'Options', 'Pengguna', 'Status'] as const)
       : (['Source', 'File', 'Options', 'Status'] as const),
   );
   const displayStep = $derived(
@@ -373,7 +373,7 @@
   };
 </script>
 
-<PageHeader title="Import">
+<PageHeader title="Impor">
   {#snippet subtitleHtml()}
     <p class="text-muted-foreground text-sm">
       Import your data from another platform. Learn more about the platforms <a
@@ -452,7 +452,7 @@
       </Alert.Root>
     {/if}
     <div class="mt-4 flex justify-end">
-      <Button onclick={() => (step = 2)}>Next</Button>
+      <Button onclick={() => (step = 2)}>Lanjut</Button>
     </div>
   {:else if step === 2}
     <FileStep

@@ -1,6 +1,6 @@
 import { Duration } from '#lib/utils/datetime/index.ts';
 
-const formatter = new Intl.NumberFormat();
+const formatter = new Intl.NumberFormat('id-ID');
 
 export const formatNumber = (n: number) => {
   return formatter.format(n);

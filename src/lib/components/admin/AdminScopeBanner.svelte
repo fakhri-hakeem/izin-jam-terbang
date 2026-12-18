@@ -56,7 +56,7 @@
     </Popover.Trigger>
     <Popover.Content align="end" class="w-[320px] space-y-3 p-3">
       <div>
-        <p class="text-sm font-medium">Flight visibility</p>
+        <p class="text-sm font-medium">Visibilitas penerbangan</p>
       </div>
       <RadioGroup.Root
         value={flightScopeState.current.scope}
@@ -71,27 +71,27 @@
           class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
         >
           <RadioGroup.Item value="mine" class="sr-only" />
-          Mine
+          Milik saya
         </Label>
         {#if users.length > 0}
           <Label
             class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
           >
             <RadioGroup.Item value="user" class="sr-only" />
-            User
+            Pengguna
           </Label>
         {/if}
         <Label
           class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
         >
           <RadioGroup.Item value="all" class="sr-only" />
-          All
+          Semua
         </Label>
       </RadioGroup.Root>
 
       {#if flightScopeState.current.scope === 'user' && users.length > 0}
         <div class="space-y-2">
-          <p class="text-xs font-medium text-muted-foreground">User</p>
+          <p class="text-xs font-medium text-muted-foreground">Pengguna</p>
           <Select.Root
             type="single"
             value={flightScopeState.current.userId}

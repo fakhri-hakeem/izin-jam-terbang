@@ -43,28 +43,28 @@
 
 <PageHeader
   title="Data"
-  subtitle="Manage custom airports, airlines and aircraft."
+  subtitle="Kelola bandara khusus, maskapai, dan pesawat."
 >
   <div class="flex flex-col gap-4">
     <Card>
       <CardContent>
         <div class="flex flex-col">
-          <StatCard title="Airports" value={numAirports}>
+          <StatCard title="Bandara" value={numAirports}>
             {#snippet icon()}
               <FlightTakeoff class="text-primary" />
             {/snippet}
           </StatCard>
-          <StatCard title="Custom Airports" value={customAirports.length}>
+          <StatCard title="Bandara khusus" value={customAirports.length}>
             {#snippet icon()}
               <LocationOn class="text-primary" />
             {/snippet}
           </StatCard>
-          <StatCard title="Aircraft" value={aircraft.length}>
+          <StatCard title="Pesawat" value={aircraft.length}>
             {#snippet icon()}
               <Flight class="text-primary" />
             {/snippet}
           </StatCard>
-          <StatCard title="Airlines" value={airlines.length}>
+          <StatCard title="Maskapai" value={airlines.length}>
             {#snippet icon()}
               <Airlines class="text-primary" />
             {/snippet}

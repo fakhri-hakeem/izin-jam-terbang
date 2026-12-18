@@ -75,7 +75,11 @@
 </script>
 
 <DataSurface content={nodes} deepSearch={{ match: "word-prefix" }}>
-	<DataInput placeholder={`Search ${column.displayName.toLowerCase()}...`} />
+	<DataInput
+		placeholder={locale === "en"
+			? `Cari ${column.displayName.toLocaleLowerCase("id-ID")}...`
+			: `Search ${column.displayName.toLowerCase()}...`}
+	/>
 	<DataList>
 		{#snippet children({ nodes: displayNodes })}
 			{#each displayNodes as node, index (`option-${index}-${"kind" in node ? node.kind : node.node.id}`)}
@@ -83,5 +87,5 @@
 			{/each}
 		{/snippet}
 	</DataList>
-	<DataEmpty>No matching options.</DataEmpty>
+	<DataEmpty>Tidak ada pilihan yang cocok.</DataEmpty>
 </DataSurface>

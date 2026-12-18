@@ -35,13 +35,13 @@
   import AnimatedSizeContainer from '#lib/components/ui/animated-size-container.svelte';
 
   const ACCOUNT_SETTINGS = [
-    { title: 'General', id: 'general', permission: null },
-    { title: 'Preferences', id: 'preferences', permission: null },
-    { title: 'Security', id: 'security', permission: null },
-    { title: 'Appearance', id: 'appearance', permission: null },
+    { title: 'Umum', id: 'general', permission: null },
+    { title: 'Preferensi', id: 'preferences', permission: null },
+    { title: 'Keamanan', id: 'security', permission: null },
+    { title: 'Tampilan', id: 'appearance', permission: null },
     { title: 'Share', id: 'share', permission: null },
-    { title: 'Import', id: 'import', permission: 'flight.import.own' },
-    { title: 'Export', id: 'export', permission: 'flight.export.own' },
+    { title: 'Impor', id: 'import', permission: 'flight.import.own' },
+    { title: 'Ekspor', id: 'export', permission: 'flight.export.own' },
   ] as const;
   const ADMIN_SETTINGS = [
     {
@@ -54,21 +54,21 @@
       ],
     },
     {
-      title: 'Custom Fields',
+      title: 'Kolom khusus',
       id: 'custom-fields',
       permissions: ['custom_fields.manage'],
     },
     {
-      title: 'Integrations',
+      title: 'Integrasi',
       id: 'integrations',
       permissions: ['instance.integrations.manage'],
     },
     {
-      title: 'Users',
+      title: 'Pengguna',
       id: 'users',
       permissions: ['users.directory.read'],
     },
-    { title: 'Roles', id: 'roles', permissions: ['roles.manage'] },
+    { title: 'Peran', id: 'roles', permissions: ['roles.manage'] },
     {
       title: 'OAuth',
       id: 'oauth',
@@ -139,8 +139,9 @@
 </script>
 
 <Modal
+  label="Pengaturan"
   bind:open
-  class="md:max-w-5xl"
+  class="workspace-dialog md:max-w-5xl"
   drawerNoPadding
   dismissal="form"
   dirty={oauthDirty}
@@ -158,18 +159,20 @@
       class="flex flex-col gap-6 max-md:max-h-[calc(100dvh-200px)] max-md:overflow-y-auto"
     >
       <div class="space-y-0.5">
-        <h2 class="text-2xl font-bold tracking-tight">Settings</h2>
+        <h2 class="text-3xl font-bold tracking-tight">Pengaturan</h2>
         <p class="text-muted-foreground">
           {#if !hasInstanceSettings}
-            Manage your account settings and preferences.
+            Kelola pengaturan dan preferensi akun Anda.
           {:else}
-            Manage your AirTrail instance and system configuration.
+            Manage your account, journal data, and workspace configuration.
           {/if}
         </p>
       </div>
       <Separator />
       <div class="flex min-w-0 flex-col gap-8 md:flex-row md:gap-8">
-        <aside class="flex overflow-x-auto md:w-44 md:shrink-0 md:flex-col">
+        <aside
+          class="flex overflow-x-auto md:w-48 md:shrink-0 md:flex-col md:rounded-xl md:border md:bg-muted md:p-2"
+        >
           <SettingsTabContainer>
             {#each ACCOUNT_SETTINGS as setting}
               {#if canAccessAccountSetting(setting.permission)}
@@ -184,7 +187,7 @@
                       ? 'text-primary bg-primary/10 hover:bg-primary/15'
                       : 'text-muted-foreground hover:text-foreground hover:bg-card-hover',
                   )}
-                  data-sveltekit-reset="false"
+                  data-sveltekit-reset={false}
                 >
                   {#if isActive}
                     <div
@@ -219,7 +222,7 @@
                         ? 'text-primary bg-primary/10 hover:bg-primary/15'
                         : 'text-muted-foreground hover:text-foreground hover:bg-card-hover',
                     )}
-                    data-sveltekit-reset="false"
+                    data-sveltekit-reset={false}
                   >
                     {#if isActive}
                       <div
@@ -272,7 +275,7 @@
       </div>
       <div class="flex items-center justify-center">
         <p class="text-xs text-muted-foreground">
-          Powered by
+          Based on
           <a
             href="https://github.com/johanohly/AirTrail"
             target="_blank"

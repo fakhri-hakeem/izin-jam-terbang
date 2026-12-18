@@ -28,8 +28,8 @@
   const showUpdateToast = () => {
     const count = versionState.newReleases.length;
     const title = singleRelease
-      ? `AirTrail ${singleRelease.name} is available`
-      : `${count} new AirTrail versions available`;
+      ? `Upstream AirTrail ${singleRelease.name} is available`
+      : `${count} new upstream AirTrail versions available`;
 
     const id = toast.custom(UpdateToast, {
       duration: Number.POSITIVE_INFINITY,
@@ -105,7 +105,7 @@
                   size="16"
                   class="shrink-0 transition-transform group-open:rotate-90"
                 />
-                Version {changelog.name}
+                Versi {changelog.name}
               </summary>
               <div class="typeset typeset-docs mt-2 max-w-[37em]">
                 <ReleaseNotes source={changelog.body} />

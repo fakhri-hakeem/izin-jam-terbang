@@ -122,7 +122,7 @@
             {#if $inputValue}
               No timezones found.
             {:else}
-              Start typing to search...
+              Ketik untuk mencari...
             {/if}
           </li>
         {/each}

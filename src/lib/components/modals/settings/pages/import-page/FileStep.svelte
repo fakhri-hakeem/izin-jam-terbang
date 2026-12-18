@@ -22,7 +22,7 @@
 </script>
 
 <div class="space-y-2">
-  <h3 class="text-sm font-medium">Upload file</h3>
+  <h3 class="text-sm font-medium">Unggah berkas</h3>
   <label for="file" class="block">
     <Card
       class={cn(
@@ -38,7 +38,9 @@
       {/if}
     </Card>
   </label>
-  <p class="text-xs text-muted-foreground">Supported: CSV, TXT, JSON, ICS.</p>
+  <p class="text-xs text-muted-foreground">
+    Format yang didukung: CSV, TXT, JSON, ICS.
+  </p>
 </div>
 <input
   onchange={validateFile}
@@ -50,6 +52,6 @@
   class="hidden"
 />
 <div class="mt-4 flex justify-between">
-  <Button variant="secondary" onclick={() => onback?.()}>Back</Button>
-  <Button onclick={() => onnext?.()} disabled={!canNext}>Next</Button>
+  <Button variant="secondary" onclick={() => onback?.()}>Kembali</Button>
+  <Button onclick={() => onnext?.()} disabled={!canNext}>Lanjut</Button>
 </div>

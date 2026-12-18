@@ -217,7 +217,7 @@ export const seedDemo = async () => {
   const now = new Date(DEMO_NOW.getTime() + offset * DAY);
   const shifted = (date: string) => new Date(Date.parse(date) + offset * DAY);
 
-  const password = await hashArgon2(DEMO_PASSWORD);
+  const password = mode === 'readonly' ? null : await hashArgon2(DEMO_PASSWORD);
   const ids = Object.fromEntries(
     Object.keys(ACCOUNTS).map((key) => [key, randomUUID().slice(0, 15)]),
   ) as Record<DemoAccount, string>;
@@ -244,7 +244,7 @@ export const seedDemo = async () => {
   // A public demo keeps the owner out of reach: the owner bypasses every
   // permission, including the ones a demo takes away. Visitors get a role that
   // can do everything else, so users and roles can still be tried out.
-  if (mode === 'public') {
+  if (mode === 'public' || mode === 'readonly') {
     const ownerId = randomUUID().slice(0, 15);
     await db
       .insertInto('user')

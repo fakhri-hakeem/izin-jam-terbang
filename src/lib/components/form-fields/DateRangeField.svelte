@@ -45,7 +45,7 @@
   >(form, endName);
 
   const minValue = parseDate('1970-01-01');
-  const locale = navigator.language;
+  const locale = 'id-ID';
   const rangeInputTypes = ['start', 'end'] as const;
 
   const modalCtx = getModalContext();

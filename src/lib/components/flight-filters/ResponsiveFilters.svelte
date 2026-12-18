@@ -42,7 +42,7 @@
       onclick={() => (drawerOpen = true)}
     >
       <Funnel size={16} />
-      Filters
+      Penyaring
     </Button>
     {#if filtersApplied}
       <span

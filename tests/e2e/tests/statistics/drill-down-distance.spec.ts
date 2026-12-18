@@ -37,7 +37,7 @@ test('a drill-down can rank its rows by distance flown', async ({ page }) => {
   await expect(rows.first()).toContainText('CDG – LHR');
   await expect(rows.first()).toContainText('3');
 
-  await sheet.getByRole('tab', { name: 'Distance' }).click();
+  await sheet.getByRole('tab', { name: 'Jarak' }).click();
   await expect(rows.first()).toContainText('JFK – LHR');
   await expect(rows.first()).toContainText(/\d km/);
 });
@@ -72,7 +72,7 @@ test('a drill-down counts a distance entered by hand', async ({ page }) => {
   await page.getByRole('button', { name: /CDG – LHR/ }).click();
 
   const sheet = page.getByTestId('statistics-drill-down');
-  await sheet.getByRole('tab', { name: 'Distance' }).click();
+  await sheet.getByRole('tab', { name: 'Jarak' }).click();
   const rows = sheet.getByRole('button', { name: /–/ });
   await expect(rows.first()).toContainText('CDG – LHR');
   await expect(rows.first()).toContainText(/9.?000 km/);

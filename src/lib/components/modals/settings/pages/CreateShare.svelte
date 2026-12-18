@@ -41,7 +41,7 @@
 
 <Button onclick={() => (open = true)} variant="outline">
   <Plus size={16} class="shrink-0" />
-  Create
+  Buat
 </Button>
 
 <Modal
@@ -51,7 +51,11 @@
   busy={$submitting}
   onDiscard={() => form.reset()}
 >
-  <ModalBreadcrumbHeader section="Shares" title="Create share" icon={Plus} />
+  <ModalBreadcrumbHeader
+    section="Shares"
+    title="Buat tautan berbagi"
+    icon={Plus}
+  />
   <ModalBody>
     <form
       method="POST"
@@ -60,7 +64,7 @@
       use:enhance
     >
       <ShareFormFields {form} />
-      <Form.Button>Create</Form.Button>
+      <Form.Button>Buat</Form.Button>
     </form>
   </ModalBody>
 </Modal>

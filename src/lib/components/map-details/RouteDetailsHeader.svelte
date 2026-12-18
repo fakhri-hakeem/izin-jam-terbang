@@ -97,7 +97,7 @@
     type="button"
     class="group w-full rounded-lg px-2 py-2 text-left transition-colors hover:bg-background/55 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
     onclick={() => openAirportDetails(airport.id)}
-    aria-label="Open details for {airport.name}"
+    aria-label="Buka detail {airport.name}"
   >
     <p class="truncate text-sm font-medium text-muted-foreground">
       {airportPlace(airport)} · {airport.name}

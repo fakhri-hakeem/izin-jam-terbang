@@ -29,7 +29,9 @@ test.describe('Shared flight list', () => {
 
     await page.goto(`/share/${slug}`);
     await page.getByRole('button', { name: 'Flight List' }).click();
-    const list = page.getByRole('dialog').filter({ hasText: 'All Flights' });
+    const list = page
+      .getByRole('dialog')
+      .filter({ hasText: 'Semua penerbangan' });
     await expect(list).toBeVisible();
 
     const newest = list.locator(`#flight-list-row-${ids.at(-1)}`);

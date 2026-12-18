@@ -7,8 +7,8 @@
     onCancel,
     title,
     description,
-    confirmText = 'Confirm',
-    cancelText = 'Cancel',
+    confirmText = 'Konfirmasi',
+    cancelText = 'Batal',
   }: {
     onConfirm: (() => void) | (() => Promise<void>);
     onCancel?: () => void;

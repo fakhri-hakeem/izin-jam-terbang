@@ -28,7 +28,7 @@
 </script>
 
 <Collapsible
-  title="Connected apps"
+  title="Aplikasi terhubung"
   subtitle="Apps authorized through OAuth"
   disabled={!loaded}
 >
@@ -62,6 +62,8 @@
       </Confirm>
     </Card>
   {:else}
-    <p class="text-center text-sm text-muted-foreground">No connected apps</p>
+    <p class="text-center text-sm text-muted-foreground">
+      Belum ada aplikasi yang terhubung
+    </p>
   {/each}
 </Collapsible>

@@ -631,7 +631,7 @@ describe('custom field filters', () => {
       [MEAL, 'Meal'],
     ]);
     expect(menuOptions(fields)['custom.flight.boolean.lounge']).toEqual([
-      { value: 'true', label: 'Yes', count: 1 },
+      { value: 'true', label: 'Ya', count: 1 },
     ]);
   });
 

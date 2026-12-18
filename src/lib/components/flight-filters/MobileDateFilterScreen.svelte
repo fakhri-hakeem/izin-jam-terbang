@@ -31,10 +31,10 @@
   type DateMode = 'single' | 'range' | 'from' | 'to';
 
   const DATE_MODES: { value: DateMode; label: string }[] = [
-    { value: 'single', label: 'Exact' },
-    { value: 'range', label: 'Range' },
-    { value: 'from', label: 'From' },
-    { value: 'to', label: 'Until' },
+    { value: 'single', label: 'Tanggal' },
+    { value: 'range', label: 'Rentang' },
+    { value: 'from', label: 'Sejak' },
+    { value: 'to', label: 'Sampai' },
   ];
 
   const inferDateMode = (f: FlightFilters): DateMode => {
@@ -259,7 +259,7 @@
       class="mt-4 h-11 w-full"
       onclick={() => updateFilters({ fromDate: undefined, toDate: undefined })}
     >
-      Clear date
+      Hapus tanggal
     </Button>
   </div>
 </AnimatedSizeContainer>

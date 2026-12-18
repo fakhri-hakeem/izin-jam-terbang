@@ -16,8 +16,8 @@
 </script>
 
 <PageHeader
-  title="Preferences"
-  subtitle="Choose how AirTrail displays units, dates and times for you."
+  title="Preferensi"
+  subtitle="Choose how your journal displays units, dates and times for you."
   headerRight={presetButton}
 >
   <section class="space-y-3">
@@ -34,7 +34,7 @@
   <Separator />
 
   <section class="space-y-3">
-    <h4 class="text-sm font-semibold">Date &amp; time</h4>
+    <h4 class="text-sm font-semibold">Tanggal dan waktu</h4>
     <div class="grid gap-3 sm:grid-cols-2">
       <PreferenceField field="timeFormat" />
       <PreferenceField field="dateFormat" />
@@ -64,7 +64,7 @@
       {#snippet child({ props })}
         <Button variant="outline" size="sm" {...props}>
           <Sparkles size={14} />
-          Apply preset
+          Terapkan prasetel
         </Button>
       {/snippet}
     </Popover.Trigger>

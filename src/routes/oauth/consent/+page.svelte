@@ -16,7 +16,9 @@
   );
 </script>
 
-<svelte:head><title>Authorize {data.clientName} · AirTrail</title></svelte:head>
+<svelte:head>
+  <title>Authorize {data.clientName} · IZIN JAM TERBANG</title>
+</svelte:head>
 
 <div class="flex min-h-screen flex-col bg-muted/20 dark:bg-background">
   <header class="border-b bg-background">
@@ -24,8 +26,10 @@
       class="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-4 sm:px-8"
     >
       <a href="/" class="flex items-center gap-2 text-foreground no-underline">
-        <img src="/favicon.svg" alt="AirTrail" class="size-8" />
-        <span class="text-sm font-semibold tracking-tight">AirTrail</span>
+        <img src="/favicon.svg" alt="" class="size-8" />
+        <span class="text-sm font-semibold tracking-tight">
+          IZIN JAM TERBANG
+        </span>
       </a>
       <span class="h-6 w-px bg-border" aria-hidden="true"></span>
       <span class="text-sm text-muted-foreground">
@@ -43,7 +47,7 @@
           Authorize application
         </h1>
         <p class="mt-1 text-sm text-muted-foreground">
-          Grant access to your AirTrail account
+          Grant access to your IZIN JAM TERBANG account
         </p>
       </div>
 
@@ -92,7 +96,7 @@
           <ScopePicker
             scopes={data.scopes}
             bind:selected={selectedScopeNames}
-            permissionsHelp="These permissions let the application access your AirTrail data. They are limited by your current role and can be revoked in Settings → Security → Connected apps."
+            permissionsHelp="These permissions let the application access your flight journal data. They are limited by your current role and can be revoked in Settings → Security → Connected apps."
           />
         </section>
 
@@ -129,7 +133,9 @@
   <footer
     class="border-t bg-background px-4 py-4 text-center text-xs text-muted-foreground sm:px-8"
   >
-    <a href="/" class="transition-colors hover:text-foreground">AirTrail</a>
+    <a href="/" class="transition-colors hover:text-foreground">
+      IZIN JAM TERBANG
+    </a>
     <span class="mx-2" aria-hidden="true">·</span>
     <a
       href={MCP_DOCUMENTATION_URL}

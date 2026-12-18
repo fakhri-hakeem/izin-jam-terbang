@@ -11,7 +11,9 @@ export type AirportRef = {
 
 export const openAddFlightModal = async (page: Page): Promise<Locator> => {
   await page.getByTestId('add-flight-button').click();
-  const modal = page.getByRole('dialog').filter({ hasText: /new flight/i });
+  const modal = page
+    .getByRole('dialog')
+    .filter({ hasText: /penerbangan baru/i });
   await expect(modal).toBeVisible();
   return modal;
 };
@@ -23,7 +25,7 @@ export const pickAirport = async (
   airport: AirportRef,
 ) => {
   const input = modal
-    .locator('input[placeholder="Choose an airport"]')
+    .locator('input[placeholder="Pilih bandara"]')
     .nth(field === 'From' ? 0 : 1);
   await input.click();
   await input.fill(airport.iata ?? airport.icao);
@@ -55,8 +57,10 @@ export const setDateTime = async (
 };
 
 export const submitFlightForm = async (page: Page, modal: Locator) => {
-  await modal.getByRole('button', { name: /add flight/i }).click();
-  await expect(page.getByText(/flight added/i)).toBeVisible({ timeout: 10000 });
+  await modal.getByRole('button', { name: /tambah penerbangan/i }).click();
+  await expect(page.getByText(/penerbangan berhasil ditambahkan/i)).toBeVisible(
+    { timeout: 10000 },
+  );
 };
 
 /**
@@ -65,9 +69,13 @@ export const submitFlightForm = async (page: Page, modal: Locator) => {
  */
 export const openEditFlightModal = async (page: Page): Promise<Locator> => {
   await page.getByTestId('list-flights-button').click();
-  await expect(page.getByText(/all flights/i)).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText(/semua penerbangan/i)).toBeVisible({
+    timeout: 5000,
+  });
   await page.getByTestId('edit-flight-button').first().click();
-  const modal = page.getByRole('dialog').filter({ hasText: /edit flight/i });
+  const modal = page
+    .getByRole('dialog')
+    .filter({ hasText: /ubah penerbangan/i });
   await expect(modal).toBeVisible();
   return modal;
 };

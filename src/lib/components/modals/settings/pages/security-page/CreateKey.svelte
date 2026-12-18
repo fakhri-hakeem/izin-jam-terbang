@@ -80,7 +80,7 @@
   });
 </script>
 
-<Button variant="outline" onclick={() => (open = true)}>Create</Button>
+<Button variant="outline" onclick={() => (open = true)}>Buat</Button>
 
 <Modal
   bind:open
@@ -94,8 +94,8 @@
   }}
 >
   <ModalBreadcrumbHeader
-    section="API Keys"
-    title="Create key"
+    section="Kunci API"
+    title="Buat kunci"
     icon={KeyRound}
   />
   {#if !key}
@@ -116,12 +116,12 @@
       />
     </ModalBody>
     <ModalFooter>
-      <Button variant="outline" onclick={() => (open = false)}>Cancel</Button>
+      <Button variant="outline" onclick={() => (open = false)}>Batal</Button>
       <Button onclick={create} disabled={!canCreate} class="gap-2">
         {#if loading}
           <LoaderCircle size={16} class="animate-spin" />
         {/if}
-        Create key
+        Buat kunci
       </Button>
     </ModalFooter>
   {:else}

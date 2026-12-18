@@ -24,7 +24,7 @@
   );
 </script>
 
-<DrillDownSheet title="Delayed flights" {subtitle} {onBack}>
+<DrillDownSheet title="Penerbangan terlambat" {subtitle} {onBack}>
   <div class="space-y-0.5">
     {#each report.delays as delay (delay.flight.id)}
       <DelayedFlightRow

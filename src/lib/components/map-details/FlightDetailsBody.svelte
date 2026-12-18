@@ -111,16 +111,16 @@
   const rows = $derived.by(() => {
     const r: Row[] = [];
     if (flight.airline?.name)
-      r.push({ label: 'Airline', value: flight.airline.name });
+      r.push({ label: 'Maskapai', value: flight.airline.name });
     if (flight.aircraft || flight.aircraftReg)
-      r.push({ label: 'Aircraft', value: formatAircraft(flight) });
+      r.push({ label: 'Pesawat', value: formatAircraft(flight) });
     if (distanceLabel)
       r.push({ label: 'Distance', value: distanceLabel, hint: distanceHint });
     if (durationLabel) r.push({ label: 'Duration', value: durationLabel });
     if (avgSpeedLabel) r.push({ label: 'Avg. speed', value: avgSpeedLabel });
     if (seatLabel) r.push({ label: 'Seat', value: seatLabel });
-    if (departureGate) r.push({ label: 'Departure', value: departureGate });
-    if (arrivalGate) r.push({ label: 'Arrival', value: arrivalGate });
+    if (departureGate) r.push({ label: 'Keberangkatan', value: departureGate });
+    if (arrivalGate) r.push({ label: 'Kedatangan', value: arrivalGate });
     return r;
   });
 </script>
@@ -181,7 +181,7 @@
 
   {#if !rows.length && !passengers.length && !flight.note}
     <p class="py-1 text-sm text-muted-foreground">
-      No additional details for this flight.
+      Tidak ada detail tambahan untuk penerbangan ini.
     </p>
   {/if}
 </section>

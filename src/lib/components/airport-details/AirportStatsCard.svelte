@@ -41,7 +41,7 @@
 
 <section class="px-4 py-4">
   <h3 class="text-xs uppercase tracking-wider text-muted-foreground mb-2.5">
-    Your activity
+    Aktivitas Anda
   </h3>
 
   <div class="grid grid-cols-2 gap-2">
@@ -50,7 +50,7 @@
     >
       <div class="flex items-center gap-1.5 text-muted-foreground">
         <PlaneTakeoff size={13} />
-        <span class="text-xs">Departures</span>
+        <span class="text-xs">Keberangkatan</span>
       </div>
       <p class="text-2xl font-semibold leading-none mt-1.5 tabular-nums">
         <NumberFlow value={departures} />
@@ -61,7 +61,7 @@
     >
       <div class="flex items-center gap-1.5 text-muted-foreground">
         <PlaneLanding size={13} />
-        <span class="text-xs">Arrivals</span>
+        <span class="text-xs">Kedatangan</span>
       </div>
       <p class="text-2xl font-semibold leading-none mt-1.5 tabular-nums">
         <NumberFlow value={arrivals} />
@@ -74,12 +74,14 @@
       class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-3 text-xs text-muted-foreground"
     >
       <span>
-        last visit <span class="text-foreground">{lastVisitLabel}</span>
+        kunjungan terakhir <span class="text-foreground">{lastVisitLabel}</span>
       </span>
       <span class="inline-flex items-center gap-2">
         <span aria-hidden="true">·</span>
         <span>
-          next visit <span class="text-foreground">{nextVisitLabel}</span>
+          kunjungan berikutnya <span class="text-foreground">
+            {nextVisitLabel}
+          </span>
         </span>
       </span>
     </div>
@@ -95,7 +97,7 @@
       <span class="font-semibold text-foreground tabular-nums">
         {airlineCount}
       </span>
-      airlines
+      maskapai
     </span>
     <span class="inline-flex items-center gap-2">
       <span aria-hidden="true">·</span>
@@ -103,14 +105,14 @@
         <span class="font-semibold text-foreground tabular-nums">
           {distinctRoutes}
         </span>
-        routes
+        rute
       </span>
     </span>
     {#if Boolean(lastVisitLabel) !== Boolean(nextVisitLabel)}
       <span class="inline-flex items-center gap-2">
         <span aria-hidden="true">·</span>
         <span>
-          {lastVisitLabel ? 'last' : 'next'} visit
+          {lastVisitLabel ? 'last' : 'next'} kunjungan
           <span class="text-foreground">
             {lastVisitLabel ?? nextVisitLabel}
           </span>

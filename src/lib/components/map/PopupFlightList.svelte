@@ -17,7 +17,7 @@
 
 <div class="border-t border-border/50 px-4 pt-2.5 pb-3">
   <div class="mb-1 flex items-center gap-2">
-    <h3 class="text-xs font-medium text-muted-foreground">Flights</h3>
+    <h3 class="text-xs font-medium text-muted-foreground">Penerbangan</h3>
     <span class="text-xs text-muted-foreground tabular-nums">
       {flights.length}
     </span>
@@ -59,7 +59,7 @@
                 flight.datePrecision ?? 'day',
                 prefs,
               )
-            : 'Unknown date'}
+            : 'Tanggal tidak diketahui'}
         </div>
       </div>
     {/each}
@@ -67,7 +67,7 @@
 
   {#if flights.length > 5}
     <p class="mt-1.5 text-xs text-muted-foreground">
-      +{flights.length - 5} more
+      +{(flights.length - 5).toLocaleString('id-ID')} lainnya
     </p>
   {/if}
 </div>

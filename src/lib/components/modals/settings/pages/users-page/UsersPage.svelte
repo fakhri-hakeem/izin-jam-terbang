@@ -75,11 +75,14 @@
 <UserModal bind:open={addUserModal} mode="add" />
 <UserModal bind:open={editUserModal} mode="edit" user={editingUser} />
 
-<PageHeader title="Users" subtitle="Manage who can access AirTrail.">
+<PageHeader
+  title="Pengguna"
+  subtitle="Kelola akses pengguna ke ruang kerja ini."
+>
   {#snippet headerRight()}
     {#if canAddUser}
       <Button variant="default" onclick={() => (addUserModal = true)}>
-        Add user
+        Tambah pengguna
       </Button>
     {/if}
   {/snippet}

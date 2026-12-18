@@ -113,7 +113,7 @@
     class="group grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors enabled:hover:bg-background/55 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
     disabled={!canShowRoute}
     onclick={() => onShowRoute?.()}
-    aria-label="Open route details"
+    aria-label="Buka detail rute"
   >
     {@render endpoint(flight.from, depTimes, 'left')}
     <div class="flex flex-col items-center gap-0.5 text-muted-foreground/70">

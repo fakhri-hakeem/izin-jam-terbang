@@ -14,6 +14,8 @@
     type FlightFilters,
     type TempFilters,
   } from '#lib/components/flight-filters/types.ts';
+  import FlightActivity from '#lib/components/FlightActivity.svelte';
+  import FlightMapSummary from '#lib/components/FlightMapSummary.svelte';
   import { Map } from '#lib/components/map/index.ts';
   import { MapDetailsPane } from '#lib/components/map-details/index.ts';
   import {
@@ -42,7 +44,10 @@
   import { Card } from '#lib/components/ui/card/index.ts';
   import type { FlightScope } from '#lib/flight-scope.ts';
   import { prepareFlightData } from '#lib/utils/index.ts';
-  import type { MoveDirection } from '#lib/utils/data/flight-order.ts';
+  import {
+    orderNewestFirst,
+    type MoveDirection,
+  } from '#lib/utils/data/flight-order.ts';
   import { readViewFromPath, stripViewPath } from '#lib/view-paths.ts';
 
   const user = $derived(page.data.user);
@@ -114,6 +119,7 @@
     new Set(flightTracks.map((track) => track.flightId)),
   );
 
+  let mapFrame = $state<HTMLDivElement>();
   let filters: FlightFilters = $state(createDefaultFilters());
   let tempFilters: TempFilters = $state(createDefaultTempFilters());
 
@@ -162,6 +168,20 @@
     ),
   );
 
+  const journalOrder = $derived(
+    orderNewestFirst(flights, (flight) => flight.raw),
+  );
+  const activityFlights = $derived.by(() => {
+    const inView = new Set(filteredFlights.map(({ id }) => id));
+    const visible: typeof flights = [];
+    for (const flight of journalOrder) {
+      if (!inView.has(flight.id)) continue;
+      visible.push(flight);
+      if (visible.length === 6) break;
+    }
+    return visible;
+  });
+
   const filteredDrilldownFlights = $derived(
     flightsInTimeView.filter(
       flightMatcher(filters, { seatUserId: effectiveSeatUserId, tempFilters }),
@@ -205,7 +225,7 @@
     const toastId = toast.loading('Deleting flight...');
     try {
       await $deleteFlightMutation.mutateAsync(id);
-      toast.success('Flight deleted', { id: toastId });
+      toast.success('Penerbangan berhasil dihapus.', { id: toastId });
     } catch (error) {
       console.error(error);
       toast.error('Failed to delete flight', { id: toastId });
@@ -327,22 +347,47 @@
     onOpenAirport={openStatisticsAirport}
   />
 
-  <Map
-    bind:filters
-    bind:tempFilters
-    {flights}
-    {filteredFlights}
-    {flightTracks}
-    {timeView}
-    onNavigate={navigateFlights}
-  />
-  <MapDetailsPane
-    {flights}
-    bind:filters
-    seatUserId={effectiveSeatUserId}
-    {trackedFlightIds}
-    onNavigate={navigateFlights}
-  />
+  <div class="flight-workspace">
+    <FlightMapSummary
+      flights={filteredFlights}
+      loading={$rawFlights.isLoading}
+      unavailable={$rawFlights.isError && !$rawFlights.data}
+    />
+    <div class="flight-workspace-body">
+      <div class="flight-map-frame" bind:this={mapFrame}>
+        <Map
+          bind:filters
+          bind:tempFilters
+          {flights}
+          {filteredFlights}
+          {flightTracks}
+          {timeView}
+          onNavigate={navigateFlights}
+        />
+        <MapDetailsPane
+          {flights}
+          bind:filters
+          seatUserId={effectiveSeatUserId}
+          {trackedFlightIds}
+          onNavigate={navigateFlights}
+        />
+      </div>
+      <FlightActivity
+        flights={activityFlights}
+        loading={$rawFlights.isLoading}
+        unavailable={$rawFlights.isError && !$rawFlights.data}
+        emptyJournal={flights.length === 0}
+        onNavigate={(intent) => {
+          if (mapFrame && mapFrame.getBoundingClientRect().top < 0) {
+            mapFrame.scrollIntoView({ block: 'nearest' });
+          }
+          return navigateFlights(intent);
+        }}
+        onOpenLog={() => (openModalsState.listFlights = true)}
+        retry={() => void $rawFlights.refetch()}
+      />
+    </div>
+  </div>
 {:else}
   <Map
     bind:filters
@@ -356,10 +401,10 @@
     class="pointer-events-none fixed inset-0 z-10 grid place-items-center p-6"
   >
     <Card level="2" class="max-w-md p-6 text-center shadow-lg">
-      <h1 class="text-lg font-semibold">Flight access is unavailable</h1>
+      <h1 class="text-lg font-semibold">Data penerbangan tidak tersedia</h1>
       <p class="mt-2 text-sm text-muted-foreground">
-        Your role does not grant access to flight data. You can still use the
-        settings and tools available to your role.
+        Peran Anda belum memiliki izin untuk melihat data penerbangan. Anda
+        tetap dapat memakai pengaturan dan perkakas yang diizinkan.
       </p>
     </Card>
   </div>

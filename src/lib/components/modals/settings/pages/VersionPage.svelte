@@ -13,7 +13,7 @@
 </script>
 
 <PageHeader
-  title="Version"
+  title="Versi"
   subtitle="View version information and check for updates."
 >
   <div class="space-y-4">

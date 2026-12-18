@@ -108,20 +108,20 @@ test.describe('Fill times from tracks', () => {
     // The 03-13 flight has no time to check against, and its track is a day
     // later, so its times show their date.
     await expect(table.getByText('New')).toHaveCount(6);
-    await expect(table.getByText('Already set · track 9:00 AM')).toBeVisible();
+    await expect(table.getByText('Already set · track 09.00')).toBeVisible();
     await expect(table.getByText('Flight has no exact date')).toBeVisible();
     await expect(table.getByText('Track starts in the air')).toBeVisible();
     await expect(
       table
         .getByRole('row')
-        .filter({ hasText: '03/2026' })
+        .filter({ hasText: 'Flight has no exact date' })
         .getByRole('checkbox'),
     ).toBeDisabled();
 
     await page.getByRole('checkbox', { name: 'Select all' }).click();
     await table
       .getByRole('row')
-      .filter({ hasText: '03/13/2026' })
+      .filter({ hasText: /\b13\/03\/2026\b/ })
       .getByRole('checkbox')
       .click();
     await page.getByRole('button', { name: 'Fill Times' }).click();

@@ -162,8 +162,8 @@
       Any values not listed will be left unchanged.
     </p>
     <div class="flex gap-2">
-      <Button variant="outline" onclick={() => (open = false)}>Cancel</Button>
-      <Button onclick={apply}>Apply</Button>
+      <Button variant="outline" onclick={() => (open = false)}>Batal</Button>
+      <Button onclick={apply}>Terapkan</Button>
     </div>
   </div>
 </Modal>

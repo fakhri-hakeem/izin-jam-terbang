@@ -95,17 +95,17 @@ test('filters to a year and back by clicking its bar', async ({ page }) => {
   const june = months.locator('.lc-tooltip-rect').nth(5);
   const tooltip = months.locator('.lc-tooltip-root');
   await june.hover();
-  await expect(tooltip).toHaveText('June: 5 flights');
+  await expect(tooltip).toHaveText('Juni: 5 flights');
 
   await chart.locator('.lc-tooltip-rect').nth(1).click();
   await june.hover();
-  await expect(tooltip).toHaveText('June: 3 flights');
+  await expect(tooltip).toHaveText('Juni: 3 flights');
   // The other year stays, so it can be picked next.
   await expect(chart.locator('.lc-bar')).toHaveCount(2);
 
   await chart.locator('.lc-tooltip-rect').nth(1).click();
   await june.hover();
-  await expect(tooltip).toHaveText('June: 5 flights');
+  await expect(tooltip).toHaveText('Juni: 5 flights');
 });
 
 test('keeps the page when clicking a year without flights', async ({
@@ -116,7 +116,9 @@ test('keeps the page when clicking a year without flights', async ({
     [2026, 1],
   ]);
   await chart.locator('.lc-tooltip-rect').nth(1).click();
-  await expect(page.getByText('No flights match')).toHaveCount(0);
+  await expect(page.getByText('Tidak ada penerbangan yang cocok')).toHaveCount(
+    0,
+  );
   await expect(chart.locator('.lc-bar')).toHaveCount(3);
 });
 
@@ -126,7 +128,7 @@ test('keeps a drill-down on screen when opened from far down the page', async ({
   await page.setViewportSize({ width: 390, height: 800 });
   await openChart(page, [[2024, 1]]);
   await page
-    .getByRole('button', { name: /^Economy|Not recorded/ })
+    .getByRole('button', { name: /^Economy|Belum dicatat/ })
     .last()
     .click();
   const sheet = page.getByTestId('statistics-drill-down');

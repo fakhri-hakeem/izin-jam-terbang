@@ -26,18 +26,18 @@
 
   const sections = [
     {
-      label: 'Departure',
+      label: 'Keberangkatan',
       terminal: 'departureTerminal',
       gate: 'departureGate',
-      termPlaceholder: 'e.g. 2E',
-      gatePlaceholder: 'e.g. A12',
+      termPlaceholder: 'mis. 2E',
+      gatePlaceholder: 'mis. A12',
     },
     {
-      label: 'Arrival',
+      label: 'Kedatangan',
       terminal: 'arrivalTerminal',
       gate: 'arrivalGate',
-      termPlaceholder: 'e.g. 1',
-      gatePlaceholder: 'e.g. B7',
+      termPlaceholder: 'mis. 1',
+      gatePlaceholder: 'mis. B7',
     },
   ] as const;
 
@@ -60,7 +60,7 @@
 >
   <ArrowUpRight size={20} />
   {#if $isSmallScreen}
-    Terminal & Gate
+    Terminal & gerbang
   {/if}
 </Button>
 
@@ -78,7 +78,7 @@
   class="max-w-md"
 >
   <ModalHeader class="pb-0">
-    <h2 class="text-lg font-medium">Terminal & Gate</h2>
+    <h2 class="text-lg font-medium">Terminal & gerbang</h2>
   </ModalHeader>
   <ModalBody>
     <div class="grid gap-3">
@@ -106,7 +106,7 @@
             <Form.Field {form} name={section.gate} class="flex flex-col">
               <Form.Control>
                 {#snippet children({ props })}
-                  <Form.Label>Gate</Form.Label>
+                  <Form.Label>Gerbang</Form.Label>
                   <Input
                     bind:value={$formData[section.gate]}
                     placeholder={section.gatePlaceholder}
@@ -122,6 +122,6 @@
     </div>
   </ModalBody>
   <div class="flex justify-end gap-2 px-6 pb-4">
-    <Button size="sm" onclick={() => (open = false)}>Done</Button>
+    <Button size="sm" onclick={() => (open = false)}>Selesai</Button>
   </div>
 </Modal>

@@ -11,7 +11,7 @@
 </script>
 
 <PageHeader
-  title="General"
+  title="Umum"
   subtitle="Set up your account and manage your settings."
 >
   {#if user}
@@ -32,7 +32,7 @@
         </div>
       </div>
       <form method="POST" action="/log-out">
-        <Button variant="destructiveOutline">Log out</Button>
+        <Button variant="destructiveOutline">Keluar</Button>
       </form>
     </div>
     <EditUserForm />

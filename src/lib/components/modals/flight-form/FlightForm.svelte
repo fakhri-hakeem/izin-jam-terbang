@@ -178,11 +178,11 @@
     if (
       hasClearableDateTimeData &&
       !(await confirmation.show({
-        title: 'Switch to partial date?',
+        title: 'Gunakan tanggal parsial?',
         description:
-          'This will clear the arrival date, current times, and detailed timetable.',
-        confirmText: 'Switch',
-        cancelText: 'Cancel',
+          'Tanggal kedatangan, waktu saat ini, dan jadwal terperinci akan dihapus.',
+        confirmText: 'Gunakan',
+        cancelText: 'Batal',
       }))
     ) {
       return;
@@ -266,7 +266,7 @@
       const duration = differenceInSeconds(arr, dep);
 
       if (duration > MAX_DURATION_SECONDS) {
-        return 'Flight duration exceeds 24 hours';
+        return 'Durasi penerbangan melebihi 24 jam.';
       }
     } catch {
       return null;
@@ -282,7 +282,7 @@
     class="text-xs text-muted-foreground transition hover:text-foreground"
     onclick={() => (distanceRequested = true)}
   >
-    Set distance
+    Atur jarak
   </button>
 {/snippet}
 
@@ -295,6 +295,7 @@
   >
     <div class="order-1 px-6 md:order-none md:px-0">
       <div class="flex flex-col gap-4 py-4 md:py-0">
+        <h3 class="workspace-section-label">Rute dan jadwal</h3>
         <FlightNumber {form} onLookupApplied={handleLookupApplied} />
         <AirportField field="from" {form} />
         <AirportField
@@ -316,7 +317,7 @@
             class="text-xs text-muted-foreground transition hover:text-foreground text-left"
             onclick={() => (showTimetable = false)}
           >
-            Use simple departure/arrival inputs
+            Gunakan kolom keberangkatan/kedatangan sederhana
           </button>
         {:else}
           <DateTimeField
@@ -334,7 +335,7 @@
               class="text-xs text-muted-foreground transition hover:text-foreground text-left"
               onclick={disablePartialDateMode}
             >
-              Use full departure/arrival datetimes
+              Gunakan tanggal dan waktu keberangkatan/kedatangan lengkap
             </button>
           {:else}
             <button
@@ -342,7 +343,7 @@
               class="text-xs text-muted-foreground transition hover:text-foreground text-left"
               onclick={() => (showTimetable = true)}
             >
-              Add detailed timetable (taxi, takeoff, landing times...)
+              Tambahkan jadwal terperinci (taxi, lepas landas, mendarat...)
             </button>
           {/if}
         {/if}
@@ -355,6 +356,7 @@
     </div>
     <div class="order-3 px-6 md:order-none md:px-0">
       <div class="flex flex-col gap-4 py-4 md:py-0">
+        <h3 class="workspace-section-label">Pesawat dan detail penerbangan</h3>
         <FlightInformation {form} />
       </div>
     </div>
@@ -363,9 +365,7 @@
     class="order-2 scrollbar-hide px-6 md:order-none md:max-h-[calc(100dvh-200px)] md:min-h-[min(566px,_calc(100dvh-200px))] md:overflow-auto md:pl-0"
   >
     <div class="relative">
-      <div
-        class="absolute inset-0 rounded-xl border bg-neutral-50 dark:bg-input/30 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      ></div>
+      <div class="absolute inset-0 rounded-xl border bg-muted/70"></div>
       <div class="relative px-4 py-3">
         <PassengerInformation
           bind:this={passengerInformation}

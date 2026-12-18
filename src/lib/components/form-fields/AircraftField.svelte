@@ -133,12 +133,12 @@
 <Form.Field {form} name="aircraft" class="flex flex-col">
   <Form.Control>
     {#snippet children({ props })}
-      <Form.Label>Aircraft</Form.Label>
+      <Form.Label>Pesawat</Form.Label>
       <div class="relative">
         <input
           use:melt={$input}
           class="pr-16 border-input bg-background selection:bg-primary dark:bg-input/30 selection:text-primary-foreground ring-offset-background placeholder:text-muted-foreground shadow-xs flex h-9 w-full min-w-0 rounded-md border px-3 py-1 text-base outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive"
-          placeholder="Select aircraft"
+          placeholder="Pilih pesawat"
         />
         {#if $open && $selected}
           <button
@@ -197,7 +197,7 @@
               {#if loading}
                 Loading aircraft...
               {:else}
-                Start typing to search...
+                Ketik untuk mencari...
               {/if}
             </li>
           {:else if isAdmin}
@@ -217,7 +217,7 @@
               class="relative cursor-pointer scroll-my-2 rounded-md p-2
           bg-popover dark:bg-dark-1 border"
             >
-              No aircraft found
+              Pesawat tidak ditemukan
             </li>
           {/if}
         {/each}

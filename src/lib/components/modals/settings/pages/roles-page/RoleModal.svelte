@@ -124,7 +124,7 @@
 
 <Modal bind:open class="max-w-2xl">
   <ModalBreadcrumbHeader
-    section="Roles"
+    section="Peran"
     title={role?.id ? 'Edit role' : 'Create role'}
     icon={ShieldCheck}
   />

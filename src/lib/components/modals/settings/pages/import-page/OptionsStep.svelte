@@ -92,12 +92,12 @@
     </div>
   </Card>
   <div class="mt-4 flex justify-between">
-    <Button variant="secondary" onclick={() => onback?.()}>Back</Button>
+    <Button variant="secondary" onclick={() => onback?.()}>Kembali</Button>
     <Button onclick={() => onimport?.()} disabled={!canImport || importing}>
       {#if importing}
         <LoaderCircle class="animate-spin mr-1" size={16} />
       {/if}
-      Import
+      Impor
     </Button>
   </div>
 </div>

@@ -3,6 +3,7 @@
   "singleQuote": true,
   "useTabs": false,
   "trailingComma": "all",
+  "endOfLine": "auto",
   "plugins": ["prettier-plugin-svelte"],
   "overrides": [
     {

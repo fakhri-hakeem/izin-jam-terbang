@@ -96,6 +96,21 @@
 			? "list"
 			: "start";
 	}
+
+	function inputPlaceholder(meta: FilterMenuNodeMeta | undefined) {
+		if (meta?.kind !== "column") return "Cari...";
+		const placeholder = meta.inputPlaceholder ?? "Search...";
+		if (locale !== "en") return placeholder;
+		if (placeholder === "Type to filter...") return "Ketik untuk menyaring...";
+		if (placeholder.startsWith("Type number or duration")) {
+			return "Ketik angka atau durasi (mis. 1 jam, 30 mnt)...";
+		}
+		if (placeholder.startsWith("Type a number")) return "Ketik angka...";
+		if (placeholder.startsWith("Search ")) {
+			return `Cari ${placeholder.slice("Search ".length).replace(/\.\.\.$/, "")}...`;
+		}
+		return placeholder;
+	}
 </script>
 
 {#if isDisplayGroupNode(displayNode)}
@@ -191,9 +206,7 @@
 						{:else}
 							<DataSurface content={node.nodes ?? []} deepSearch={{ match: "word-prefix" }}>
 								<DataInput
-									placeholder={meta?.kind === "column"
-										? meta.inputPlaceholder
-										: "Search..."}
+					placeholder={inputPlaceholder(meta)}
 									visibility={meta?.kind === "custom" && meta.search === false
 										? "hidden"
 										: "always"}
@@ -211,7 +224,7 @@
 										{/each}
 									{/snippet}
 								</DataList>
-								<DataEmpty>No matching options.</DataEmpty>
+								<DataEmpty>Tidak ada pilihan yang cocok.</DataEmpty>
 							</DataSurface>
 						{/if}
 					</MenuSubContent>

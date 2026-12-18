@@ -72,13 +72,13 @@
             d="M352 384L224 272L304 192L240.7 103.3C226.8 98.5 212.1 96 197.1 96C123.6 96 64 155.6 64 229.1C64 365.9 217.5 489.3 320 560C422.5 489.3 576 365.9 576 229.1C576 155.6 516.4 96 442.9 96C414.1 96 386.6 105.3 364 121.9L384 192L288 272L352 384z"
           />
         </svg>
-        <h2>We couldn't show the map</h2>
+        <h2>Peta tidak dapat ditampilkan</h2>
       </div>
       <p>
-        We couldn't render the interactive flight map right now. Your browser or
-        device may be missing a required graphics feature (WebGL). You can still
-        browse your {flights.length} flight{flights.length === 1 ? '' : 's'}
-        using the flight list and all other features.
+        Peta interaktif belum dapat dimuat. Browser atau perangkat Anda mungkin
+        tidak mendukung fitur grafis WebGL. Anda tetap dapat melihat
+        {flights.length.toLocaleString('id-ID')} penerbangan melalui riwayat dan memakai
+        fitur lainnya.
       </p>
 
       <ul class="tips">
@@ -89,14 +89,14 @@
             rel="noreferrer noopener"
             class="text-primary hover:underline"
           >
-            Check if WebGL is working in your browser.
+            Periksa dukungan WebGL di browser Anda.
           </a>
         </li>
         <li>
-          Make sure hardware acceleration is enabled in your browser settings.
+          Pastikan akselerasi perangkat keras aktif pada pengaturan browser.
         </li>
-        <li>Update your graphics drivers and restart your browser.</li>
-        <li>Try another browser (Chrome, Edge, Firefox, or Safari).</li>
+        <li>Perbarui driver grafis, lalu mulai ulang browser.</li>
+        <li>Coba browser lain, seperti Chrome, Edge, Firefox, atau Safari.</li>
       </ul>
 
       <div class="actions">
@@ -105,21 +105,21 @@
           target="_blank"
           rel="noreferrer noopener"
         >
-          Test WebGL
+          Uji WebGL
         </Button>
       </div>
 
       <details class="details">
-        <summary>Technical details</summary>
+        <summary>Detail teknis</summary>
         <div class="details-pre">
           <button
             class="copy-button"
             type="button"
             onclick={copyDetails}
             aria-live="polite"
-            title="Copy technical details"
+            title="Salin detail teknis"
           >
-            {#if copied}Copied!{:else}Copy{/if}
+            {#if copied}Tersalin{:else}Salin{/if}
           </button>
           <pre>{details}</pre>
         </div>

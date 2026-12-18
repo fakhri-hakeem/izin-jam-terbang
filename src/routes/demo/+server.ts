@@ -6,7 +6,7 @@ import { resolve } from '$app/paths';
 import { db } from '#lib/db/index.ts';
 import { lucia } from '#lib/server/auth.ts';
 import { ACCOUNTS, isDemoAccount } from '#lib/server/demo/accounts.ts';
-import { isPublicDemo } from '#lib/server/demo/mode.ts';
+import { isPublicDemo, isReadOnlyDemo } from '#lib/server/demo/mode.ts';
 import { createSession } from '#lib/server/utils/auth.ts';
 
 /*
@@ -14,10 +14,12 @@ import { createSession } from '#lib/server/utils/auth.ts';
  * `?as=` names another, and opens the map. Also used by the account switcher.
  */
 export const GET: RequestHandler = async ({ url, cookies, locals }) => {
-  if (!isPublicDemo()) error(404, 'Not found');
+  if (!isPublicDemo()) error(404, 'Halaman tidak ditemukan');
 
   const key = url.searchParams.get('as') ?? 'maya';
-  if (!isDemoAccount(key)) error(404, 'Unknown demo account');
+  if (!isDemoAccount(key) || (isReadOnlyDemo() && key !== 'maya')) {
+    error(404, 'Akun demonstrasi tidak tersedia');
+  }
 
   const user = await db
     .selectFrom('user')
@@ -28,6 +30,9 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
     error(404, `${ACCOUNTS[key].displayName} was deleted in this demo`);
   }
 
+  if (locals.session && isReadOnlyDemo() && locals.user?.id === user.id) {
+    redirect(303, resolve('/'));
+  }
   if (locals.session) await lucia.invalidateSession(locals.session.id);
   await createSession(lucia, user.id, cookies);
   redirect(303, resolve('/'));

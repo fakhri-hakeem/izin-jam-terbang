@@ -124,10 +124,10 @@
 
   const conditionLabel = $derived.by(() => {
     if (!metar) return '';
-    if (metar.cavok && metar.clouds.length === 0) return 'Clear';
+    if (metar.cavok && metar.clouds.length === 0) return 'Hapus';
     const worst = worstCoverage(metar.clouds);
     return {
-      SKC: 'Clear',
+      SKC: 'Hapus',
       FEW: 'Mostly Clear',
       SCT: 'Partly Cloudy',
       BKN: 'Mostly Cloudy',
@@ -174,7 +174,9 @@
   });
 
   const ceilingLabel = $derived(
-    cloudCeiling === null ? 'None' : `${cloudCeiling.toLocaleString()} ft`,
+    cloudCeiling === null
+      ? 'Tidak tersedia'
+      : `${cloudCeiling.toLocaleString('id-ID')} ft`,
   );
 
   const observedAgo = $derived.by(() => {
@@ -236,11 +238,11 @@
 
   type WindLevel = 'Calm' | 'Light' | 'Moderate' | 'Strong' | 'Storm';
   const WIND_META: Record<WindLevel, { label: string; bg: string }> = {
-    Calm: { label: 'Calm', bg: 'bg-sky-500' },
-    Light: { label: 'Light', bg: 'bg-emerald-500' },
-    Moderate: { label: 'Moderate', bg: 'bg-amber-500' },
-    Strong: { label: 'Strong', bg: 'bg-orange-500' },
-    Storm: { label: 'Storm', bg: 'bg-rose-500' },
+    Calm: { label: 'Tenang', bg: 'bg-sky-500' },
+    Light: { label: 'Ringan', bg: 'bg-emerald-500' },
+    Moderate: { label: 'Sedang', bg: 'bg-amber-500' },
+    Strong: { label: 'Kencang', bg: 'bg-orange-500' },
+    Storm: { label: 'Badai', bg: 'bg-rose-500' },
   };
   function levelFor(kt: number): WindLevel {
     if (kt <= 3) return 'Calm';
@@ -258,7 +260,7 @@
   function formatVisibility(meters: number, isCavok: boolean): string {
     const kilometers = isCavok || meters >= 9999 ? 10 : meters / 1000;
     const converted = convertDistance(kilometers, prefs);
-    const formatted = new Intl.NumberFormat(undefined, {
+    const formatted = new Intl.NumberFormat('id-ID', {
       maximumFractionDigits: converted < 10 ? 1 : 0,
     }).format(converted);
     return `${formatted}${isCavok || meters >= 9999 ? '+' : ''} ${distanceUnitLabel(prefs)}`;
@@ -692,7 +694,7 @@
                 <h5 class="text-sm font-semibold">Weather formatting</h5>
                 <p class="text-xs text-muted-foreground">
                   These are global display preferences. Changes apply anywhere
-                  AirTrail shows the same units.
+                  The journal shows the same units.
                 </p>
               </div>
               <div class="grid gap-3">

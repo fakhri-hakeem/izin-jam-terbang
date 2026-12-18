@@ -56,13 +56,13 @@
         value={breakdown.missing}
         onclick={() => onOpen(chartKey, 'No Data')}
       >
-        <span class="text-muted-foreground">Not recorded</span>
+        <span class="text-muted-foreground">Belum dicatat</span>
       </BreakdownRow>
     {/if}
   </div>
   {#if breakdown.entries.length > VISIBLE_ROWS}
     <ShowAllButton onclick={() => onOpen(chartKey)}>
-      All {breakdown.entries.length}
+      Semua {breakdown.entries.length}
       {CHART_NOUNS[chartKey][1]}
     </ShowAllButton>
   {/if}

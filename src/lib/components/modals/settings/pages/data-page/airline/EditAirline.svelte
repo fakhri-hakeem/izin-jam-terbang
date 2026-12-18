@@ -84,8 +84,8 @@
   class="max-w-lg"
 >
   <ModalBreadcrumbHeader
-    section="Airlines"
-    title="Edit airline"
+    section="Maskapai"
+    title="Ubah maskapai"
     icon={SquarePen}
   />
   <ModalBody>
@@ -105,7 +105,7 @@
           onRemove={handleIconRemove}
         />
       </div>
-      <Form.Button>Save</Form.Button>
+      <Form.Button>Simpan</Form.Button>
     </form>
   </ModalBody>
 </Modal>

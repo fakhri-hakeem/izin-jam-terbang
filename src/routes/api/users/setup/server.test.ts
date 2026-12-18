@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { QueryResult } from 'kysely';
 
 const mocks = vi.hoisted(() => ({
   queries: [] as string[],
@@ -15,19 +16,26 @@ vi.mock('#lib/db/index.ts', async () => {
     PostgresQueryCompiler,
   } = await import('kysely');
   const connection = {
-    executeQuery: async ({ sql }: { sql: string }) => {
+    executeQuery: async <R>({
+      sql,
+    }: {
+      sql: string;
+    }): Promise<QueryResult<R>> => {
       mocks.queries.push(sql);
       if (sql.startsWith('select') && sql.includes('from "user"')) {
         // The existing users are legacy accounts: none is the owner and none
         // has the username being set up, so only an unfiltered lookup finds
         // them.
-        if (sql.includes(' where ')) return { rows: [] };
-        return { rows: mocks.users.slice(0, 1) };
+        if (sql.includes(' where ')) return { rows: [], numAffectedRows: 0n };
+        return {
+          rows: mocks.users.slice(0, 1) as R[],
+          numAffectedRows: 0n,
+        };
       }
       if (sql.startsWith('insert into "user"')) {
         return { rows: [], numAffectedRows: 1n };
       }
-      return { rows: [] };
+      return { rows: [], numAffectedRows: 0n };
     },
     streamQuery: () => {
       throw new Error('Not supported');

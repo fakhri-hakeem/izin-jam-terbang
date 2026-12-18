@@ -41,7 +41,7 @@
         (showScopeBanner ? 'max-lg:top-[8.5rem]' : 'max-lg:top-16'),
       alignWithDetails ? 'md:left-[calc(50%+12rem)]' : '',
     )}
-    aria-label="Map status"
+    aria-label="Status peta"
   >
     {#if showPreviousView && onPreviousView}
       <Button
@@ -51,7 +51,7 @@
         onclick={onPreviousView}
       >
         <Undo2 size={14} />
-        Back to previous view
+        Kembali ke tampilan sebelumnya
       </Button>
     {/if}
 
@@ -61,9 +61,9 @@
         size="sm"
         class="pointer-events-auto h-8 border-border/70 bg-background/90 px-2.5 text-xs shadow-xs backdrop-blur-md"
         onclick={onClearAirportFilter}
-        aria-label="Clear airport filter"
+        aria-label="Hapus penyaring bandara"
       >
-        <span>Filtered: {activeAirportFilter.label}</span>
+        <span>Disaring: {activeAirportFilter.label}</span>
         <X size={13} />
       </Button>
     {/if}
@@ -74,9 +74,9 @@
         size="sm"
         class="pointer-events-auto h-8 border-border/70 bg-background/90 px-2.5 text-xs shadow-xs backdrop-blur-md"
         onclick={onClearRouteFilter}
-        aria-label="Clear route filter"
+        aria-label="Hapus penyaring rute"
       >
-        <span>Filtered: {activeRouteFilter.label}</span>
+        <span>Disaring: {activeRouteFilter.label}</span>
         <X size={13} />
       </Button>
     {/if}

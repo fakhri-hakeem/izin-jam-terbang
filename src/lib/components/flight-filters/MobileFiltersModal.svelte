@@ -198,10 +198,25 @@
     const labels = selectedOptions(id).map(
       (option) => option.shortLabel ?? option.label,
     );
-    if (!labels.length) return 'Choose values';
+    if (!labels.length) return 'Pilih nilai';
     if (labels.length <= 2) return labels.join(', ');
     return `${labels.slice(0, 2).join(', ')} +${labels.length - 2}`;
   }
+
+  const OPERATOR_LABELS: Record<string, string> = {
+    is: 'Sama dengan',
+    'is not': 'Bukan',
+    'is any of': 'Salah satu dari',
+    'is none of': 'Tidak satu pun dari',
+    include: 'Sertakan',
+    exclude: 'Kecualikan',
+    'include any of': 'Sertakan salah satu dari',
+    'include all of': 'Sertakan semua dari',
+    'include exactly': 'Sertakan persis',
+    'exclude if any of': 'Kecualikan jika terdapat salah satu',
+    'exclude if all': 'Kecualikan jika terdapat semua',
+    'exclude exactly': 'Kecualikan secara persis',
+  };
 
   function filteredOptions(id: OptionFilterId) {
     const query = search.trim();
@@ -231,10 +246,10 @@
   }
 
   const title = $derived.by(() => {
-    if (screen.kind === 'subjects') return 'Add filter';
+    if (screen.kind === 'subjects') return 'Tambah penyaring';
     if (screen.kind === 'filter') return menuFilter(screen.id).label;
-    if (screen.kind === 'date') return 'Date';
-    return 'Filters';
+    if (screen.kind === 'date') return 'Tanggal';
+    return 'Penyaring';
   });
 </script>
 
@@ -285,14 +300,14 @@
   {/if}
 {/snippet}
 
-<Modal bind:open drawerNoPadding>
+<Modal bind:open drawerNoPadding label="Penyaring penerbangan">
   <ModalHeader class="border-b px-4 py-3">
     <div class="flex min-h-9 items-center gap-2">
       {#if screen.kind !== 'home'}
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label="Back"
+          aria-label="Kembali"
           onclick={() => go({ kind: 'home' })}
         >
           <ChevronRight size={18} class="rotate-180" />
@@ -306,7 +321,7 @@
           class="px-2 text-muted-foreground"
           onclick={() => (filters = createDefaultFilters())}
         >
-          Clear
+          Hapus
         </Button>
       {/if}
     </div>
@@ -327,9 +342,9 @@
               <Plus size={20} />
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block text-sm font-semibold">Add filter</span>
+              <span class="block text-sm font-semibold">Tambah penyaring</span>
               <span class="block text-xs text-muted-foreground">
-                Pick a field, operator, and values
+                Pilih kolom, operator, dan nilai
               </span>
             </span>
             <ChevronRight size={18} class="text-muted-foreground" />
@@ -360,7 +375,11 @@
                           <span
                             class="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
                           >
-                            {optionFilterState(filters, definition.id).operator}
+                            {OPERATOR_LABELS[
+                              optionFilterState(filters, definition.id).operator
+                            ] ??
+                              optionFilterState(filters, definition.id)
+                                .operator}
                           </span>
                         {/if}
                       </span>
@@ -379,7 +398,7 @@
                   <button
                     type="button"
                     class="flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground active:bg-muted"
-                    aria-label={`Remove ${definition.label} filter`}
+                    aria-label={`Hapus penyaring ${definition.label}`}
                     onclick={() =>
                       (filters = clearFilter(filters, definition.id))}
                   >
@@ -392,7 +411,7 @@
             <div
               class="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground"
             >
-              No filters applied.
+              Belum ada penyaring yang diterapkan.
             </div>
           {/if}
         </div>
@@ -406,7 +425,7 @@
               <input
                 bind:value={search}
                 class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
-                placeholder="Search filters"
+                placeholder="Cari penyaring"
               />
             </label>
           </div>
@@ -437,7 +456,9 @@
                       {#if matched}
                         {matched.join(', ')}
                       {:else}
-                        {active ? valueSummary(definition.id) : 'Not applied'}
+                        {active
+                          ? valueSummary(definition.id)
+                          : 'Belum diterapkan'}
                       {/if}
                     </span>
                   </span>
@@ -450,7 +471,7 @@
               {/each}
             {:else}
               <div class="p-6 text-center text-sm text-muted-foreground">
-                No matching filters.
+                Tidak ada penyaring yang cocok.
               </div>
             {/each}
           </div>
@@ -486,7 +507,7 @@
               <input
                 bind:value={search}
                 class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
-                placeholder={`Search ${menuFilter(id).label.toLowerCase()}`}
+                placeholder={`Cari ${menuFilter(id).label.toLowerCase()}`}
               />
             </label>
           </div>
@@ -535,7 +556,7 @@
               </button>
             {:else}
               <div class="p-6 text-center text-sm text-muted-foreground">
-                No matching options.
+                Tidak ada pilihan yang cocok.
               </div>
             {/each}
           </div>
@@ -559,7 +580,7 @@
         onclick={() =>
           screen.kind === 'home' ? (open = false) : go({ kind: 'home' })}
       >
-        Done
+        Selesai
         {#if selectedCount}
           <span
             class="ml-1 rounded bg-primary-foreground/15 px-1.5 py-0.5 text-xs"

@@ -7,7 +7,11 @@ import { trpcServer } from '#lib/server/server.ts';
 import { appConfig } from '#lib/server/utils/config.ts';
 import { hasPermission } from '#lib/server/authorization/authorize.ts';
 import { ACCOUNTS, SWITCHABLE_ACCOUNTS } from '#lib/server/demo/accounts.ts';
-import { demoSessionEndsAt, isPublicDemo } from '#lib/server/demo/mode.ts';
+import {
+  demoSessionEndsAt,
+  isPublicDemo,
+  isReadOnlyDemo,
+} from '#lib/server/demo/mode.ts';
 import { toClientAuthorization } from '#lib/server/authorization/context.ts';
 import { listDirectoryUsers } from '#lib/server/authorization/users.ts';
 import { toPageUser } from '#lib/server/utils/user.ts';
@@ -51,7 +55,11 @@ export const load = async (event: Parameters<LayoutServerLoad>[0]) => {
     demo: isPublicDemo()
       ? {
           endsAt: demoSessionEndsAt()?.toISOString() ?? null,
-          accounts: SWITCHABLE_ACCOUNTS.map((key) => ({
+          readOnly: isReadOnlyDemo(),
+          accounts: (isReadOnlyDemo()
+            ? (['maya'] as const)
+            : SWITCHABLE_ACCOUNTS
+          ).map((key) => ({
             key,
             ...ACCOUNTS[key],
           })),

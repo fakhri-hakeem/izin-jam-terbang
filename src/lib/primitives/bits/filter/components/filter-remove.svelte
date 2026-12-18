@@ -46,7 +46,7 @@
 		{#if children}
 			{@render children()}
 		{:else}
-			Remove
+			Hapus
 		{/if}
 	</button>
 {/if}

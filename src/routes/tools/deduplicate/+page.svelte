@@ -66,7 +66,7 @@
         id: 'departure',
         accessorFn: (row) =>
           row.departure?.getTime() ?? row.date?.getTime() ?? 0,
-        header: 'Departure',
+        header: 'Keberangkatan',
         cell: ({ row }) => {
           const f = row.original;
           if (f.departure) {
@@ -85,7 +85,7 @@
       {
         id: 'arrival',
         accessorFn: (row) => row.arrival?.getTime() ?? 0,
-        header: 'Arrival',
+        header: 'Kedatangan',
         cell: ({ row }) => {
           const f = row.original;
           if (!f.arrival) return '';

@@ -47,7 +47,7 @@
   onDiscard={() => form.reset()}
 >
   <ModalBreadcrumbHeader
-    section="Security"
+    section="Keamanan"
     title="Set password"
     icon={KeyRound}
   />
@@ -62,7 +62,7 @@
         <Form.Field {form} name="newPassword">
           <Form.Control>
             {#snippet children({ props })}
-              <Form.Label>New Password</Form.Label>
+              <Form.Label>Kata sandi baru</Form.Label>
               <PasswordInput bind:value={$formData.newPassword} {...props} />
             {/snippet}
           </Form.Control>
@@ -71,7 +71,7 @@
         <Form.Field {form} name="confirmPassword">
           <Form.Control>
             {#snippet children({ props })}
-              <Form.Label>Confirm Password</Form.Label>
+              <Form.Label>Konfirmasi kata sandi</Form.Label>
               <PasswordInput
                 bind:value={$formData.confirmPassword}
                 {...props}
@@ -81,7 +81,7 @@
           <Form.FieldErrors />
         </Form.Field>
       </div>
-      <Form.Button class="mt-1">Save</Form.Button>
+      <Form.Button class="mt-1">Simpan</Form.Button>
     </form>
   </ModalBody>
 </Modal>

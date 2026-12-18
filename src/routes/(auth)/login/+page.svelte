@@ -12,7 +12,7 @@
   import * as Alert from '#lib/components/ui/alert/index.ts';
   import { Button } from '#lib/components/ui/button/index.ts';
   import * as Form from '#lib/components/ui/form/index.ts';
-  import { Globe } from '#lib/components/ui/globe/index.ts';
+  import AuthWorkspace from '#lib/components/AuthWorkspace.svelte';
   import { Input, PasswordInput } from '#lib/components/ui/input/index.ts';
   import { AcrobaticLoader } from '#lib/components/ui/loader/index.ts';
   import { api } from '#lib/trpc/index.ts';
@@ -29,6 +29,11 @@
   let oauthLinkRequired = $state(false);
 
   onMount(async () => {
+    if (page.data.demo?.readOnly) {
+      oauthLoading = false;
+      return;
+    }
+
     if (!isSetup) {
       await goto('/setup');
       return;
@@ -143,96 +148,101 @@
 </script>
 
 {#if !showLoader}
-  <div class="h-full grid lg:grid-cols-2">
-    <div class="flex items-center justify-center">
-      <div class="mx-auto grid w-[350px] gap-6">
-        <div class="grid gap-2 text-center">
-          <h1 class="text-3xl font-bold">
-            {page.data.demo ? 'Welcome to AirTrail' : 'Login'}
-          </h1>
-          <p class="text-muted-foreground text-balance">
-            {#if page.data.demo}
-              This is a demo of AirTrail, filled with a frequent flyer's
-              history. Jump straight in, no account needed.
-            {:else if !appConfig?.oauth.enabled}
-              Welcome back! Enter your username and password to login
-            {:else}
-              Welcome back! Login below
-            {/if}
-          </p>
-        </div>
+  <AuthWorkspace>
+    <div class="grid gap-2">
+      <h1>{page.data.demo ? 'Demonstrasi penerbangan' : 'Masuk'}</h1>
+      <p class="text-muted-foreground text-balance">
         {#if page.data.demo}
-          <Button href="/demo" data-sveltekit-reload size="lg">
-            Explore the demo
-          </Button>
-          <p class="-mt-2 text-center text-sm text-muted-foreground">
-            Or log in below. Every demo account's password is
-            <code>airtrail-demo</code>.
-          </p>
+          Jelajahi peta dan data penerbangan contoh tanpa membuat akun.
+        {:else if !appConfig?.oauth.enabled}
+          Masuk untuk membuka jurnal penerbangan Anda.
+        {:else}
+          Pilih metode masuk untuk membuka jurnal penerbangan Anda.
         {/if}
-        {#if oauthLinkRequired || !(appConfig?.oauth.enabled && appConfig.oauth.hidePasswordForm)}
-          {#if oauthLinkRequired}
-            <Alert.Root variant="info">
-              <Alert.Description>
-                Log in with your AirTrail password to link this OAuth account.
-              </Alert.Description>
-            </Alert.Root>
+      </p>
+    </div>
+    {#if page.data.demo}
+      <Button href="/demo" data-sveltekit-reload size="lg">
+        Jelajahi demonstrasi
+      </Button>
+      {#if page.data.demo.readOnly}
+        <p class="-mt-2 text-center text-sm text-muted-foreground">
+          Data sintetis untuk eksplorasi. Semua fitur pengelolaan dinonaktifkan.
+        </p>
+      {:else}
+        <p class="-mt-2 text-center text-sm text-muted-foreground">
+          Atau masuk di bawah. Kata sandi akun demonstrasi adalah
+          <code>airtrail-demo</code>.
+        </p>
+      {/if}
+    {/if}
+    {#if !page.data.demo?.readOnly && (oauthLinkRequired || !(appConfig?.oauth.enabled && appConfig.oauth.hidePasswordForm))}
+      {#if oauthLinkRequired}
+        <Alert.Root variant="info">
+          <Alert.Description>
+            Masuk dengan kata sandi jurnal untuk menautkan akun OAuth ini.
+          </Alert.Description>
+        </Alert.Root>
+      {/if}
+      <form
+        use:enhance
+        action="/api/users/login"
+        method="POST"
+        class="grid gap-4"
+      >
+        <input
+          type="hidden"
+          name="oauthLinkToken"
+          value={$formData.oauthLinkToken ?? ''}
+        />
+        <Form.Field {form} name="username">
+          <Form.Control>
+            {#snippet children({ props })}
+              <Form.Label>Nama pengguna</Form.Label>
+              <Input
+                {...props}
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck={false}
+                bind:value={$formData.username}
+              />
+            {/snippet}
+          </Form.Control>
+          <Form.FieldErrors />
+        </Form.Field>
+        <Form.Field {form} name="password">
+          <Form.Control>
+            {#snippet children({ props })}
+              <Form.Label>Kata sandi</Form.Label>
+              <PasswordInput
+                {...props}
+                autocomplete="current-password"
+                bind:value={$formData.password}
+              />
+            {/snippet}
+          </Form.Control>
+          <Form.FieldErrors />
+        </Form.Field>
+        <Form.Button
+          variant={page.data.demo ? 'outline' : 'default'}
+          disabled={$submitting || oauthLoading}
+        >
+          {#if $submitting}
+            <LoaderCircle class="animate-spin mr-1" size="18" />
           {/if}
-          <form
-            use:enhance
-            action="/api/users/login"
-            method="POST"
-            class="grid gap-4"
-          >
-            <input
-              type="hidden"
-              name="oauthLinkToken"
-              value={$formData.oauthLinkToken ?? ''}
-            />
-            <Form.Field {form} name="username">
-              <Form.Control>
-                {#snippet children({ props })}
-                  <Form.Label>Username</Form.Label>
-                  <Input {...props} bind:value={$formData.username} />
-                {/snippet}
-              </Form.Control>
-              <Form.FieldErrors />
-            </Form.Field>
-            <Form.Field {form} name="password">
-              <Form.Control>
-                {#snippet children({ props })}
-                  <Form.Label>Password</Form.Label>
-                  <PasswordInput {...props} bind:value={$formData.password} />
-                {/snippet}
-              </Form.Control>
-              <Form.FieldErrors />
-            </Form.Field>
-            <Form.Button disabled={$submitting || oauthLoading}>
-              {#if $submitting}
-                <LoaderCircle class="animate-spin mr-1" size="18" />
-              {/if}
-              Log in
-            </Form.Button>
-          </form>
+          Masuk
+        </Form.Button>
+      </form>
+    {/if}
+    {#if !page.data.demo?.readOnly && appConfig?.oauth.enabled && !oauthLinkRequired}
+      <Button onclick={oauthLogin} disabled={oauthLoading} variant="outline">
+        {#if oauthLoading}
+          <LoaderCircle class="animate-spin mr-1" size={16} />
         {/if}
-        {#if appConfig?.oauth.enabled && !oauthLinkRequired}
-          <Button
-            onclick={oauthLogin}
-            disabled={oauthLoading}
-            variant="outline"
-          >
-            {#if oauthLoading}
-              <LoaderCircle class="animate-spin mr-1" size={16} />
-            {/if}
-            {appConfig.oauth.buttonText}
-          </Button>
-        {/if}
-      </div>
-    </div>
-    <div class="items-center justify-center relative hidden lg:flex">
-      <Globe />
-    </div>
-  </div>
+        {appConfig.oauth.buttonText}
+      </Button>
+    {/if}
+  </AuthWorkspace>
 {:else}
   <div class="h-full flex items-center justify-center">
     <AcrobaticLoader />

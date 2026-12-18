@@ -40,23 +40,23 @@ export type OperatorChoice<TOperator extends string> = {
 };
 
 const optionOperators: ReadonlyArray<OperatorChoice<OptionFilterOperator>> = [
-  { value: 'is', label: 'Is' },
-  { value: 'is not', label: 'Is not' },
-  { value: 'is any of', label: 'Is any of' },
-  { value: 'is none of', label: 'Is none of' },
+  { value: 'is', label: 'Sama dengan' },
+  { value: 'is not', label: 'Bukan' },
+  { value: 'is any of', label: 'Salah satu dari' },
+  { value: 'is none of', label: 'Tidak satu pun dari' },
 ];
 
 const multiOptionOperators: ReadonlyArray<
   OperatorChoice<MultiOptionFilterOperator>
 > = [
-  { value: 'include', label: 'Include' },
-  { value: 'exclude', label: 'Exclude' },
-  { value: 'include any of', label: 'Include any of' },
-  { value: 'include all of', label: 'Include all of' },
-  { value: 'include exactly', label: 'Include exactly' },
-  { value: 'exclude if any of', label: 'Exclude if any of' },
-  { value: 'exclude if all', label: 'Exclude if all' },
-  { value: 'exclude exactly', label: 'Exclude exactly' },
+  { value: 'include', label: 'Sertakan' },
+  { value: 'exclude', label: 'Kecualikan' },
+  { value: 'include any of', label: 'Sertakan salah satu dari' },
+  { value: 'include all of', label: 'Sertakan semua dari' },
+  { value: 'include exactly', label: 'Sertakan persis' },
+  { value: 'exclude if any of', label: 'Kecualikan jika ada' },
+  { value: 'exclude if all', label: 'Kecualikan jika semua' },
+  { value: 'exclude exactly', label: 'Kecualikan persis' },
 ];
 
 const SINGULAR_OPERATORS = new Set<string>([
@@ -256,11 +256,11 @@ export type DatePresetId =
   | 'last-year';
 
 export const datePresets: ReadonlyArray<{ id: DatePresetId; label: string }> = [
-  { id: 'past-30-days', label: 'Past 30 days' },
-  { id: 'past-90-days', label: 'Past 90 days' },
-  { id: 'past-12-months', label: 'Past 12 months' },
-  { id: 'this-year', label: 'This year' },
-  { id: 'last-year', label: 'Last year' },
+  { id: 'past-30-days', label: '30 hari terakhir' },
+  { id: 'past-90-days', label: '90 hari terakhir' },
+  { id: 'past-12-months', label: '12 bulan terakhir' },
+  { id: 'this-year', label: 'Tahun ini' },
+  { id: 'last-year', label: 'Tahun lalu' },
 ];
 
 export function todayCalendarDate(): CalendarDate {

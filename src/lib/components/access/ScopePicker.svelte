@@ -169,8 +169,8 @@
       <Input
         type="search"
         bind:value={search}
-        placeholder="Search permissions..."
-        aria-label="Search permissions"
+        placeholder="Cari izin..."
+        aria-label="Cari izin"
         class="pl-8"
       />
     </div>
@@ -181,7 +181,7 @@
         class="h-7 shrink-0 px-2 text-muted-foreground"
         onclick={() => (search = '')}
       >
-        Clear
+        Hapus
       </Button>
     {/if}
     <span class="shrink-0 text-xs tabular-nums text-muted-foreground">

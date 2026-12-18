@@ -130,56 +130,53 @@
     const text = `${dateLabel}, ${timeLabel} ${badge}`;
     try {
       await navigator.clipboard.writeText(text);
-      toast.success(`Copied ${badge} time`);
+      toast.success(`Waktu ${badge} berhasil disalin`);
     } catch {
-      toast.error('Failed to copy');
+      toast.error('Gagal menyalin waktu');
     }
   };
 
   const formatRelative = (target: number, current: number): string => {
     const diffMs = current - target;
     const past = diffMs >= 0;
-    const suffix = past ? 'ago' : 'from now';
     const abs = Math.round(Math.abs(diffMs) / 1000);
-    const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    const suffix = past ? 'yang lalu' : 'lagi';
+    const amount = (n: number) => n.toLocaleString('id-ID');
+    const join = (
+      first: number,
+      firstUnit: string,
+      second: number,
+      secondUnit: string,
+    ) =>
+      `${amount(first)} ${firstUnit}${second > 0 ? ` ${amount(second)} ${secondUnit}` : ''} ${suffix}`;
 
-    if (abs < 60) return `${plural(abs, 'second')} ${suffix}`;
+    if (abs < 60) return `${amount(abs)} detik ${suffix}`;
     if (abs < 3600) {
       const m = Math.floor(abs / 60);
       const s = abs % 60;
-      return s > 0
-        ? `${plural(m, 'minute')}, ${plural(s, 'second')} ${suffix}`
-        : `${plural(m, 'minute')} ${suffix}`;
+      return join(m, 'menit', s, 'detik');
     }
     if (abs < 86400) {
       const h = Math.floor(abs / 3600);
       const m = Math.floor((abs % 3600) / 60);
-      return m > 0
-        ? `${plural(h, 'hour')}, ${plural(m, 'minute')} ${suffix}`
-        : `${plural(h, 'hour')} ${suffix}`;
+      return join(h, 'jam', m, 'menit');
     }
     if (abs < 86400 * 30) {
       const d = Math.floor(abs / 86400);
       const h = Math.floor((abs % 86400) / 3600);
-      return h > 0
-        ? `${plural(d, 'day')}, ${plural(h, 'hour')} ${suffix}`
-        : `${plural(d, 'day')} ${suffix}`;
+      return join(d, 'hari', h, 'jam');
     }
     if (abs < 86400 * 365) {
       const months = Math.floor(abs / (86400 * 30));
       const days = Math.floor((abs % (86400 * 30)) / 86400);
-      return days > 0
-        ? `${plural(months, 'month')}, ${plural(days, 'day')} ${suffix}`
-        : `${plural(months, 'month')} ${suffix}`;
+      return join(months, 'bulan', days, 'hari');
     }
     const years = Math.floor(abs / (86400 * 365));
     const months = Math.min(
       11,
       Math.floor((abs % (86400 * 365)) / (86400 * 30)),
     );
-    return months > 0
-      ? `${plural(years, 'year')}, ${plural(months, 'month')} ${suffix}`
-      : `${plural(years, 'year')} ${suffix}`;
+    return join(years, 'tahun', months, 'bulan');
   };
 </script>
 
@@ -304,7 +301,7 @@
                         >
                           {#if row.scheduledLabel}
                             <s class="text-muted-foreground">
-                              <span class="sr-only">Scheduled</span>
+                              <span class="sr-only">Terjadwal</span>
                               {row.scheduledLabel}
                             </s>
                           {/if}

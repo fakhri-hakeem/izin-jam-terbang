@@ -32,6 +32,7 @@ type ShareInput = z.infer<typeof shareInputSchema>;
 
 const shareValues = ({ expiresAt, ...input }: ShareInput) => ({
   ...input,
+  slug: input.slug ?? undefined,
   expiresAt: expiresAt ? new Date(expiresAt) : null,
 });
 

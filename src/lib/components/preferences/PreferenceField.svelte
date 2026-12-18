@@ -33,8 +33,8 @@
     windSpeedUnit: 'Wind speed',
     temperatureUnit: 'Temperature',
     pressureUnit: 'Pressure',
-    timeFormat: 'Time format',
-    dateFormat: 'Date format',
+    timeFormat: 'Format waktu',
+    dateFormat: 'Format tanggal',
     weekStartsOn: 'Week starts on',
     flightTimeDisplay: 'Flight times',
   };

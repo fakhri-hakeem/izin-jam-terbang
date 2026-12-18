@@ -592,23 +592,23 @@ export const FLIGHT_CHARTS: Record<
     ) => Record<string, number>;
   }
 > = {
-  'seat-class': { title: 'Seat class', aggregate: seatClassDistribution },
-  seat: { title: 'Seat position', aggregate: seatDistribution },
-  'seat-numbers': { title: 'Seats', aggregate: seatNumberDistribution },
-  reason: { title: 'Reason', aggregate: reasonDistribution },
-  continents: { title: 'Destinations', aggregate: continentDistribution },
-  airlines: { title: 'Airlines', aggregate: airlineDistribution },
+  'seat-class': { title: 'Kelas kabin', aggregate: seatClassDistribution },
+  seat: { title: 'Posisi kursi', aggregate: seatDistribution },
+  'seat-numbers': { title: 'Nomor kursi', aggregate: seatNumberDistribution },
+  reason: { title: 'Tujuan perjalanan', aggregate: reasonDistribution },
+  continents: { title: 'Destinasi', aggregate: continentDistribution },
+  airlines: { title: 'Maskapai', aggregate: airlineDistribution },
   'aircraft-models': {
-    title: 'Aircraft types',
+    title: 'Tipe pesawat',
     aggregate: aircraftModelDistribution,
   },
   'aircraft-regs': {
-    title: 'Specific aircraft',
+    title: 'Registrasi pesawat',
     aggregate: aircraftRegDistribution,
   },
-  airports: { title: 'Airports', aggregate: airportDistribution },
-  countries: { title: 'Countries', aggregate: countryDistribution },
-  routes: { title: 'Routes', aggregate: routeDistribution },
+  airports: { title: 'Bandara', aggregate: airportDistribution },
+  countries: { title: 'Negara', aggregate: countryDistribution },
+  routes: { title: 'Rute', aggregate: routeDistribution },
 };
 
 export const COUNTRY_CHARTS: Record<
@@ -621,7 +621,7 @@ export const COUNTRY_CHARTS: Record<
   }
 > = {
   'visited-country-status': {
-    title: 'Visited country status',
+    title: 'Status negara yang dikunjungi',
     aggregate: visitedCountryStatusDistribution,
   },
 };
@@ -636,7 +636,7 @@ export const COUNTRY_BAR_CHARTS: Record<
   }
 > = {
   'countries-by-continent': {
-    title: 'Countries by continent',
+    title: 'Negara per benua',
     aggregate: countriesByContinentDistribution,
   },
 };

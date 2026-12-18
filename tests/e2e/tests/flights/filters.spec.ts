@@ -45,9 +45,11 @@ const seedFlights = async (page: Page) => {
 
 // Mobile rows space the flight number: "AF 300".
 const flightRow = (page: Page, flightNumber: string) =>
-  page.getByText(
-    new RegExp(`^${flightNumber.slice(0, 2)}\\s?${flightNumber.slice(2)}$`),
-  );
+  page
+    .getByRole('dialog', { name: 'Riwayat penerbangan', exact: true })
+    .getByText(
+      new RegExp(`^${flightNumber.slice(0, 2)}\\s?${flightNumber.slice(2)}$`),
+    );
 
 const expectFlights = async (page: Page, visible: string[]) => {
   for (const flightNumber of ['BA100', 'AF200', 'AF300']) {
@@ -65,15 +67,15 @@ test.describe('Flight filters', () => {
     page,
   }) => {
     await seedFlights(page);
-    await page.getByRole('button', { name: 'Filter', exact: true }).click();
+    await page.getByRole('button', { name: 'Penyaring', exact: true }).click();
     const menu = page.locator('[data-filter-menu-content]');
     await expect(
       menu.locator('[data-filter-menu-group-heading]').first(),
-    ).toHaveText('Location');
+    ).toHaveText('Lokasi');
 
     await menu.getByRole('combobox').fill('france');
     await menu
-      .getByRole('menuitemcheckbox', { name: 'Arrival country / France' })
+      .getByRole('menuitemcheckbox', { name: 'Negara tujuan / France' })
       .click();
 
     await expectFlights(page, ['AF200']);
@@ -81,12 +83,12 @@ test.describe('Flight filters', () => {
 
   test('offers and filters by a custom flight reason', async ({ page }) => {
     await seedFlights(page);
-    await page.getByRole('button', { name: 'Filter', exact: true }).click();
+    await page.getByRole('button', { name: 'Penyaring', exact: true }).click();
     const menu = page.locator('[data-filter-menu-content]');
     await menu.getByRole('combobox').fill('visiting');
     await menu
       .getByRole('menuitemcheckbox', {
-        name: 'Flight reason / Visiting family',
+        name: 'Tujuan perjalanan / Visiting family',
       })
       .click();
 
@@ -127,7 +129,7 @@ test.describe('Flight filters', () => {
     await page.reload();
     await expect(flightRow(page, 'AF300')).toBeVisible();
 
-    await page.getByRole('button', { name: 'Filter', exact: true }).click();
+    await page.getByRole('button', { name: 'Penyaring', exact: true }).click();
     const menu = page.locator('[data-filter-menu-content]');
     await menu.getByRole('combobox').fill('cancelled');
     await menu
@@ -140,7 +142,7 @@ test.describe('Flight filters', () => {
       .locator(`[data-column-id="custom.flight.select.${key}"] [data-operator]`)
       .click();
     await page
-      .getByText(/^is not$/i)
+      .getByText(/^bukan$/i)
       .last()
       .click();
     await expectFlights(page, ['BA100', 'AF300']);
@@ -148,10 +150,12 @@ test.describe('Flight filters', () => {
 
   test('filters to a quick date range', async ({ page }) => {
     await seedFlights(page);
-    await page.getByRole('button', { name: 'Filter', exact: true }).click();
+    await page.getByRole('button', { name: 'Penyaring', exact: true }).click();
     const menu = page.locator('[data-filter-menu-content]');
-    await menu.getByRole('option', { name: 'Quick date' }).hover();
-    await page.getByRole('menuitemcheckbox', { name: 'Past 30 days' }).click();
+    await menu.getByRole('option', { name: 'Tanggal cepat' }).hover();
+    await page
+      .getByRole('menuitemcheckbox', { name: '30 hari terakhir' })
+      .click();
 
     await expectFlights(page, ['AF200']);
   });
@@ -161,13 +165,13 @@ test.describe('Flight filters', () => {
 
     test('opens any filter submenu with a tap', async ({ page }) => {
       await seedFlights(page);
-      await page.getByRole('button', { name: 'Filter', exact: true }).tap();
+      await page.getByRole('button', { name: 'Penyaring', exact: true }).tap();
       const menu = page.locator('[data-filter-menu-content]');
-      await menu.getByRole('option', { name: 'Route' }).tap();
-      await expect(page.getByPlaceholder('Search route...')).toBeVisible();
+      await menu.getByRole('option', { name: 'Rute' }).tap();
+      await expect(page.getByPlaceholder('Cari rute...')).toBeVisible();
 
-      await menu.getByRole('option', { name: 'Departure country' }).tap();
-      await expect(page.getByPlaceholder('Search route...')).toHaveCount(0);
+      await menu.getByRole('option', { name: 'Negara asal' }).tap();
+      await expect(page.getByPlaceholder('Cari negara asal...')).toBeVisible();
       await page.getByRole('menuitemcheckbox', { name: /^France/ }).tap();
 
       await expectFlights(page, ['AF300']);
@@ -181,12 +185,12 @@ test.describe('Flight filters', () => {
       page,
     }) => {
       await seedFlights(page);
-      await page.getByRole('button', { name: 'Filters' }).click();
-      await expect(page.getByText('Location', { exact: true })).toBeVisible();
-      await page.getByRole('button', { name: /^Departure country/ }).click();
+      await page.getByRole('button', { name: 'Penyaring' }).click();
+      await expect(page.getByText('Lokasi', { exact: true })).toBeVisible();
+      await page.getByRole('button', { name: /^Negara asal/ }).click();
       await page.getByRole('button', { name: /^France/ }).click();
-      await page.getByRole('button', { name: /^Done/ }).click();
-      await page.getByRole('button', { name: /^Done/ }).click();
+      await page.getByRole('button', { name: /^Selesai/ }).click();
+      await page.getByRole('button', { name: /^Selesai/ }).click();
 
       await expectFlights(page, ['AF300']);
     });

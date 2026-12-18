@@ -15,7 +15,7 @@
     toBreakdown,
     type FlightChartKey,
   } from '#lib/stats/aggregations.ts';
-  import { pluralize, type FlightData } from '#lib/utils/index.ts';
+  import type { FlightData } from '#lib/utils/index.ts';
   import {
     formatDistance,
     getPreferences,
@@ -51,9 +51,9 @@
   const subtitle = $derived.by(() => {
     const count = breakdown.entries.length;
     const [one, many] = CHART_NOUNS[chartKey];
-    const summary = `${count} ${count === 1 ? one : many} across ${flights.length} ${pluralize(flights.length, 'flight')}.`;
+    const summary = `${count} ${count === 1 ? one : many} dari ${flights.length} penerbangan.`;
     return chartKey === 'routes'
-      ? `${summary} Return legs count as one route.`
+      ? `${summary} Rute pulang dihitung sebagai satu rute.`
       : summary;
   });
 
@@ -114,7 +114,7 @@
     {#if breakdown.entries.length > SEARCH_THRESHOLD}
       <Input
         bind:value={query}
-        placeholder="Search {CHART_NOUNS[chartKey][1]}"
+        placeholder="Cari {CHART_NOUNS[chartKey][1]}"
         class="h-9 min-w-0 flex-1"
       />
     {/if}
@@ -125,8 +125,8 @@
       }}
     >
       <Tabs.List class="h-9">
-        <Tabs.Trigger value="flights">Flights</Tabs.Trigger>
-        <Tabs.Trigger value="distance">Distance</Tabs.Trigger>
+        <Tabs.Trigger value="flights">Penerbangan</Tabs.Trigger>
+        <Tabs.Trigger value="distance">Jarak</Tabs.Trigger>
       </Tabs.List>
     </Tabs.Root>
   </div>
@@ -149,7 +149,7 @@
         />
       {/if}
     {:else}
-      <p class="py-3 text-sm text-muted-foreground">No matches</p>
+      <p class="py-3 text-sm text-muted-foreground">Tidak ada yang cocok</p>
     {/each}
     {#if breakdown.missing > 0 && !query.trim()}
       <BreakdownRow
@@ -158,7 +158,7 @@
         onclick={() =>
           (expandedKey = expandedKey === 'No Data' ? null : 'No Data')}
       >
-        <span class="text-muted-foreground">Not recorded</span>
+        <span class="text-muted-foreground">Belum dicatat</span>
       </BreakdownRow>
       {#if expandedKey === 'No Data'}
         <DrillDownFlights

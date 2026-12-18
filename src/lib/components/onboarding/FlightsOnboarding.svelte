@@ -47,6 +47,7 @@
 </script>
 
 <Modal
+  label="Mulai jurnal penerbangan Anda"
   bind:open
   dismissal="dialog"
   class="max-w-2xl"
@@ -60,13 +61,14 @@
       <p
         class="text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase"
       >
-        First flight
+        Penerbangan pertama
       </p>
       <h2 class="text-2xl font-bold tracking-tight">
-        Bring your flights into AirTrail
+        Mulai jurnal penerbangan Anda
       </h2>
       <p class="text-muted-foreground text-sm">
-        Import your history or add a single flight to begin your personal map.
+        Impor riwayat atau tambahkan satu penerbangan untuk mulai mengisi peta
+        Anda.
       </p>
     </div>
     <div class="grid gap-4 md:grid-cols-2">
@@ -78,14 +80,14 @@
             <Upload size={18} />
           </div>
           <div>
-            <p class="font-semibold">Import flights</p>
+            <p class="font-semibold">Impor penerbangan</p>
             <p class="text-xs text-muted-foreground">
               {importSources}.
             </p>
           </div>
         </div>
         <Button onclick={startImport} class="w-full mt-auto">
-          Start import
+          Mulai impor
         </Button>
       </Card>
       <Card class="p-4 flex flex-col gap-4">
@@ -96,9 +98,9 @@
             <PlaneTakeoff size={18} />
           </div>
           <div>
-            <p class="font-semibold">Add your first flight</p>
+            <p class="font-semibold">Tambahkan penerbangan pertama</p>
             <p class="text-xs text-muted-foreground">
-              Quick manual entry for one flight.
+              Tambahkan satu penerbangan secara manual.
             </p>
           </div>
         </div>
@@ -107,15 +109,17 @@
           onclick={addFirstFlight}
           class="w-full mt-auto"
         >
-          Add flight
+          Tambah penerbangan
         </Button>
       </Card>
     </div>
     <div
       class="flex items-center justify-between text-xs text-muted-foreground"
     >
-      <span>Tip: you can always import later in Settings > Import.</span>
-      <Button variant="ghost" size="sm" onclick={skip}>Not now</Button>
+      <span>
+        Anda dapat mengimpor riwayat nanti melalui Pengaturan > Impor.
+      </span>
+      <Button variant="ghost" size="sm" onclick={skip}>Nanti saja</Button>
     </div>
   </div>
 </Modal>

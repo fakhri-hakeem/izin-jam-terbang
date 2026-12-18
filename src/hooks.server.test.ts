@@ -2,22 +2,30 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import type { RequestEvent } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
 
+const isReadOnlyDemo = vi.hoisted(() => vi.fn(() => false));
+
 // The real `sequence` needs SvelteKit's request store, which only exists
 // inside the server runtime.
 vi.mock('@sveltejs/kit/hooks', () => ({
   sequence:
     (...handlers: Handle[]): Handle =>
-    ({ event, resolve }) =>
-      handlers.reduceRight<(e: RequestEvent) => ReturnType<Handle>>(
-        (next, handler) => (e) => handler({ event: e, resolve: next }),
-        resolve,
-      )(event),
+    async ({ event, resolve }) => {
+      const next = handlers.reduceRight(
+        (downstream, handler) => async (current: RequestEvent) =>
+          await handler({ event: current, resolve: downstream }),
+        async (current: RequestEvent) => await resolve(current),
+      );
+      return next(event);
+    },
 }));
 
 vi.mock('#lib/server/auth.ts', () => ({ lucia: { sessionCookieName: 's' } }));
 vi.mock('#lib/server/authorization/context.ts', () => ({}));
 vi.mock('#lib/server/authorization/oauth-role-mapping-env.ts', () => ({}));
-vi.mock('#lib/server/demo/mode.ts', () => ({ isPublicDemo: () => false }));
+vi.mock('#lib/server/demo/mode.ts', () => ({
+  isPublicDemo: () => false,
+  isReadOnlyDemo,
+}));
 vi.mock('#lib/server/demo/seed.ts', () => ({}));
 vi.mock('#lib/server/utils/airline.ts', () => ({}));
 vi.mock('#lib/server/utils/auth.ts', () => ({}));
@@ -29,16 +37,58 @@ vi.mock('#lib/utils/data/airports/source.ts', () => ({}));
 
 const { handle, isSessionlessRequest } = await import('./hooks.server');
 
-const run = async (response: Response, pathname = '/oauth/consent') => {
+const run = async (
+  response: Response,
+  pathname = '/oauth/consent',
+  method = 'GET',
+  routeId: string | null = null,
+) => {
   const url = new URL(`http://localhost${pathname}`);
   const event = {
     url,
-    request: new Request(url),
+    request: new Request(url, { method }),
+    route: { id: routeId },
     cookies: { get: () => undefined },
     locals: {},
   } as unknown as RequestEvent;
   return handle({ event, resolve: async () => response });
 };
+
+describe('read-only public demo', () => {
+  it('rejects mutation requests before they reach a route', async () => {
+    isReadOnlyDemo.mockReturnValueOnce(true);
+    const resolve = vi.fn(async () => new Response('mutated'));
+    const url = new URL('http://localhost/api/trpc/flight.create');
+    const event = {
+      url,
+      request: new Request(url, { method: 'POST' }),
+      route: { id: null },
+      cookies: { get: () => undefined },
+      locals: {},
+    } as unknown as RequestEvent;
+
+    const response = await handle({ event, resolve });
+
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain('hanya dapat dibaca');
+    expect(resolve).not.toHaveBeenCalled();
+  });
+
+  it('allows the sign-out action while keeping OAuth closed', async () => {
+    isReadOnlyDemo.mockReturnValueOnce(true);
+    const response = await run(
+      new Response('signed out'),
+      '/logout',
+      'POST',
+      '/(auth)/log-out',
+    );
+    expect(await response.text()).toBe('signed out');
+
+    isReadOnlyDemo.mockReturnValueOnce(true);
+    const oauth = await run(new Response('oauth'), '/oauth/authorize');
+    expect(oauth.status).toBe(403);
+  });
+});
 
 const html = (headers: Record<string, string> = {}) =>
   new Response('<!doctype html>', {

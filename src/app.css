@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,700&display=swap')
 layer(base);
 
 @import 'tailwindcss';
@@ -20,8 +20,8 @@ layer(base);
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-dark-1: #0d0d0f;
-  --color-dark-2: #141416;
+  --color-dark-1: #080f1c;
+  --color-dark-2: #111c2e;
   --color-hover: var(--hover);
   --color-tertiary: rgb(102, 217, 239);
   --color-border: var(--border);
@@ -63,7 +63,7 @@ layer(base);
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans:
-    Public Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    DM Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   --animate-infinite-scroll-y: infinite-scroll-y 12s linear infinite;
@@ -114,76 +114,57 @@ layer(base);
 
 @layer base {
   :root {
-    --background: hsl(0, 0%, 100%);
-    --foreground: hsl(240, 10%, 3.9%);
-    --hover: hsl(0, 0%, 96%);
-
-    --muted: hsl(240, 4.8%, 95.9%);
-    --muted-foreground: hsl(240, 3.8%, 46.1%);
-
-    --popover: hsl(0, 0%, 100%);
-    --popover-foreground: hsl(240, 10%, 3.9%);
-
-    --card: hsl(0, 0%, 100%);
-    --card-hover: hsl(0, 0%, 95%);
-    --card-foreground: hsl(240, 10%, 3.9%);
-
-    --border: hsl(240, 5.9%, 90%);
-    --input: hsl(240, 5.9%, 90%);
-
-    --primary: hsl(217, 91%, 60%);
-    --primary-foreground: hsl(0, 0%, 98%);
-
-    --secondary: hsl(240, 4.8%, 95.9%);
-    --secondary-foreground: hsl(240, 5.9%, 10%);
-
-    --accent: hsl(240, 4.8%, 95.9%);
-    --accent-foreground: hsl(240, 5.9%, 10%);
-
-    --destructive: hsl(0, 72.2%, 50.6%);
-    --destructive-foreground: hsl(0, 0%, 98%);
-
-    --ring: oklch(70.8% 0 0);
-
-    --radius: 0.5rem;
-    --filter-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
-    --filter-shadow-menu:
-      0 18px 45px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.08);
+    --background: #f8fafc;
+    --foreground: #111c2e;
+    --hover: #e9eff6;
+    --muted: #edf2f7;
+    --muted-foreground: #475569;
+    --popover: #ffffff;
+    --card: #ffffff;
+    --card-hover: #edf4fa;
+    --border: #d3deeb;
+    --input: #bfcfe0;
+    --primary: #075985;
+    --primary-foreground: #ffffff;
+    --secondary: #e5eef7;
+    --secondary-foreground: #111c2e;
+    --accent: #e4eff8;
+    --accent-foreground: #0c3556;
+    --destructive: #b91c1c;
+    --destructive-foreground: #ffffff;
+    --ring: #0369a1;
+    --popover-foreground: var(--foreground);
+    --card-foreground: var(--foreground);
+    --radius: 0.625rem;
+    --filter-shadow-xs: 0 1px 2px rgb(8 15 28 / 0.06);
+    --filter-shadow-menu: 0 16px 40px rgb(8 15 28 / 0.12);
   }
 
   .dark {
-    --background: hsl(240, 10%, 3.9%);
-    --foreground: hsl(0, 0%, 98%);
-    --hover: hsl(0, 0%, 15%);
-
-    --muted: hsl(240, 3.7%, 15.9%);
-    --muted-foreground: hsl(240, 5%, 64.9%);
-
-    --popover: hsl(240, 10%, 3.9%);
-    --popover-foreground: hsl(0, 0%, 98%);
-
-    --card: hsl(240, 10%, 3.9%);
-    --card-hover: hsl(240, 10%, 12%);
-    --card-foreground: hsl(0, 0%, 98%);
-
-    --border: hsl(240, 3.7%, 15.9%);
-    --input: hsl(240, 3.7%, 15.9%);
-
-    --primary: hsl(217, 91%, 60%);
-    --primary-foreground: hsl(240, 5.9%, 10%);
-
-    --secondary: hsl(240, 3.7%, 15.9%);
-    --secondary-foreground: hsl(0, 0%, 98%);
-
-    --accent: hsl(240, 3.7%, 15.9%);
-    --accent-foreground: hsl(0, 0%, 98%);
-
-    --destructive: hsl(0, 68%, 45%);
-    --destructive-foreground: hsl(0, 0%, 98%);
-
-    --ring: hsl(240, 4.9%, 83.9%);
-    --filter-shadow-menu:
-      0 18px 45px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.28);
+    --background: #080f1c;
+    --foreground: #f8fafc;
+    --hover: #1a2a42;
+    --muted: #1a2840;
+    --muted-foreground: #94a3b8;
+    --popover: #111c2e;
+    --card: #111c2e;
+    --card-hover: #192942;
+    --border: #2d3d56;
+    --input: #3a4f69;
+    --primary: #38bdf8;
+    --primary-foreground: #080f1c;
+    --secondary: #1a2840;
+    --secondary-foreground: #f8fafc;
+    --accent: #1b3049;
+    --accent-foreground: #f8fafc;
+    --destructive: #b91c1c;
+    --destructive-foreground: #ffffff;
+    --ring: #38bdf8;
+    --popover-foreground: var(--foreground);
+    --card-foreground: var(--foreground);
+    --radius: 0.625rem;
+    --filter-shadow-xs: 0 1px 2px rgb(8 15 28 / 0.06);
+    --filter-shadow-menu: 0 16px 40px rgb(8 15 28 / 0.28);
   }
 }
 
@@ -311,7 +292,7 @@ layer(base);
 }
 
 .maplibregl-ctrl-group button + button {
-  border-top: 1px solid hsl(var(--border)) !important;
+  border-top: 1px solid var(--border) !important;
 }
 
 .maplibregl-ctrl-icon {
@@ -378,6 +359,19 @@ layer(base);
   button.maplibregl-ctrl-fullscreen
   .maplibregl-ctrl-icon::before {
   content: '\e80b';
+}
+
+.maplibregl-ctrl-group button:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--ring) !important;
+  outline-offset: -3px;
+}
+
+@media (pointer: coarse) {
+  .flight-map-frame .maplibregl-ctrl-group button {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
 }
 
 .maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon::before {
@@ -610,5 +604,485 @@ a.maplibregl-ctrl-logo::before {
 @supports not (anchor-name: --test) {
   .globe-pulse {
     display: none;
+  }
+}
+
+.workspace-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem clamp(0.75rem, 2vw, 1.75rem);
+  background: #080f1c;
+  color: #f8fafc;
+  border-bottom: 1px solid #283950;
+}
+
+.workspace-brand,
+.workspace-views,
+.workspace-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.workspace-brand {
+  gap: 0.65rem;
+  width: fit-content;
+  font-size: 0.8rem;
+  font-weight: 770;
+  letter-spacing: 0.055em;
+}
+
+.workspace-brand img {
+  flex: none;
+}
+
+.workspace-actions {
+  justify-content: flex-end;
+}
+
+.workspace-views :is(a, button),
+.workspace-icon,
+.workspace-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.72rem;
+  border-radius: 0.5rem;
+  color: #b9c5d5;
+  font-size: 0.82rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.workspace-icon {
+  min-width: 2.5rem;
+  padding: 0;
+}
+
+.workspace-views .current,
+.workspace-nav :is(a, button):hover {
+  background: #1a2a42;
+  color: #f8fafc;
+}
+
+.workspace-views .current {
+  color: #7dd3fc;
+}
+
+.workspace-nav .workspace-add,
+.workspace-nav .workspace-add:hover {
+  background: #38bdf8;
+  color: #080f1c;
+}
+
+.workspace-nav .workspace-add:hover {
+  background: #7dd3fc;
+}
+
+.workspace-nav :is(a, button):focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.flight-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+  overflow: auto;
+}
+
+.flight-workspace-body {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+  min-height: 30rem;
+  gap: 1rem;
+}
+
+.flight-map-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--muted);
+}
+
+.map-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.map-summary h1 {
+  font-size: clamp(1.7rem, 3vw, 2.65rem);
+  font-weight: 760;
+  letter-spacing: -0.038em;
+  line-height: 1.05;
+}
+
+.map-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 28rem);
+  margin: 0;
+}
+
+.map-summary dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+  padding-inline: clamp(0.55rem, 2vw, 1.15rem);
+  border-inline-start: 1px solid var(--border);
+}
+
+.map-summary dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.map-summary dd {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.flight-activity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+}
+
+.flight-activity > header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.05rem 1rem 0.85rem;
+}
+
+.flight-activity h2 {
+  font-size: 1.05rem;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.flight-activity header p,
+.activity-status {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.activity-list {
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.activity-flight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  align-items: center;
+  row-gap: 0.28rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  text-align: start;
+}
+
+.activity-flight:hover {
+  background: var(--card-hover);
+}
+
+.activity-flight:focus-visible,
+.activity-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.activity-route {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.045em;
+}
+
+.activity-route svg {
+  color: var(--primary);
+}
+
+.activity-meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-meta > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-meta > span + span {
+  flex: none;
+}
+
+.activity-arrow {
+  color: var(--muted-foreground);
+}
+
+.activity-status {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+
+.activity-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.flight-activity > .activity-link {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 0.875rem 0.875rem;
+}
+
+.activity-link:hover {
+  background: var(--card-hover);
+}
+
+.activity-status .activity-link {
+  padding-inline: 0.5rem;
+}
+
+.auth-workspace {
+  display: grid;
+  min-height: 100%;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+}
+
+.auth-identity {
+  display: grid;
+  align-content: space-between;
+  gap: 4rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: #080f1c;
+  color: #f8fafc;
+}
+
+@media (width >= 721px) {
+  .auth-identity {
+    background: #080f1c url('/auth-coastal-airfield.webp') center center / cover
+      no-repeat;
+  }
+}
+
+.auth-identity .workspace-brand {
+  font-size: 0.92rem;
+}
+
+.auth-message strong {
+  display: block;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.1vw, 5.5rem);
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 0.99;
+  text-shadow: 0 3px 24px rgb(8 15 28 / 0.7);
+  text-wrap: balance;
+}
+
+.auth-message p {
+  margin-top: 1rem;
+  color: #cfedff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-shadow: 0 2px 16px #080f1c;
+}
+
+.workspace-section-label {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.auth-content {
+  align-self: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 25rem;
+  margin: auto;
+}
+
+.auth-form h1 {
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.auth-form input {
+  min-height: 2.75rem;
+}
+
+.auth-form button[type='submit'] {
+  min-height: 2.75rem;
+}
+
+.auth-credit {
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+@media (width < 920px) {
+  .workspace-nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.4rem;
+    column-gap: 0.2rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .workspace-views {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    border-top: 1px solid #283950;
+    padding-top: 0.3rem;
+  }
+}
+
+@media (width < 720px) {
+  .auth-workspace {
+    display: block;
+  }
+
+  .auth-identity {
+    gap: 1.25rem;
+  }
+
+  .auth-message strong {
+    max-width: 18ch;
+    font-size: 1.95rem;
+  }
+
+  .auth-message p {
+    margin-top: 0.5rem;
+  }
+
+  .auth-content {
+    padding-block: 2rem;
+  }
+}
+
+@media (width < 1000px) {
+  .flight-workspace-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(25rem, 62dvh) auto;
+  }
+
+  .flight-activity {
+    min-height: 10rem;
+  }
+}
+
+@media (width < 520px) {
+  .workspace-views {
+    gap: 0.25rem;
+  }
+
+  .workspace-views :is(a, button) {
+    gap: 0.325rem;
+    padding-inline: 0.5rem;
+  }
+
+  .workspace-actions {
+    gap: 0.1rem;
+  }
+
+  .workspace-brand {
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+
+  .workspace-add span {
+    display: none;
+  }
+
+  .workspace-views :is(a, button),
+  .workspace-icon,
+  .workspace-add {
+    min-height: 2.75rem;
+  }
+
+  .workspace-icon,
+  .workspace-add {
+    min-width: 2.75rem;
+  }
+
+  .flight-workspace-body {
+    gap: 0.75rem;
+    grid-template-rows: minmax(23rem, 59dvh) auto;
+  }
+
+  .map-summary {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .map-summary dl > div:first-child {
+    border: 0;
+    padding-inline-start: 0;
   }
 }

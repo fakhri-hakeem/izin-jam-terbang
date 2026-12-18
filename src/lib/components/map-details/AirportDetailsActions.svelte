@@ -34,8 +34,10 @@
 />
 {#if hasFilters}
   <DetailsActionButton
-    label={filterActive ? 'Clear airport filter' : 'Filter map to airport'}
-    shortLabel={filterActive ? 'Clear' : 'Filter'}
+    label={filterActive
+      ? 'Hapus penyaring bandara'
+      : 'Tampilkan rute bandara saja'}
+    shortLabel={filterActive ? 'Hapus penyaring' : 'Saring bandara'}
     icon={Funnel}
     onclick={onToggleFilter}
     pressed={filterActive}
@@ -43,7 +45,7 @@
 {/if}
 <DetailsActionButton
   label="Close details"
-  shortLabel="Close"
+  shortLabel="Tutup"
   icon={X}
   onclick={closeMapDetails}
 />

@@ -104,10 +104,10 @@
   };
 </script>
 
-<Collapsible title="Airlines" subtitle="Manage airlines in your database.">
+<Collapsible title="Maskapai" subtitle="Manage airlines in your database.">
   <div class="flex flex-col gap-4">
     <div class="flex gap-2 justify-between">
-      <Input oninput={handleSearch} class="h-9" placeholder="Search airlines" />
+      <Input oninput={handleSearch} class="h-9" placeholder="Cari maskapai" />
       <div class="flex gap-2">
         <Button
           variant="outline"

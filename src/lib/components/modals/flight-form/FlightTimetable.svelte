@@ -148,17 +148,17 @@
       class="grid grid-cols-[1.2fr_1fr_1fr] gap-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
     >
       <div></div>
-      <div>Scheduled</div>
-      <div>Actual</div>
+      <div>Terjadwal</div>
+      <div>Aktual</div>
     </div>
     <div class="space-y-1">
       <div class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3">
         <div class="flex h-8 items-center">
-          <Label>Gate departure</Label>
+          <Label>Berangkat dari gerbang</Label>
         </div>
         <TimetableDateTimeCell
           {form}
-          label="Gate departure"
+          label="Keberangkatan dari gerbang"
           dateField="departureScheduled"
           timeField="departureScheduledTime"
           timezone={$formData.from?.tz}
@@ -168,7 +168,7 @@
         />
         <TimetableDateTimeCell
           {form}
-          label="Gate departure"
+          label="Keberangkatan dari gerbang"
           dateField="departure"
           timeField="departureTime"
           timezone={$formData.from?.tz}
@@ -181,7 +181,7 @@
       </div>
       <div class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3">
         <div class="flex h-8 items-center">
-          <Label class="text-muted-foreground">Taxi out</Label>
+          <Label class="text-muted-foreground">Taxi keluar</Label>
         </div>
         <div class="flex h-8 items-center px-2 text-sm text-muted-foreground">
           {formatDuration(taxiOutScheduled)}
@@ -192,11 +192,11 @@
       </div>
       <div class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3">
         <div class="flex h-8 items-center">
-          <Label>Takeoff</Label>
+          <Label>Lepas landas</Label>
         </div>
         <TimetableDateTimeCell
           {form}
-          label="Takeoff"
+          label="Lepas landas"
           dateField="takeoffScheduled"
           timeField="takeoffScheduledTime"
           timezone={$formData.from?.tz}
@@ -206,7 +206,7 @@
         />
         <TimetableDateTimeCell
           {form}
-          label="Takeoff"
+          label="Lepas landas"
           dateField="takeoffActual"
           timeField="takeoffActualTime"
           timezone={$formData.from?.tz}
@@ -220,11 +220,11 @@
         class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3 pt-3 mt-3 border-t border-border/60"
       >
         <div class="flex h-8 items-center">
-          <Label>Landing</Label>
+          <Label>Mendarat</Label>
         </div>
         <TimetableDateTimeCell
           {form}
-          label="Landing"
+          label="Mendarat"
           dateField="landingScheduled"
           timeField="landingScheduledTime"
           timezone={$formData.to?.tz}
@@ -234,7 +234,7 @@
         />
         <TimetableDateTimeCell
           {form}
-          label="Landing"
+          label="Mendarat"
           dateField="landingActual"
           timeField="landingActualTime"
           timezone={$formData.to?.tz}
@@ -246,7 +246,7 @@
       </div>
       <div class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3">
         <div class="flex h-8 items-center">
-          <Label class="text-muted-foreground">Taxi in</Label>
+          <Label class="text-muted-foreground">Taxi masuk</Label>
         </div>
         <div class="flex h-8 items-center px-2 text-sm text-muted-foreground">
           {formatDuration(taxiInScheduled)}
@@ -257,11 +257,11 @@
       </div>
       <div class="grid grid-cols-[1.2fr_1fr_1fr] items-start gap-3">
         <div class="flex h-8 items-center">
-          <Label>Gate arrival</Label>
+          <Label>Tiba di gerbang</Label>
         </div>
         <TimetableDateTimeCell
           {form}
-          label="Gate arrival"
+          label="Kedatangan di gerbang"
           dateField="arrivalScheduled"
           timeField="arrivalScheduledTime"
           timezone={$formData.to?.tz}
@@ -271,7 +271,7 @@
         />
         <TimetableDateTimeCell
           {form}
-          label="Gate arrival"
+          label="Kedatangan di gerbang"
           dateField="arrival"
           timeField="arrivalTime"
           timezone={$formData.to?.tz}

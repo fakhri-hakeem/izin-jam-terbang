@@ -23,7 +23,7 @@
         </span>
       {/if}
     </div>
-    <h2 class="mt-1 truncate text-sm leading-tight font-medium">
+    <h2 class="mt-1 truncate text-sm leading-tight font-semibold">
       {airport.name}
     </h2>
     <p class="mt-0.5 truncate text-xs text-muted-foreground">

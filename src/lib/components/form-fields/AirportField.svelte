@@ -10,7 +10,6 @@
 
   import CreateAirport from '#lib/components/modals/settings/pages/data-page/airport/CreateAirport.svelte';
   import * as Form from '#lib/components/ui/form/index.ts';
-  import { toTitleCase } from '#lib/utils/index.ts';
   import type { flightSchema } from '#lib/zod/flight.ts';
 
   let {
@@ -35,12 +34,12 @@
   <Form.Control>
     {#snippet children({ props })}
       <div class="flex items-center justify-between gap-2">
-        <Form.Label>{toTitleCase(field)} *</Form.Label>
+        <Form.Label>{field === 'from' ? 'Dari' : 'Ke'} *</Form.Label>
         {@render labelAction?.()}
       </div>
       <AirportPicker
         bind:value={$formData[field]}
-        placeholder="Choose an airport"
+        placeholder="Pilih bandara"
         invalid={!!props['aria-invalid']}
         onCreateNew={isAdmin ? () => (createAirport = true) : undefined}
       />

@@ -10,15 +10,15 @@
 </script>
 
 <DetailsActionButton
-  label="Locate flight"
-  shortLabel="Locate"
+  label="Tampilkan penerbangan di peta"
+  shortLabel="Tampilkan di peta"
   icon={Locate}
   onclick={focusMapDetails}
 />
 <RouteDisplayToggle {hasTrack} />
 <DetailsActionButton
-  label="Close details"
-  shortLabel="Close"
+  label="Tutup detail"
+  shortLabel="Tutup"
   icon={X}
   onclick={closeMapDetails}
 />

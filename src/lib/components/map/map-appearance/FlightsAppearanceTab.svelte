@@ -36,7 +36,7 @@
     <h3
       class="text-muted-foreground text-[10px] font-medium uppercase tracking-wider"
     >
-      Airports
+      Bandara
     </h3>
     <div class="space-y-2">
       <p class="text-xs font-medium">Size</p>

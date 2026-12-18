@@ -58,7 +58,7 @@ test.describe('Edit Flight', () => {
 
     const listModal = page
       .getByRole('dialog')
-      .filter({ hasText: 'All Flights' });
+      .filter({ hasText: 'Semua penerbangan' });
     await expect(listModal).toBeVisible();
     await expect
       .poll(() =>
@@ -77,7 +77,7 @@ test.describe('Edit Flight', () => {
     );
     await targetRow.scrollIntoViewIfNeeded();
     const editButton = targetRow.getByRole('button', {
-      name: 'Edit flight',
+      name: 'Ubah penerbangan',
     });
     await expect(editButton).toBeVisible();
     await expect
@@ -87,18 +87,20 @@ test.describe('Edit Flight', () => {
     await editButton.click();
     const editModal = page
       .getByRole('dialog')
-      .filter({ hasText: 'Edit flight' });
+      .filter({ hasText: 'Ubah penerbangan' });
     await expect(editModal).toBeVisible();
     const scrollBeforeSave = await listModal.evaluate(
       (element) => element.scrollTop,
     );
 
     await editModal
-      .getByRole('textbox', { name: 'Flight Number' })
+      .getByRole('textbox', { name: 'Nomor penerbangan' })
       .fill('AT693');
-    await editModal.getByRole('button', { name: 'Save' }).click();
+    await editModal.getByRole('button', { name: 'Simpan' }).click();
 
-    await expect(page.getByText('Flight updated successfully')).toBeVisible();
+    await expect(
+      page.getByText('Penerbangan berhasil diperbarui.'),
+    ).toBeVisible();
     await expect(editModal).not.toBeVisible();
     await expect(targetRow.getByText('AT693')).toBeVisible();
     await expect(editButton).toBeFocused();
@@ -111,7 +113,7 @@ test.describe('Edit Flight', () => {
     await editButton.click();
     await expect(editModal).toBeVisible();
     await expect(
-      editModal.getByRole('textbox', { name: 'Flight Number' }),
+      editModal.getByRole('textbox', { name: 'Nomor penerbangan' }),
     ).toHaveValue('AT693');
   });
 
@@ -142,13 +144,13 @@ test.describe('Edit Flight', () => {
 
     await page
       .locator(`#flight-list-row-${flight.id}`)
-      .getByRole('button', { name: 'Edit flight' })
+      .getByRole('button', { name: 'Ubah penerbangan' })
       .click();
     const editModal = page
       .getByRole('dialog')
-      .filter({ hasText: 'Edit flight' });
+      .filter({ hasText: 'Ubah penerbangan' });
     const flightNumber = editModal.getByRole('textbox', {
-      name: 'Flight Number',
+      name: 'Nomor penerbangan',
     });
     await expect(flightNumber).toHaveValue('AT100');
     await flightNumber.fill('AT200');
@@ -197,9 +199,9 @@ test.describe('Edit Flight', () => {
       await expect(row).toBeVisible();
       const editModal = page
         .getByRole('dialog')
-        .filter({ hasText: 'Edit flight' });
+        .filter({ hasText: 'Ubah penerbangan' });
 
-      const editButton = row.getByRole('button', { name: 'Edit' });
+      const editButton = row.getByRole('button', { name: 'Ubah' });
 
       // A long press reveals the row's action buttons. Hold until they are
       // shown, since releasing early cancels the press.
@@ -217,20 +219,22 @@ test.describe('Edit Flight', () => {
 
       await openEditor();
       await editModal
-        .getByRole('textbox', { name: 'Registration' })
+        .getByRole('textbox', { name: 'Nomor registrasi' })
         .fill('N12345');
-      await editModal.getByRole('textbox', { name: 'Notes' }).fill('Window');
-      await editModal.getByRole('button', { name: 'Save' }).click();
-      await expect(page.getByText('Flight updated successfully')).toBeVisible();
+      await editModal.getByRole('textbox', { name: 'Catatan' }).fill('Window');
+      await editModal.getByRole('button', { name: 'Simpan' }).click();
+      await expect(
+        page.getByText('Penerbangan berhasil diperbarui.'),
+      ).toBeVisible();
       await expect(editModal).not.toBeVisible();
       await expect(editButton).not.toBeInViewport();
 
       await openEditor();
       await expect(
-        editModal.getByRole('textbox', { name: 'Registration' }),
+        editModal.getByRole('textbox', { name: 'Nomor registrasi' }),
       ).toHaveValue('N12345');
       await expect(
-        editModal.getByRole('textbox', { name: 'Notes' }),
+        editModal.getByRole('textbox', { name: 'Catatan' }),
       ).toHaveValue('Window');
     });
   });

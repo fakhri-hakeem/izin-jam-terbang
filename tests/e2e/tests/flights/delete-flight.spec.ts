@@ -72,11 +72,11 @@ test.describe('Delete Flight', () => {
         await expect(flightCard).toBeVisible({ timeout: 5000 });
 
         await flightCard.getByTestId('flight-actions-button').click();
-        await page.getByRole('menuitem', { name: 'Delete' }).click();
+        await page.getByRole('menuitem', { name: 'Hapus' }).click();
 
         const confirmationDialog = page.getByRole('dialog').filter({
           has: page.getByRole('heading', {
-            name: 'Delete flight',
+            name: 'Hapus penerbangan',
             exact: true,
           }),
         });
@@ -84,16 +84,18 @@ test.describe('Delete Flight', () => {
           .getByRole('textbox')
           .fill(`${fromAirport.iata}-${toAirport.iata}`);
         await confirmationDialog
-          .getByRole('button', { name: 'Delete flight', exact: true })
+          .getByRole('button', { name: 'Hapus penerbangan', exact: true })
           .click();
 
         // Wait for success toast
-        await expect(page.getByText(/flight deleted/i)).toBeVisible({
+        await expect(
+          page.getByText(/penerbangan berhasil dihapus/i),
+        ).toBeVisible({
           timeout: 10000,
         });
 
         // The flight should be removed — empty state should appear
-        await expect(modal.getByText(/no flights yet/i)).toBeVisible({
+        await expect(modal.getByText(/belum ada penerbangan/i)).toBeVisible({
           timeout: 5000,
         });
       },
@@ -151,7 +153,7 @@ test.describe('Delete Flight', () => {
     await withinModal(
       async (modal) => {
         // Wait for the flights modal content to be visible
-        await expect(modal.getByText(/all flights/i)).toBeVisible({
+        await expect(modal.getByText(/semua penerbangan/i)).toBeVisible({
           timeout: 5000,
         });
 
@@ -169,10 +171,10 @@ test.describe('Delete Flight', () => {
         await expect(flightCard).toBeVisible({ timeout: 5000 });
 
         await flightCard.getByTestId('flight-actions-button').click();
-        await page.getByRole('menuitem', { name: 'Delete' }).click();
+        await page.getByRole('menuitem', { name: 'Hapus' }).click();
 
         // Click cancel button
-        await page.getByRole('button', { name: 'Cancel' }).click();
+        await page.getByRole('button', { name: 'Batal' }).click();
 
         // Verify the flight is still in the list
         await expect(modal.getByText(/MIA|DXB|OMDB/i).first()).toBeVisible({

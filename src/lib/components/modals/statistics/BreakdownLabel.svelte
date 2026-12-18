@@ -3,6 +3,7 @@
 
   import { AirlineIcon } from '#lib/components/display/index.ts';
   import type { FlightChartKey } from '#lib/stats/aggregations.ts';
+  import { flightReasonDisplayLabel } from '#lib/utils/flight-reasons.ts';
 
   let {
     chartKey,
@@ -51,7 +52,13 @@
 <span
   class={['shrink-0', isCode ? 'font-semibold' : 'min-w-0 truncate shrink']}
 >
-  {entryKey}
+  {chartKey === 'reason'
+    ? entryKey === 'No Data'
+      ? 'Belum ada data'
+      : flightReasonDisplayLabel(entryKey)
+    : entryKey === 'No Data'
+      ? 'Belum ada data'
+      : entryKey}
 </span>
 {#if details.description}
   <span class="min-w-0 truncate text-muted-foreground">

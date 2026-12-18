@@ -92,7 +92,7 @@
       const scopedUser = users.find((u) => u.id === selectedUserId);
       return scopedUser ? scopedUser.displayName : 'One user';
     }
-    return 'Mine';
+    return 'Milik saya';
   });
 
   const showTimeView = $derived(timeView !== undefined && flights.length > 0);
@@ -133,7 +133,7 @@
             }
           }}
         >
-          Show All Flights
+          Tampilkan semua penerbangan
         </Button>
       {/if}
       <div class="min-w-0 flex-1">
@@ -154,13 +154,13 @@
           <Popover.Trigger>
             {#snippet child({ props })}
               <Button {...props} variant="outline" size="sm">
-                View: {scopeLabel}
+                Tampilan: {scopeLabel}
               </Button>
             {/snippet}
           </Popover.Trigger>
           <Popover.Content align="end" class="w-[320px] space-y-3 p-3">
             <div>
-              <p class="text-sm font-medium">Flight visibility</p>
+              <p class="text-sm font-medium">Visibilitas penerbangan</p>
             </div>
             <RadioGroup.Root
               value={flightScopeState.current.scope}
@@ -175,27 +175,29 @@
                 class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
               >
                 <RadioGroup.Item value="mine" class="sr-only" />
-                Mine
+                Milik saya
               </Label>
               {#if users.length > 0}
                 <Label
                   class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
                 >
                   <RadioGroup.Item value="user" class="sr-only" />
-                  User
+                  Pengguna
                 </Label>
               {/if}
               <Label
                 class="cursor-pointer rounded-md border-2 bg-background px-3 py-2 text-center text-sm font-medium [&:has([data-state=checked])]:border-primary"
               >
                 <RadioGroup.Item value="all" class="sr-only" />
-                All
+                Semua
               </Label>
             </RadioGroup.Root>
 
             {#if flightScopeState.current.scope === 'user' && users.length > 0}
               <div class="space-y-2">
-                <p class="text-xs font-medium text-muted-foreground">User</p>
+                <p class="text-xs font-medium text-muted-foreground">
+                  Pengguna
+                </p>
                 <Select.Root
                   type="single"
                   value={flightScopeState.current.userId}
@@ -230,7 +232,7 @@
           size="sm"
         >
           <SquareDashedMousePointer size={16} />
-          Select
+          Pilih
         </Button>
       {/if}
     </div>
@@ -264,7 +266,7 @@
                     <span class="font-medium text-foreground tabular-nums">
                       <NumberFlow value={numOfFlights} />
                     </span>
-                    {' '}{numOfFlights === 1 ? 'flight' : 'flights'}
+                    {' '}penerbangan
                   </div>
                 </div>
                 <!-- Row 2 (mobile only): Create + Select -->
@@ -276,7 +278,7 @@
                       size="sm"
                     >
                       <Plus size={16} />
-                      Add flight
+                      Tambah penerbangan
                     </Button>
                   {/if}
                   {#if canSelect}
@@ -291,7 +293,7 @@
                       size="sm"
                     >
                       <SquareDashedMousePointer size={16} />
-                      Select
+                      Pilih
                     </Button>
                   {/if}
                 </div>
@@ -319,7 +321,7 @@
                       <strong class="font-semibold text-foreground">
                         <NumberFlow value={selectedFlights.length} />
                       </strong>
-                      {' '}selected
+                      {' '}dipilih
                     </span>
                   </div>
 
@@ -328,9 +330,9 @@
                   >
                     <Confirm
                       onConfirm={deleteSelectedFlights}
-                      title="Delete selected flights"
+                      title="Hapus penerbangan terpilih"
                       description="Are you sure you want to delete the selected flights? This will permanently delete the flights as well as their passengers."
-                      confirmText="Delete"
+                      confirmText="Hapus"
                     >
                       {#snippet triggerContent({ props })}
                         <Button
@@ -341,7 +343,7 @@
                           disabled={selectedFlights.length === 0}
                         >
                           <X size={14} />
-                          Delete
+                          Hapus
                         </Button>
                       {/snippet}
                     </Confirm>

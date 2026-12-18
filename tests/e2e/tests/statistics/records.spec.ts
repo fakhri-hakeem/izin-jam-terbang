@@ -48,13 +48,13 @@ test('records ignore estimated durations and new lists rank countries and seats'
   ).toContainText('LHR');
 
   const countries = page
-    .getByRole('heading', { name: 'Countries', level: 4 })
+    .getByRole('heading', { name: 'Negara', level: 4 })
     .locator('..');
   await expect(countries).toContainText('United Kingdom');
   await expect(countries).toContainText('France');
 
   const seats = page
-    .getByRole('heading', { name: 'Seats', level: 4 })
+    .getByRole('heading', { name: 'Nomor kursi', level: 4 })
     .locator('..');
   await expect(seats.getByRole('button', { name: /12A/ })).toHaveText(
     /12A\s*2\s*$/,

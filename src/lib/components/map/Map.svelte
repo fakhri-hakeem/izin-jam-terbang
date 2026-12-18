@@ -68,7 +68,6 @@
   } from '#lib/map/map-preferences.svelte.ts';
   import {
     getOpenAipOverlayLayers,
-    OPENAIP_TILE_URL_TEMPLATE,
     type OpenAipTheme,
   } from '#lib/map/openaip.ts';
   import { registerPmtilesProtocol } from '#lib/map/pmtiles.ts';
@@ -152,7 +151,11 @@
   );
   const usingDefaultAppStyle = $derived(isManagedAppMapStyleUrl(style));
   const openAipTileUrlTemplate = $derived.by(() => {
-    const path = resolve(OPENAIP_TILE_URL_TEMPLATE.slice(1));
+    const path = resolve('/api/map-styles/openaip/tiles/[z]/[x]/[y]', {
+      z: '{z}',
+      x: '{x}',
+      y: '{y}',
+    });
     return browser ? `${window.location.origin}${path}` : path;
   });
   const projection = $derived({ type: mapPreferences.projection });
@@ -256,7 +259,7 @@
     const airport = allVisitedAirports.find((a) => a.id.toString() === id);
     return {
       id,
-      label: airport ? (airport.iata ?? airport.icao) : 'Airport',
+      label: airport ? (airport.iata ?? airport.icao) : 'Bandara',
     };
   });
 
@@ -542,7 +545,7 @@
     class="relative h-full"
     attributionControl={false}
   >
-    <MapCredits besideDock />
+    <MapCredits />
     {#if showTimeView}
       <Control position="top-left">
         <!-- In dark mode, the same surface as the map's own buttons. -->
@@ -577,19 +580,20 @@
           {#if filters}
             {#if $isMediumScreen}
               <Popover.Root bind:open={filterPopoverOpen}>
-                <Popover.Trigger>
-                  <ControlButton title="Filter flights">
-                    <span class="relative inline-flex">
-                      <Funnel size={18} />
-                      {#if showClear || hasTempFilters}
-                        <span
-                          aria-hidden="true"
-                          data-map-filter-dot
-                          class="absolute -right-1 -top-1 size-2.5 rounded-full bg-blue-500 ring-2 ring-background"
-                        ></span>
-                      {/if}
-                    </span>
-                  </ControlButton>
+                <Popover.Trigger
+                  aria-label="Filter flights"
+                  title="Filter flights"
+                >
+                  <span class="relative inline-flex">
+                    <Funnel size={18} />
+                    {#if showClear || hasTempFilters}
+                      <span
+                        aria-hidden="true"
+                        data-map-filter-dot
+                        class="absolute -right-1 -top-1 size-2.5 rounded-full bg-blue-500 ring-2 ring-background"
+                      ></span>
+                    {/if}
+                  </span>
                 </Popover.Trigger>
                 <Popover.Content
                   side="left"
@@ -634,7 +638,7 @@
               onclick={() => {
                 filters = createDefaultFilters();
               }}
-              title="Clear filters"
+              title="Hapus penyaring"
             >
               <Undo2 size={20} />
             </ControlButton>

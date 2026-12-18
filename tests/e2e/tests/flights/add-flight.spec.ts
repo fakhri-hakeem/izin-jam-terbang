@@ -45,12 +45,12 @@ test.describe('Add Flight', () => {
       async (modal) => {
         // Fill in departure airport - search for JFK
         // Find the "From" field by label, then find the input within that form field
-        await modal.getByText(/^From \*$/i).waitFor({ timeout: 5000 });
+        await modal.getByText(/^Dari \*$/i).waitFor({ timeout: 5000 });
         const fromField = modal
-          .locator('input[placeholder="Choose an airport"]')
+          .locator('input[placeholder="Pilih bandara"]')
           .first();
         await fromField.click();
-        await fromField.fill(fromAirport.iata);
+        await fromField.fill(fromAirport.iata ?? fromAirport.icao);
 
         // Wait for dropdown to appear and select the airport
         const fromOption = page
@@ -60,12 +60,12 @@ test.describe('Add Flight', () => {
         await fromOption.click();
 
         // Fill in arrival airport - search for LHR
-        await modal.getByText(/^To \*$/i).waitFor({ timeout: 5000 });
+        await modal.getByText(/^Ke \*$/i).waitFor({ timeout: 5000 });
         const toField = modal
-          .locator('input[placeholder="Choose an airport"]')
+          .locator('input[placeholder="Pilih bandara"]')
           .nth(1);
         await toField.click();
-        await toField.fill(toAirport.iata);
+        await toField.fill(toAirport.iata ?? toAirport.icao);
 
         const toOption = page
           .getByText(toAirport.icao, { exact: true })
@@ -111,21 +111,27 @@ test.describe('Add Flight', () => {
         }
 
         // Submit the form
-        await modal.getByRole('button', { name: /add flight/i }).click();
+        await modal
+          .getByRole('button', { name: /tambah penerbangan/i })
+          .click();
 
         // Wait for success toast
-        await expect(page.getByText(/flight added/i)).toBeVisible({
+        await expect(
+          page.getByText(/penerbangan berhasil ditambahkan/i),
+        ).toBeVisible({
           timeout: 10000,
         });
       },
-      { page, title: 'New flight' },
+      { page, title: 'Penerbangan baru' },
     );
 
     // Verify flight appears in the list
     await page.getByTestId('list-flights-button').click();
 
     // Wait for the flights modal to open
-    await expect(page.getByText(/all flights/i)).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText(/semua penerbangan/i)).toBeVisible({
+      timeout: 5000,
+    });
 
     // Check that the flight appears in the list
     // Look for either airport code

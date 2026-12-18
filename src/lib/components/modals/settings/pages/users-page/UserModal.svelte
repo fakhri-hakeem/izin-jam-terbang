@@ -115,7 +115,7 @@
   onDiscard={() => form.reset()}
 >
   <ModalBreadcrumbHeader
-    section="Users"
+    section="Pengguna"
     title={isEdit ? 'Edit user' : 'Add user'}
     icon={User}
   />
@@ -144,7 +144,7 @@
       <Form.Field {form} name="username">
         <Form.Control>
           {#snippet children({ props })}
-            <Form.Label>Username</Form.Label>
+            <Form.Label>Nama pengguna</Form.Label>
             <Input
               bind:value={$formData.username}
               class="read-only:cursor-default read-only:opacity-70"
@@ -159,7 +159,7 @@
         <Form.Field {form} name="password">
           <Form.Control>
             {#snippet children({ props })}
-              <Form.Label>Password</Form.Label>
+              <Form.Label>Kata sandi</Form.Label>
               <Input
                 type="password"
                 bind:value={$formData.password}

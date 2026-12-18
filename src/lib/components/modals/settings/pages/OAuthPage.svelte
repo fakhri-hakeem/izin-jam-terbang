@@ -139,7 +139,7 @@
 
 <PageHeader
   title="OAuth"
-  subtitle="Configure your identity provider and assign AirTrail roles."
+  subtitle="Configure your identity provider and assign workspace roles."
 >
   <Tabs.Root bind:value={activeSection} class="gap-5">
     <Tabs.List class="w-fit max-w-full">
@@ -164,8 +164,8 @@
         <div class="space-y-1">
           <h3 class="text-lg font-semibold">OAuth connection</h3>
           <p class="text-sm text-muted-foreground">
-            Connect AirTrail to an OpenID Connect provider and control the login
-            experience.
+            Connect this workspace to an OpenID Connect provider and control the
+            login experience.
           </p>
         </div>
         <Locked
@@ -182,7 +182,7 @@
                 <div class="grid gap-1">
                   <Form.Label>Enable OAuth</Form.Label>
                   <Form.Description>
-                    Enable OAuth for your AirTrail instance.
+                    Enable OAuth for this workspace.
                   </Form.Description>
                 </div>
                 <Switch bind:checked={$formData.enabled} {...props} />
@@ -264,7 +264,7 @@
             <Form.Description>
               {appConfig.configured?.oauth?.clientSecret
                 ? 'A client secret is configured. Leave this blank to keep it.'
-                : 'AirTrail stores this secret on the server.'}
+                : 'The workspace stores this secret on the server.'}
             </Form.Description>
             <Form.FieldErrors />
           </Form.Field>
@@ -324,8 +324,8 @@
                         <div class="grid gap-1">
                           <Form.Label>Token Endpoint Auth Method</Form.Label>
                           <Form.Description>
-                            How AirTrail authenticates to the provider token
-                            endpoint.
+                            How the workspace authenticates to the provider
+                            token endpoint.
                           </Form.Description>
                         </div>
                         <Select.Root
@@ -570,7 +570,7 @@
               disabled={!changes}
               onclick={() => form.reset()}
             >
-              Reset
+              Atur ulang
             </Button>
             <Form.Button size="sm" disabled={!changes}>
               Save connection

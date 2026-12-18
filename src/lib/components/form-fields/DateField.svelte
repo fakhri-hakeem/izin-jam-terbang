@@ -67,7 +67,7 @@
         bind:value={() => dateValue, (value) => setDateValue(value)}
         granularity="day"
         minValue={parseDate('1970-01-01')}
-        locale={navigator.language}
+        locale="id-ID"
       >
         <div class="flex w-full max-w-[232px] flex-col gap-1.5">
           <DateField.Input

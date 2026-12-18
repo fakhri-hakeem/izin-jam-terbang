@@ -40,10 +40,10 @@
 <Form.Field {form} name="airline" class="flex flex-col">
   <Form.Control>
     {#snippet children({ props })}
-      <Form.Label>Airline</Form.Label>
+      <Form.Label>Maskapai</Form.Label>
       <AirlinePicker
         value={pickerValue}
-        placeholder="Select airline"
+        placeholder="Pilih maskapai"
         onchange={(airline) => ($formData.airline = airline)}
         onCreateNew={isAdmin ? () => (createAirline = true) : undefined}
       />

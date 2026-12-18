@@ -90,8 +90,8 @@
 </script>
 
 <PageHeader
-  title="Integrations"
-  subtitle="Configure integrations for your AirTrail instance."
+  title="Integrasi"
+  subtitle="Configure integrations for this workspace."
 >
   <form
     method="POST"
@@ -119,8 +119,8 @@
             </Form.Label>
             <Form.Description>
               API key for AeroDataBox used for advanced flight lookup, allowing
-              AirTrail to prefill airports, departure and arrival times, airline
-              & aircraft information from just a flight number.
+              the journal to prefill airports, departure and arrival times,
+              airline & aircraft information from just a flight number.
             </Form.Description>
             <Input
               bind:value={$formData.aeroDataBoxKey}
@@ -223,7 +223,7 @@
               </Form.Label>
               <Form.Description>
                 Show photos from Planespotters.net in flight details and the
-                flight form. AirTrail sends aircraft registrations to
+                flight form. The journal sends aircraft registrations to
                 Planespotters to look them up.
               </Form.Description>
             </div>
@@ -239,7 +239,7 @@
       </Form.Field>
     </Locked>
 
-    <Form.Button disabled={!changes}>Save</Form.Button>
+    <Form.Button disabled={!changes}>Simpan</Form.Button>
   </form>
 </PageHeader>
 

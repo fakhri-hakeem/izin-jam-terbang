@@ -21,10 +21,10 @@ test.describe('View paths', () => {
 
   test('opens the flight list from /flights', async ({ page }) => {
     await page.goto('/flights');
-    await expect(page.getByText('All Flights')).toBeVisible();
+    await expect(page.getByText('Semua penerbangan')).toBeVisible();
 
     await page.keyboard.press('Escape');
-    await expect(page.getByText('All Flights')).toBeHidden();
+    await expect(page.getByText('Semua penerbangan')).toBeHidden();
     await expect(page).toHaveURL('/');
     await expect(page.getByTestId('list-flights-button')).toBeVisible();
   });
@@ -38,16 +38,16 @@ test.describe('View paths', () => {
 
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL('/');
-    await expect(page.getByText('All Flights')).toBeHidden();
+    await expect(page.getByText('Semua penerbangan')).toBeHidden();
     await expect(page.getByTestId('list-flights-button')).toBeVisible();
 
     await page.goForward();
     await expect(page).toHaveURL('/flights');
-    await expect(page.getByText('All Flights')).toBeVisible();
+    await expect(page.getByText('Semua penerbangan')).toBeVisible();
 
     await page.goBack();
     await expect(page).toHaveURL('/');
-    await expect(page.getByText('All Flights')).toBeHidden();
+    await expect(page.getByText('Semua penerbangan')).toBeHidden();
     await expect(page.getByTestId('list-flights-button')).toBeVisible();
   });
 
@@ -55,11 +55,11 @@ test.describe('View paths', () => {
     page,
   }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'More' }).click();
-    await page.getByRole('link', { name: 'Visited countries' }).click();
+    await page.getByRole('button', { name: 'Lainnya' }).click();
+    await page.getByRole('link', { name: 'Negara yang dikunjungi' }).click();
     await expect(page).toHaveURL('/visited-countries');
 
-    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    const nav = page.getByRole('navigation', { name: 'Navigasi utama' });
     await expect(nav.locator('a[href="/"]')).toBeVisible();
     await expect(page.getByTestId('list-flights-button')).toBeHidden();
   });

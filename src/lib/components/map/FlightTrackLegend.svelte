@@ -58,7 +58,7 @@
     >
       <summary
         class="flex cursor-pointer list-none items-center gap-2 px-2.5 py-2 select-none [&::-webkit-details-marker]:hidden"
-        aria-label="Toggle flight track altitude legend"
+        aria-label="Tampilkan atau sembunyikan legenda ketinggian jalur penerbangan"
       >
         <span
           class="h-1.5 w-10 rounded-full"
@@ -66,7 +66,7 @@
           aria-hidden="true"
         ></span>
         <span class="text-[10px] font-semibold uppercase tracking-wide">
-          Altitude
+          Ketinggian
         </span>
         <ChevronDown
           size={13}
@@ -77,11 +77,11 @@
 
       <div
         class="w-[min(18rem,calc(100vw-1.25rem))] border-t border-border/60 px-3 pt-2 pb-2.5"
-        aria-label="Flight track altitude legend"
+        aria-label="Legenda ketinggian jalur penerbangan"
       >
         <div class="flex items-center justify-between gap-2">
           <p class="text-[10px] font-semibold uppercase tracking-wide">
-            Altitude
+            Ketinggian
           </p>
           <p class="text-muted-foreground text-[9px]">{unit}</p>
         </div>
@@ -114,14 +114,14 @@
               class="size-2 rounded-full"
               style:background-color={colorAt(null, true)}
             ></span>
-            Ground
+            Permukaan tanah
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span
               class="size-2 rounded-full"
               style:background-color={colorAt(null)}
             ></span>
-            No altitude
+            Tanpa data ketinggian
           </span>
           <span class="inline-flex items-center gap-1.5">
             <svg viewBox="0 0 36 10" class="h-2.5 w-9" aria-hidden="true">
@@ -142,7 +142,7 @@
                 stroke-linecap="round"
               />
             </svg>
-            Estimated
+            Perkiraan
           </span>
         </div>
       </div>

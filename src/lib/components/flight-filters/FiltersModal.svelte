@@ -29,7 +29,7 @@
 
 <Modal bind:open class="max-w-lg">
   <ModalHeader class="pb-2">
-    <h2 class="text-lg font-medium">Filters</h2>
+    <h2 class="text-lg font-medium">Penyaring</h2>
   </ModalHeader>
   <ModalBody class="overflow-x-hidden pt-2">
     <Filters

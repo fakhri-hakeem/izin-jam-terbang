@@ -12,16 +12,17 @@ export const FLIGHT_TIME_VIEW_COPY: Record<
   { tab: string; heading: string; empty: string }
 > = {
   upcoming: {
-    tab: 'Upcoming',
-    heading: 'Upcoming Flights',
-    empty: 'Flights you haven\u2019t taken yet show up here until they land.',
+    tab: 'Mendatang',
+    heading: 'Penerbangan mendatang',
+    empty:
+      'Penerbangan yang belum Anda jalani akan tampil di sini hingga tiba.',
   },
   past: {
-    tab: 'Past',
-    heading: 'Past Flights',
-    empty: 'Flights show up here once they have landed.',
+    tab: 'Lampau',
+    heading: 'Penerbangan lampau',
+    empty: 'Penerbangan akan tampil di sini setelah mendarat.',
   },
-  all: { tab: 'All', heading: 'All Flights', empty: '' },
+  all: { tab: 'Semua', heading: 'Semua penerbangan', empty: '' },
 };
 
 export const isFlightTimeView = (value: unknown): value is FlightTimeView =>

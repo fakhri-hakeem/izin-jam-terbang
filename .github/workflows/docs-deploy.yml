@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.repository == 'johanohly/AirTrail'
     name: Deploy docs to Cloudflare Pages
     runs-on: ubuntu-latest
 

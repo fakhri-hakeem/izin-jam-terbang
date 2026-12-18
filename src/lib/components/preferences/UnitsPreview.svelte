@@ -23,7 +23,9 @@
   const SAMPLE_HPA = 1013;
 
   const distance = $derived({
-    value: Math.round(convertDistance(SAMPLE_KM, prefs)).toLocaleString(),
+    value: Math.round(convertDistance(SAMPLE_KM, prefs)).toLocaleString(
+      'id-ID',
+    ),
     unit: distanceUnitLabel(prefs),
   });
   const wind = $derived({
@@ -47,7 +49,7 @@
   <div
     class="mb-2 text-[10px] uppercase tracking-wider text-muted-foreground font-medium leading-none"
   >
-    Preview
+    Pratinjau
   </div>
   <div class="grid grid-cols-2 gap-3">
     <div class="flex items-center gap-2.5">
@@ -58,7 +60,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Distance
+          Jarak
         </div>
         <div class="flex items-baseline gap-1 truncate">
           <span class="text-sm font-semibold tabular-nums">
@@ -77,7 +79,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Wind
+          Angin
         </div>
         <div class="flex items-baseline gap-1 truncate">
           <span class="text-sm font-semibold tabular-nums">{wind.value}</span>
@@ -94,7 +96,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Temperature
+          Suhu
         </div>
         <div class="flex items-baseline gap-0.5 truncate">
           <span class="text-sm font-semibold tabular-nums">{temp.value}</span>
@@ -111,7 +113,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[10px] uppercase tracking-wider text-muted-foreground">
-          Pressure
+          Tekanan
         </div>
         <div class="flex items-baseline gap-1 truncate">
           <span class="text-sm font-semibold tabular-nums">

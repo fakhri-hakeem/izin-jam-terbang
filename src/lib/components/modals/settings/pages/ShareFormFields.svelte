@@ -32,10 +32,10 @@
   };
 
   const flightSelectionOptions = [
-    { value: 'all', label: 'All flights' },
-    { value: 'past', label: 'Past flights only' },
-    { value: 'upcoming', label: 'Upcoming flights only' },
-    { value: 'custom', label: 'Custom date range' },
+    { value: 'all', label: 'Semua penerbangan' },
+    { value: 'past', label: 'Penerbangan lampau' },
+    { value: 'upcoming', label: 'Penerbangan mendatang' },
+    { value: 'custom', label: 'Rentang tanggal khusus' },
   ];
 
   function generateNewSlug() {
@@ -55,11 +55,11 @@
   });
 </script>
 
-<!-- Share URL -->
+<!-- URL berbagi -->
 <Form.Field {form} name="slug" class="flex flex-col">
   <Form.Control>
     {#snippet children({ props })}
-      <Form.Label>Share URL *</Form.Label>
+      <Form.Label>URL berbagi *</Form.Label>
       <div class="flex gap-2">
         <div class="flex-1 flex min-w-0">
           <span
@@ -80,7 +80,7 @@
           onclick={generateNewSlug}
           class="shrink-0"
         >
-          Generate
+          Buat otomatis
         </Button>
       </div>
     {/snippet}
@@ -92,7 +92,7 @@
 <Form.Field {form} name="expiryOption" class="flex flex-col">
   <Form.Control>
     {#snippet children({ props })}
-      <Form.Label>Share Duration</Form.Label>
+      <Form.Label>Masa berlaku tautan</Form.Label>
       <Select.Root type="single" bind:value={$formData.expiryOption}>
         <Select.Trigger {...props}>
           {getCurrentDurationLabel($formData.expiryOption)}
@@ -110,18 +110,18 @@
 </Form.Field>
 
 {#if $formData.expiryOption === 'custom'}
-  <DateField {form} name="expiresAt" label="Expires At" />
+  <DateField {form} name="expiresAt" label="Kedaluwarsa" />
 {/if}
 
 <!-- Content Visibility -->
 <div class="flex flex-col gap-2">
-  <Label class="text-sm font-medium">Content Visibility</Label>
+  <Label class="text-sm font-medium">Konten yang ditampilkan</Label>
   <div class="flex flex-col gap-2">
     <Form.Field {form} name="showMap" class="flex flex-row items-center">
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showMap} {...props} />
-          <Form.Label class="text-sm font-normal">Show Map</Form.Label>
+          <Form.Label class="text-sm font-normal">Tampilkan peta</Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>
@@ -135,9 +135,9 @@
             disabled={!$formData.showMap}
           />
           <Form.Label class="flex items-center gap-1.5 text-sm font-normal">
-            Show Exact Tracks
+            Tampilkan track GPS
             <HelpTooltip
-              text="Shows uploaded GPX, KML, or CSV flight paths on the shared map. When off, the map still uses normal airport-to-airport arcs."
+              text="Tampilkan jejak penerbangan dari berkas GPX, KML, atau CSV pada peta berbagi. Jika nonaktif, peta tetap menampilkan garis rute antarbandara."
             />
           </Form.Label>
         {/snippet}
@@ -148,7 +148,9 @@
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showStats} {...props} />
-          <Form.Label class="text-sm font-normal">Show Statistics</Form.Label>
+          <Form.Label class="text-sm font-normal">
+            Tampilkan statistik
+          </Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>
@@ -157,7 +159,9 @@
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showFlightList} {...props} />
-          <Form.Label class="text-sm font-normal">Show Flight List</Form.Label>
+          <Form.Label class="text-sm font-normal">
+            Tampilkan daftar penerbangan
+          </Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>
@@ -169,9 +173,9 @@
   <Form.Control>
     {#snippet children({ props })}
       <Form.Label class="flex items-center gap-1.5">
-        Flights Included
+        Penerbangan yang disertakan
         <HelpTooltip
-          text="Past and upcoming are decided each time someone opens the link, so a flight counts as past once it has landed."
+          text="Status lampau atau mendatang ditentukan saat tautan dibuka. Penerbangan menjadi lampau setelah mendarat."
         />
       </Form.Label>
       <Select.Root type="single" bind:value={$formData.flightSelection}>
@@ -201,13 +205,13 @@
     {form}
     startName="dateFrom"
     endName="dateTo"
-    label="Date Range"
+    label="Rentang tanggal"
   />
 {/if}
 
 <!-- Data Privacy -->
 <div class="flex flex-col gap-2">
-  <Label class="text-sm font-medium">Data Privacy</Label>
+  <Label class="text-sm font-medium">Privasi data</Label>
   <div class="flex flex-col gap-2">
     <Form.Field
       {form}
@@ -218,7 +222,7 @@
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showFlightNumbers} {...props} />
           <Form.Label class="text-sm font-normal">
-            Show Flight Numbers
+            Tampilkan nomor penerbangan
           </Form.Label>
         {/snippet}
       </Form.Control>
@@ -228,7 +232,9 @@
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showAirlines} {...props} />
-          <Form.Label class="text-sm font-normal">Show Airlines</Form.Label>
+          <Form.Label class="text-sm font-normal">
+            Tampilkan maskapai
+          </Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>
@@ -238,7 +244,7 @@
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showAircraft} {...props} />
           <Form.Label class="text-sm font-normal">
-            Show Aircraft Types and Tail Numbers
+            Tampilkan tipe pesawat dan nomor registrasi
           </Form.Label>
         {/snippet}
       </Form.Control>
@@ -253,9 +259,9 @@
             disabled={!$formData.showDates}
           />
           <Form.Label class="flex items-center gap-1.5 text-sm font-normal">
-            Show Flight Times
+            Tampilkan waktu penerbangan
             <HelpTooltip
-              text="Times include the date, so they're only shown when flight dates are too."
+              text="Waktu mencakup tanggal, jadi hanya ditampilkan jika tanggal penerbangan juga ditampilkan."
             />
           </Form.Label>
         {/snippet}
@@ -266,7 +272,9 @@
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showDates} {...props} />
-          <Form.Label class="text-sm font-normal">Show Flight Dates</Form.Label>
+          <Form.Label class="text-sm font-normal">
+            Tampilkan tanggal penerbangan
+          </Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>
@@ -275,7 +283,9 @@
       <Form.Control>
         {#snippet children({ props })}
           <Checkbox bind:checked={$formData.showSeat} {...props} />
-          <Form.Label class="text-sm font-normal">Show Seat</Form.Label>
+          <Form.Label class="text-sm font-normal">
+            Tampilkan nomor kursi
+          </Form.Label>
         {/snippet}
       </Form.Control>
     </Form.Field>

@@ -67,23 +67,23 @@ test.describe('Import', () => {
 
     await page.goto('/');
     await page.locator('#settings-button').first().click();
-    await page.getByRole('button', { name: 'Import', exact: true }).click();
+    await page.getByRole('button', { name: 'Impor', exact: true }).click();
     await page.locator('label[for="airtrail"]').click();
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Lanjut' }).click();
     await page.locator('#file').setInputFiles({
       name: 'airtrail.json',
       mimeType: 'application/json',
       buffer: file,
     });
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Lanjut' }).click();
     await page
-      .getByRole('button', { name: 'Import', exact: true })
+      .getByRole('button', { name: 'Impor', exact: true })
       .last()
       .click();
-    await page.getByRole('button', { name: 'Continue Import' }).click();
+    await page.getByRole('button', { name: 'Lanjutkan impor' }).click();
 
     await expect(
-      page.getByText('Successfully imported 1 flight'),
+      page.getByText('Berhasil diimpor 1 flight'),
     ).toBeVisible();
 
     const flight = await latestFlightFor(user.id, from.id, to.id);

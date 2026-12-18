@@ -1,7 +1,5 @@
 <script lang="ts">
-  import NumberFlow from '@number-flow/svelte';
-
-  import { pluralize, type prepareVisitedAirports } from '#lib/utils/index.ts';
+  import type { prepareVisitedAirports } from '#lib/utils/index.ts';
 
   import PopupFlightList from './PopupFlightList.svelte';
 
@@ -13,7 +11,7 @@
 
 <div class="w-80 max-w-[calc(100vw-2rem)]">
   <div class="px-4 pt-3 pb-2.5">
-    <h3 class="text-xs font-medium text-muted-foreground">Airport</h3>
+    <h3 class="text-xs font-medium text-muted-foreground">Bandara</h3>
     <div class="mt-2">
       <div class="flex items-center gap-2 py-1">
         <img
@@ -35,18 +33,18 @@
         <div class="h-px bg-border/60"></div>
         <div class="flex items-center gap-1.5 whitespace-nowrap">
           <span>
-            <NumberFlow value={data.departures} />
-            {pluralize(data.departures, 'departure')}
+            {data.departures.toLocaleString('id-ID')}
+            keberangkatan
           </span>
           <span aria-hidden="true">·</span>
           <span>
-            <NumberFlow value={data.arrivals} />
-            {pluralize(data.arrivals, 'arrival')}
+            {data.arrivals.toLocaleString('id-ID')}
+            kedatangan
           </span>
           <span aria-hidden="true">·</span>
           <span>
-            <NumberFlow value={data.airlines.length} />
-            {pluralize(data.airlines.length, 'airline')}
+            {data.airlines.length.toLocaleString('id-ID')}
+            maskapai
           </span>
         </div>
         <div class="h-px bg-border/60"></div>
@@ -59,7 +57,7 @@
   {#if clickable}
     <div class="border-t border-border/50 px-4 py-2">
       <p class="text-center text-xs text-muted-foreground">
-        Click for airport details
+        Klik untuk melihat detail bandara
       </p>
     </div>
   {/if}

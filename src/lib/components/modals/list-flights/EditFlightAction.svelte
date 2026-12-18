@@ -31,8 +31,8 @@
   size="icon"
   onclick={() => (open = true)}
   disabled={triggerDisabled}
-  aria-label="Edit flight"
-  title="Edit flight"
+  aria-label="Ubah penerbangan"
+  title="Ubah penerbangan"
   data-testid="edit-flight-button"
 >
   <SquarePen size={16} />

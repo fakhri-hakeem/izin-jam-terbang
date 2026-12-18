@@ -11,15 +11,15 @@ test.describe('Onboarding', () => {
 
     const onboardingHeading = page.getByRole('heading', {
       level: 2,
-      name: /bring your flights into airtrail/i,
+      name: 'Mulai jurnal penerbangan Anda',
     });
     await expect(onboardingHeading).toBeVisible();
 
-    await page.getByRole('button', { name: /start import/i }).click();
+    await page.getByRole('button', { name: 'Mulai impor' }).click();
 
     await expect(onboardingHeading).not.toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 3, name: /import/i }),
+      page.getByRole('heading', { level: 3, name: 'Impor' }),
     ).toBeVisible();
   });
 
@@ -32,14 +32,17 @@ test.describe('Onboarding', () => {
     await expect(
       page.getByRole('heading', {
         level: 2,
-        name: /bring your flights into airtrail/i,
+        name: 'Mulai jurnal penerbangan Anda',
       }),
     ).toBeVisible();
 
-    await page.getByText('Add flight', { exact: true }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Tambah penerbangan' })
+      .click();
 
     await expect(
-      page.getByRole('heading', { level: 3, name: /new flight/i }),
+      page.getByRole('heading', { level: 3, name: 'Penerbangan baru' }),
     ).toBeVisible();
   });
 });

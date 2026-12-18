@@ -1,8 +1,9 @@
 import type { Kysely } from 'kysely';
+import type { User as LuciaUser } from 'lucia';
 import type { z } from 'zod';
 
 import type { DB } from '#lib/db/schema';
-import type { PageUser, PublicUser, User } from '#lib/db/types.ts';
+import type { PageUser, PublicUser } from '#lib/db/types.ts';
 import type { AuthorizationContext } from '#lib/server/authorization/context.ts';
 import { db } from '#lib/db/index.ts';
 import { isAvatarManagedByOAuth } from '#lib/utils/avatar.ts';
@@ -77,7 +78,7 @@ export const toPublicUser = (user: PublicUser): PublicUser => {
 };
 
 export const toPageUser = (
-  user: User,
+  user: LuciaUser,
   authorization: AuthorizationContext,
   syncPicture: boolean,
 ): PageUser => ({

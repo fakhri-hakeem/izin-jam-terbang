@@ -49,8 +49,8 @@
     !!r.departureScheduled &&
     differenceInCalendarDays(r.departure, r.departureScheduled) !== 0;
   const resultRelativeLabel = (date: TZDate) => {
-    if (isYesterday(date)) return 'Yesterday';
-    if (isTomorrow(date)) return 'Tomorrow';
+    if (isYesterday(date)) return 'Kemarin';
+    if (isTomorrow(date)) return 'Besok';
     return null;
   };
 
@@ -193,11 +193,15 @@
     clearResults();
 
     if (conflicts.length > 0) {
-      toast.success('Flight found — fetched data conflicts with local data');
+      toast.success(
+        'Penerbangan ditemukan; data yang diperoleh berbeda dengan data tersimpan.',
+      );
     } else if (newDataCount > 0) {
-      toast.success('Flight found — merged new data with no conflicts');
+      toast.success(
+        'Penerbangan ditemukan dan data baru berhasil digabungkan.',
+      );
     } else {
-      toast.info('Flight found — no new data to add');
+      toast.info('Data penerbangan yang ditemukan sudah tersedia.');
     }
   }
 
@@ -255,7 +259,7 @@
       }));
     } catch (e: unknown) {
       const message =
-        e instanceof Error ? e.message : 'Error looking up flight';
+        e instanceof Error ? e.message : 'Gagal mencari penerbangan.';
       toast.error(message);
       isSearching = false;
       return;
@@ -264,7 +268,7 @@
     isSearching = false;
 
     if (!Array.isArray(results) || results.length === 0) {
-      toast.error('Flight not found');
+      toast.error('Penerbangan tidak ditemukan.');
       return;
     }
 
@@ -286,7 +290,7 @@
     });
 
     lookupResults = sorted;
-    toast.info('Multiple flights found. Please choose one.');
+    toast.info('Ditemukan beberapa penerbangan. Silakan pilih salah satu.');
   };
 </script>
 
@@ -294,19 +298,19 @@
   <Form.Control>
     {#snippet children({ props })}
       <Form.Label class="flex gap-2">
-        Flight Number
+        Nomor penerbangan
         {#if appConfig.configured?.integrations.aeroDataBoxKey}
           <HelpTooltip
-            text="If you set the departure date, origin or destination before searching, they will be considered when searching for flights."
+            text="Tanggal keberangkatan, bandara asal, dan tujuan yang Anda isi akan digunakan saat mencari penerbangan."
           />
         {:else}
           <HelpTooltip>
             {#snippet content()}
-              For more detailed results, configure the <a
+              Untuk hasil yang lebih lengkap, atur integrasi <a
                 href="https://airtrail.johan.ohly.dk/docs/integrations/aerodatabox"
                 target="_blank"
               >
-                AeroDataBox integration.
+                AeroDataBox.
               </a>
             {/snippet}
           </HelpTooltip>
@@ -329,7 +333,7 @@
           variant="secondary"
           class="h-full"
         >
-          {isSearching ? 'Searching...' : 'Search'}
+          {isSearching ? 'Mencari...' : 'Cari'}
         </Button>
       </div>
     {/snippet}
@@ -342,14 +346,14 @@
     <div
       class="flex items-center justify-between text-sm text-muted-foreground"
     >
-      <span>Select your flight</span>
+      <span>Pilih penerbangan</span>
       <Button
         variant="ghost"
         size="sm"
         onclick={clearResults}
         disabled={isApplying}
       >
-        Clear
+        Hapus
       </Button>
     </div>
 

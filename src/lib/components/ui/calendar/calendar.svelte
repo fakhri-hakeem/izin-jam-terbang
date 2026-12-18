@@ -20,7 +20,7 @@
     ...restProps
   }: WithoutChildrenOrChild<CalendarPrimitive.RootProps> = $props();
 
-  const locale = navigator.language;
+  const locale = 'id-ID';
 
   let mode: 'normal' | 'year' | 'month' = $state('normal');
   let yearEl: HTMLDivElement | null = $state(null);

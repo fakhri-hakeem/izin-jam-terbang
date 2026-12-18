@@ -17,7 +17,7 @@
 
   let monthLabel = $derived(
     placeholder
-      ? new Date(0, placeholder.month - 1).toLocaleString(navigator.language, {
+      ? new Date(0, placeholder.month - 1).toLocaleString('id-ID', {
           month: 'long',
         })
       : undefined,

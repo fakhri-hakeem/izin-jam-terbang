@@ -44,20 +44,20 @@ type PunctualityGroup = {
 /** The ways delays are broken down, and which group a flight falls in. */
 export const PUNCTUALITY_GROUPS = {
   airlines: {
-    noun: 'airline',
-    plural: 'airlines',
+    noun: 'maskapai',
+    plural: 'maskapai',
     labelKey: 'airlines',
     keyOf: (flight) => flight.airline?.name ?? 'Unknown airline',
   },
   routes: {
-    noun: 'route',
-    plural: 'routes',
+    noun: 'rute',
+    plural: 'rute',
     labelKey: 'routes',
     keyOf: routeLabelForFlight,
   },
   'departure-airports': {
-    noun: 'departing airport',
-    plural: 'departing airports',
+    noun: 'bandara keberangkatan',
+    plural: 'bandara keberangkatan',
     labelKey: 'airports',
     keyOf: (flight) => codeForAirport(flight.from),
   },

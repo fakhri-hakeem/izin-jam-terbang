@@ -72,13 +72,13 @@ export const formatDistance = (
   const value = convertDistance(km, prefs);
   // 'nautical-mile' isn't in the Intl unit list, format manually.
   if (prefs.distanceUnit === 'nm') {
-    const num = new Intl.NumberFormat(undefined, {
+    const num = new Intl.NumberFormat('id-ID', {
       maximumFractionDigits: 0,
       ...opts,
     }).format(value);
     return `${num} nm`;
   }
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat('id-ID', {
     style: 'unit',
     unit: prefs.distanceUnit === 'mi' ? 'mile' : 'kilometer',
     unitDisplay: 'short',
@@ -173,10 +173,10 @@ const localeForDateFormat = (
     case 'us':
       return 'en-US';
     case 'eu':
-      return 'en-GB';
+      return 'id-ID';
     case 'auto':
     default:
-      return undefined;
+      return 'id-ID';
   }
 };
 
@@ -212,7 +212,7 @@ export const formatTime = (
   if (resolvedTimeZone) opts.timeZone = resolvedTimeZone;
   if (prefs.timeFormat === '12h') opts.hour12 = true;
   else if (prefs.timeFormat === '24h') opts.hourCycle = 'h23';
-  return new Intl.DateTimeFormat(undefined, opts).format(date);
+  return new Intl.DateTimeFormat('id-ID', opts).format(date);
 };
 
 export const formatDate = (
@@ -246,7 +246,7 @@ export const formatFlightDate = (
   }
 
   if (precision === 'year') {
-    return new Intl.DateTimeFormat('en', {
+    return new Intl.DateTimeFormat('id-ID', {
       year: 'numeric',
       timeZone: resolvedTimeZone,
     }).format(date);
@@ -269,7 +269,7 @@ export const formatCompactDate = (
   timeZone?: string,
   includeYear = false,
 ): string =>
-  new Intl.DateTimeFormat(undefined, {
+  new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
     month: 'short',
     year: includeYear ? 'numeric' : undefined,
@@ -287,7 +287,7 @@ export const formatCompactFlightDate = (
     return formatCompactDate(date, resolvedTimeZone, includeYear);
   }
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat('id-ID', {
     month: precision === 'month' ? 'short' : undefined,
     year: 'numeric',
     timeZone: resolvedTimeZone,
@@ -299,7 +299,7 @@ export const formatCompactDateWithWeekday = (
   timeZone?: string,
 ): string => {
   const resolvedTimeZone = timeZoneFor(date, timeZone);
-  const weekday = new Intl.DateTimeFormat(undefined, {
+  const weekday = new Intl.DateTimeFormat('id-ID', {
     weekday: 'short',
     timeZone: resolvedTimeZone,
   }).format(date);
@@ -312,7 +312,7 @@ export const formatDateWithWeekday = (
   timeZone?: string,
 ): string => {
   const resolvedTimeZone = timeZoneFor(date, timeZone);
-  const weekday = new Intl.DateTimeFormat(undefined, {
+  const weekday = new Intl.DateTimeFormat('id-ID', {
     weekday: 'short',
     timeZone: resolvedTimeZone,
   }).format(date);
@@ -338,7 +338,7 @@ export const getWeekStartsOn = (prefs: WeekStartPrefs): WeekDay => {
   if (prefs.weekStartsOn === 'mon') return 1;
   if (prefs.weekStartsOn === 'sun') return 0;
   if (typeof navigator === 'undefined') return 1;
-  const localeIdentifier = navigator.language || 'en-US';
+  const localeIdentifier = 'id-ID';
   return getLocaleStartOfWeekDay(localeIdentifier) as WeekDay;
 };
 

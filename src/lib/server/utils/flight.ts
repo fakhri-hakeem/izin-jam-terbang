@@ -794,8 +794,8 @@ export const validateAndSaveFlight = async (
       ...prepared,
     });
     return updating
-      ? { success: true, message: 'Flight updated successfully' }
-      : { success: true, message: 'Flight added', id };
+      ? { success: true, message: 'Penerbangan berhasil diperbarui.' }
+      : { success: true, message: 'Penerbangan berhasil ditambahkan.', id };
   } catch (e) {
     if (e instanceof AuthorizationError) {
       return {

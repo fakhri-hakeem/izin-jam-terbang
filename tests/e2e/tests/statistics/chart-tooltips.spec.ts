@@ -46,8 +46,8 @@ const CHARTS = [
   {
     name: 'month',
     testId: 'flights-per-month',
-    first: { index: 0, text: /January.*2/s },
-    last: { index: 11, text: /December.*1/s },
+    first: { index: 0, text: /Januari.*2/s },
+    last: { index: 11, text: /Desember.*1/s },
   },
   {
     name: 'weekday',
